@@ -61,7 +61,6 @@ h1{font-size:clamp(38px,10vw,52px);font-weight:700}
     </div>
     <div class="tools">
       <button id="bell" class="pill" data-a="bell" aria-pressed="false">🔔 Ping, wenn was frei wird</button>
-      <a id="wa" class="pill wa" href="https://wa.me/" target="_blank" rel="noopener">Klo-Lage in WhatsApp posten</a>
     </div>
   </div>
 </header>
@@ -125,7 +124,7 @@ select{min-height:44px;width:auto;flex:1}
 .bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .trk{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
 .trk i{display:block;height:100%;background:var(--grn);border-radius:7px}
-.bar.death .trk i{background:var(--red)}
+.trk.split{display:-webkit-flex;display:flex}.trk.split i{border-radius:0}.trk.split .g{background:#9a6a3c}.trk.split .k{background:#47a8ff}
 .bar b{font-size:14px;white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:start;padding:8px 6px;border-top:1px solid var(--line)}
@@ -159,6 +158,7 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 .lbl{margin:6px 0 0;font-weight:800;min-height:1.5em}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:6px}
 .seg button,.tag{min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;font-weight:700;cursor:pointer;padding:0 10px}
+.seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}.seg.three button{padding:0 4px;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#211800}
 .tagrow{display:flex;gap:6px;flex-wrap:wrap}
 .tag[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:#fff}
@@ -227,7 +227,6 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 <script>
 /* Gemeinsame Daten + Fernseher-Ansicht (bewusst in altem JavaScript, läuft auch auf alten TV-Browsern) */
 var KLO_ROOMS=[['bad1','Bad OG'],['wc1','WC OG'],['wc2','WC EG'],['bad2','Bad UG'],['wc3','WC UG']];
-var KLO_DEATH=['Quicklebendig','Leicht benommen','Augen tränen','Leben zog an mir vorbei','Nahtoderfahrung','R.I.P. – Fenster auf!'];
 var KLO_DEF='klo-ampel-default-rtdb.europe-west1.firebasedatabase.app';
 var KLO_TV=/[?&]tv(=|&|$)/.test(location.search)||location.hash==='#tv';
 var KLO_OK=false;
@@ -265,9 +264,9 @@ var KLO_OK=false;
     function vname(v){return IDS.indexOf(v.room)>=0?name(v.room):(str(v.roomName,30)||'?')}
     function state(id){var d=o(rooms[id]);if(d.status==='busy')return 'busy';if(num(d.stinkUntil,0,9e15)>now())return 'stink';return 'free'}
     function stats(id){
-      var n=0,rs=0,rn=0,ds=0,dn=0;
-      for(var k=0;k<visits.length;k++){var v=visits[k];if(v.room!==id)continue;n++;if(v.rated){var r=num(v.rolls,0,5);if(r>0){rs+=r;rn++}ds+=num(v.death,0,5);dn++}}
-      return {n:n,rolls:rn?rs/rn:null,death:dn?ds/dn:null};
+      var n=0,rs=0,rn=0,g=0,kl=0;
+      for(var k=0;k<visits.length;k++){var v=visits[k];if(v.room!==id)continue;n++;if(v.size==='g')g++;if(v.size==='k')kl++;if(v.rated){var r=num(v.rolls,0,5);if(r>0){rs+=r;rn++}}}
+      return {n:n,rolls:rn?rs/rn:null,g:g,k:kl};
     }
     function renderRooms(){
       var h='',free=0;
@@ -277,7 +276,7 @@ var KLO_OK=false;
         if(s==='busy'){line='Besetzt';var mm=mins(num(d.since,0,9e15));sub=esc(str(d.by,20)||'Jemand')+'<br>'+(mm>45?'schon '+mm+' min – Hallo?':'seit '+mm+' min')}
         else if(s==='stink'){line='Stinkwarnung!';sub='noch '+Math.ceil((num(d.stinkUntil,0,9e15)-now())/60000)+' min lüften'+(d.stinkBy?'<br>dank '+esc(str(d.stinkBy,20)):'')}
         else line='Frei';
-        h+='<div class="tvroom '+s+'"><div class="tvlt"><i class="r"></i><i class="y"></i><i class="g"></i></div><div class="tvname">'+esc(name(id))+'</div><div class="tvst">'+line+'</div><div class="tvsub">'+sub+'</div>'+(d.paper===false?'<div class="tvpaper">Klopapier leer!</div>':'')+'<div class="tvstat">'+st.n+' Besuche<br>Ø '+f1(st.rolls)+' Rollen · Ø '+f1(st.death)+' Sterbe</div></div>';
+        h+='<div class="tvroom '+s+'"><div class="tvlt"><i class="r"></i><i class="y"></i><i class="g"></i></div><div class="tvname">'+esc(name(id))+'</div><div class="tvst">'+line+'</div><div class="tvsub">'+sub+'</div>'+(d.paper===false?'<div class="tvpaper">Klopapier leer!</div>':'')+'<div class="tvstat">'+st.n+(st.n===1?' Besuch':' Besuche')+' · Ø '+f1(st.rolls)+' Rollen<br>'+st.g+'× groß · '+st.k+'× klein</div></div>';
       }
       $('tvrooms').innerHTML=h;
       $('tvcnt').innerHTML=free+'/'+IDS.length;
@@ -293,8 +292,12 @@ var KLO_OK=false;
       for(k=0;k<ev.length&&k<4;k++){
         var e=ev[k],who='<b>'+esc(str((e.v||e.c).by,20)||'Jemand')+'</b> ';
         if(e.v){
-          var v=e.v,dd=num(v.death,0,5)|0;
-          h+='<div class="tvev"><span>'+ago(e.t)+' · </span>'+who+(num(v.dur,0,999)|0)+' min auf '+esc(vname(v))+' – '+(v.rated?'Sterbe '+dd+'/5 „'+KLO_DEATH[dd]+'“'+(num(v.stink,0,3)>=2?' · <em>Stinkwarnung</em>':'')+(v.text?' · „'+esc(str(v.text,80))+'“':''):'ohne Bewertung abgehauen')+'</div>';
+          var v=e.v,parts=[],rr=num(v.rolls,0,5)|0;
+          if(v.size==='g')parts.push('groß');if(v.size==='k')parts.push('klein');
+          if(v.rated&&rr)parts.push(rr+'/5 Rollen');
+          if(v.rated&&num(v.stink,0,3)>=2)parts.push('<em>Stinkwarnung</em>');
+          if(v.rated&&v.text)parts.push('„'+esc(str(v.text,80))+'“');
+          h+='<div class="tvev"><span>'+ago(e.t)+' · </span>'+who+(num(v.dur,0,999)|0)+' min auf '+esc(vname(v))+(parts.length?' – '+parts.join(' · '):(v.rated?'':' – ohne Bewertung abgehauen'))+'</div>';
         }else h+='<div class="tvev"><span>'+ago(e.t)+' · </span>'+who+'im Klo-Talk: „'+esc(str(e.c.text,120))+'“</div>';
       }
       $('tvticker').innerHTML=h||'<div class="tvev"><span>Noch nichts los. Der erste Thron wartet!</span></div>';
@@ -302,18 +305,18 @@ var KLO_OK=false;
       var P={},keys=[];
       for(k=0;k<visits.length;k++){
         var x=visits[k],key=str(x.dev||x.by||'?',60);
-        if(!P[key]){P[key]={nick:str(x.by,20)||'Anonym',n:0,max:0,ds:0,dn:0,st:0};keys.push(key)}
-        var p=P[key],du=num(x.dur,0,999);p.n++;if(du>p.max)p.max=du;
-        if(x.rated){p.ds+=num(x.death,0,5);p.dn++;if(num(x.stink,0,3)>=2)p.st++}
+        if(!P[key]){P[key]={nick:str(x.by,20)||'Anonym',n:0,max:0,g:0,st:0};keys.push(key)}
+        var p=P[key],du=num(x.dur,0,999);p.n++;if(du>p.max)p.max=du;if(x.size==='g')p.g++;
+        if(x.rated&&num(x.stink,0,3)>=2)p.st++
       }
       function best(f){var w=null,bv=0;for(var j=0;j<keys.length;j++){var val=f(P[keys[j]]);if(val>bv){bv=val;w=P[keys[j]]}}return w?{p:w,v:bv}:null}
-      var aw=[['Thron-König:in',function(p){return p.n},function(v){return v+' Besuche'}],['Dauersitzer:in',function(p){return p.max},function(v){return v+' min am Stück'}],['Giftmischer:in',function(p){return p.st},function(v){return v+'× Stinkwarnung'}],['Härteste Nase',function(p){return p.dn?p.ds/p.dn:0},function(v){return 'Ø '+f1(v)+' Sterbe'}]];
+      var aw=[['Thron-König:in',function(p){return p.n},function(v){return v+(v===1?' Besuch':' Besuche')}],['Dauersitzer:in',function(p){return p.max},function(v){return v+' min am Stück'}],['Giftmischer:in',function(p){return p.st},function(v){return v+'× Stinkwarnung'}],['Großmeister:in',function(p){return p.g},function(v){return v+'× groß'}]];
       var a='';
       for(k=0;k<aw.length;k++){var b=best(aw[k][1]);if(b)a+='<div class="tvaw"><span>'+aw[k][0]+'</span><b>'+esc(b.p.nick)+' · '+aw[k][2](b.v)+'</b></div>'}
       var top=null,low=null;
-      for(k=0;k<IDS.length;k++){var s2=stats(IDS[k]);if(s2.rolls!=null&&(!top||s2.rolls>top.v))top={id:IDS[k],v:s2.rolls};if(s2.death!=null&&(!low||s2.death>low.v))low={id:IDS[k],v:s2.death}}
+      for(k=0;k<IDS.length;k++){var s2=stats(IDS[k]);if(s2.rolls!=null&&(!top||s2.rolls>top.v))top={id:IDS[k],v:s2.rolls};if(s2.rolls!=null&&(!low||s2.rolls<low.v))low={id:IDS[k],v:s2.rolls}}
       if(top)a+='<div class="tvaw"><span>Bestes Klo</span><b>'+esc(name(top.id))+' · Ø '+f1(top.v)+' Rollen</b></div>';
-      if(low)a+='<div class="tvaw"><span>Todeszone</span><b>'+esc(name(low.id))+' · Ø '+f1(low.v)+' Sterbe</b></div>';
+      if(low&&top&&low.id!==top.id)a+='<div class="tvaw"><span>Flop-Klo</span><b>'+esc(name(low.id))+' · Ø '+f1(low.v)+' Rollen</b></div>';
       $('tvaw').innerHTML=a||'<div class="tvaw"><span>Noch keine Daten – geht mal aufs Klo!</span></div>';
 
       $('tvfoot').innerHTML=err?'<b>'+err+'</b>':(auto?'Dieser Browser kann nur anzeigen – geschaltet wird am Handy.':'Schalten und bewerten am Handy: <b>'+esc(location.host+location.pathname)+'</b>');
@@ -353,9 +356,9 @@ const FB='https://www.gstatic.com/firebasejs/10.12.2/';
 const ROOT='klo/';
 const ROOMS=window.KLO_ROOMS;
 const IDS=ROOMS.map(r=>r[0]);
-const DEATH=window.KLO_DEATH;
+const RATE=['Noch nicht bewertet','Katastrophe','Naja','Okay','Gut','Luxus-Thron'];
 const STINK=[['Fresh','🌸',0],['Geht so','😬',0],['Lüften!','🪟',8],['Sperrzone','☣️',15]];
-const TAGS=['Klopapier leer','Spülung zickt','Kein Handtuch','Eiskalt','Mollig warm','Lesestoff da','Tür klemmt','Spinne gesichtet'];
+const SIZES=[['','Keine Angabe'],['k','Klein 💧'],['g','Groß 💩']];
 const AVAS=['🦆','🐻','🦊','🐸','🐼','🦄','🐙','👑','💩','🐢'];
 const STALE=45*60000;
 const $=s=>document.querySelector(s);
@@ -367,7 +370,6 @@ const now=()=>Date.now();
 const f1=n=>n==null?'–':n.toFixed(1).replace('.',',');
 const mins=t=>Math.max(0,Math.round((now()-t)/60000));
 const ago=t=>{const m=mins(t);if(m<1)return 'gerade eben';if(m<60)return 'vor '+m+' min';const h=Math.round(m/60);return h<24?'vor '+h+' h':'vor '+Math.round(h/24)+' Tg.'};
-const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
 const str=(v,n)=>String(v==null?'':v).slice(0,n);
 const obj=v=>v&&typeof v==='object'?v:{};
 const clean=o=>JSON.parse(JSON.stringify(o));
@@ -392,11 +394,11 @@ const topic=()=>host?'kloampel-'+fnv(host)+fnv('t'+host):'';
 function rname(id){const d=obj(rooms[id]);const def=(ROOMS.find(r=>r[0]===id)||[id,id])[1];return typeof d.name==='string'&&d.name.trim()?d.name.trim().slice(0,30):def}
 function vroom(v){return IDS.includes(v.room)?rname(v.room):str(v.roomName,30)||'?'}
 function state(id){const d=obj(rooms[id]);if(d.status==='busy')return 'busy';if(T(d.stinkUntil)>now())return 'stink';return 'free'}
-const tagsOf=v=>(Array.isArray(v.tags)?v.tags:Object.values(obj(v.tags))).filter(t=>typeof t==='string').slice(0,8);
+const sizeOf=v=>v.size==='g'?'g':v.size==='k'?'k':'';
 function roomStats(id){
   const v=visits.filter(x=>x.room===id);
-  const r=v.filter(x=>x.rated&&num(x.rolls,0,5)>0),d=v.filter(x=>x.rated);
-  return{n:v.length,rolls:r.length?r.reduce((s,x)=>s+num(x.rolls,0,5),0)/r.length:null,death:d.length?d.reduce((s,x)=>s+num(x.death,0,5),0)/d.length:null,max:v.reduce((m,x)=>Math.max(m,num(x.dur,0,999)),0)}
+  const r=v.filter(x=>x.rated&&num(x.rolls,0,5)>0);
+  return{n:v.length,rolls:r.length?r.reduce((s,x)=>s+num(x.rolls,0,5),0)/r.length:null,g:v.filter(x=>sizeOf(x)==='g').length,k:v.filter(x=>sizeOf(x)==='k').length,max:v.reduce((m,x)=>Math.max(m,num(x.dur,0,999)),0)}
 }
 const btn=(a,id,label,cls)=>`<button class="btn ${cls||''}" data-a="${a}" data-id="${id}">${label}</button>`;
 
@@ -416,18 +418,11 @@ function roomHTML(id){
   }else{line='Frei';acts=btn('claim',id,'Ich geh rein')}
   acts+=btn('info',id,'Details','ghost sm');
   const paper=d.paper===false?'<span class="chip bad">Klopapier leer!</span>':'';
-  return `<article class="room ${s}${mine?' mine':''}"><div class="lt" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></div><div><h3>${name} ${paper}</h3><p class="st">${line}</p><p class="meta">🧻 ${f1(st.rolls)} · 💀 ${f1(st.death)} · ${st.n} Besuche</p></div><div class="acts">${acts}</div></article>`;
-}
-function statusText(){
-  const t=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-  return `🚦 Klo-Lage um ${t}\n`+IDS.map(id=>{const d=obj(rooms[id]),s=state(id);
-    const l=s==='busy'?`🔴 ${rname(id)} – besetzt (${str(d.by,20)||'jemand'}, seit ${mins(T(d.since))} min)`:s==='stink'?`🟡 ${rname(id)} – Stinkwarnung ☣️ noch ${Math.ceil((T(d.stinkUntil)-now())/60000)} min`:`🟢 ${rname(id)} – frei`;
-    return l+(d.paper===false?' · 🧻 leer!':'')}).join('\n')+(host?'\n\n'+appLink():'');
+  return `<article class="room ${s}${mine?' mine':''}"><div class="lt" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></div><div><h3>${name} ${paper}</h3><p class="st">${line}</p><p class="meta">🧻 ${f1(st.rolls)} · ${st.n} ${st.n===1?'Besuch':'Besuche'} · 💩 ${st.g} · 💧 ${st.k}</p></div><div class="acts">${acts}</div></article>`;
 }
 function renderRooms(){
   $('#rooms').innerHTML=IDS.map(roomHTML).join('');
   $('#cnt').textContent=IDS.filter(id=>state(id)==='free').length+'/'+IDS.length;
-  $('#wa').href=wa(statusText());
 }
 function paintMe(){$('#meBtn').textContent=me.nick?`${me.ava||'🦆'} ${me.nick} ✎`:'Name wählen';$('#bell').setAttribute('aria-pressed',String(bell))}
 function showNote(k){
@@ -445,15 +440,15 @@ function showNote(k){
 }
 
 function reviewHTML(v){
-  const rated=!!v.rated,rolls=num(v.rolls,0,5)|0,death=num(v.death,0,5)|0,stink=num(v.stink,0,3)|0;
+  const rated=!!v.rated,rolls=num(v.rolls,0,5)|0,stink=num(v.stink,0,3)|0,sz=sizeOf(v);
   let h=`<article class="rv"><p class="who">${esc(str(v.ava,8))} ${esc(str(v.by,20)||'Anonym')} <span>· ${esc(vroom(v))} · ${ago(T(v.end))} · ${num(v.dur,0,999)|0} min</span></p>`;
-  if(rated){
-    h+=`<p class="sc">${rolls?'🧻'.repeat(rolls)+`<span class="off">${'🧻'.repeat(5-rolls)}</span>`:''} ${death?'💀'.repeat(death):'😇'} <em>${DEATH[death]}</em></p>`;
-    const tags=tagsOf(v).map(t=>`<span class="chip">${esc(str(t,30))}</span>`);
-    if(stink>=2)tags.unshift(`<span class="chip warn">${STINK[stink][1]} ${STINK[stink][0]}</span>`);
-    if(tags.length)h+=`<div class="tg">${tags.join('')}</div>`;
-    if(v.text)h+=`<p class="txt">${esc(str(v.text,280))}</p>`;
-  }else h+='<p class="txt mute">Ohne Bewertung abgehauen 🏃</p>';
+  const chips=[];
+  if(sz)chips.push(`<span class="chip">${sz==='g'?'💩 Groß':'💧 Klein'}</span>`);
+  if(rated&&stink>=2)chips.push(`<span class="chip warn">${STINK[stink][1]} ${STINK[stink][0]}</span>`);
+  if(rated&&rolls)h+=`<p class="sc">${'🧻'.repeat(rolls)}<span class="off">${'🧻'.repeat(5-rolls)}</span> <em>${RATE[rolls]}</em></p>`;
+  if(chips.length)h+=`<div class="tg">${chips.join('')}</div>`;
+  if(rated&&v.text)h+=`<p class="txt">${esc(str(v.text,280))}</p>`;
+  if(!rated)h+='<p class="txt mute">Ohne Bewertung abgehauen 🏃</p>';
   return h+'</article>';
 }
 function renderPanel(){
@@ -473,15 +468,17 @@ function refreshPanel(){
 function rankHTML(){
   if(!visits.length)return '<p class="empty">Noch keine Daten. Geht mal aufs Klo!</p>';
   const P={};
-  visits.forEach(v=>{const key=str(v.dev||v.by||'?',60);const p=P[key]||(P[key]={nick:str(v.by,20)||'Anonym',ava:str(v.ava,8),n:0,min:0,max:0,ds:0,dn:0,st:0});
-    const d=num(v.dur,0,999);p.n++;p.min+=d;p.max=Math.max(p.max,d);if(v.rated){p.ds+=num(v.death,0,5);p.dn++;if(num(v.stink,0,3)>=2)p.st++}});
+  visits.forEach(v=>{const key=str(v.dev||v.by||'?',60);const p=P[key]||(P[key]={nick:str(v.by,20)||'Anonym',ava:str(v.ava,8),n:0,min:0,max:0,g:0,k:0,st:0});
+    const d=num(v.dur,0,999),sz=sizeOf(v);p.n++;p.min+=d;p.max=Math.max(p.max,d);if(sz==='g')p.g++;if(sz==='k')p.k++;if(v.rated&&num(v.stink,0,3)>=2)p.st++});
   const ps=Object.values(P);
-  const AW=[['Thron-König:in',p=>p.n,v=>v+' Besuche'],['Dauersitzer:in',p=>p.max,v=>v+' min am Stück'],['Giftmischer:in',p=>p.st,v=>v+'× Stinkwarnung'],['Härteste Nase',p=>p.dn?p.ds/p.dn:0,v=>'Ø '+f1(v)+' 💀 erlitten']];
+  const AW=[['Thron-König:in',p=>p.n,v=>v+(v===1?' Besuch':' Besuche')],['Dauersitzer:in',p=>p.max,v=>v+' min am Stück'],['Giftmischer:in',p=>p.st,v=>v+'× Stinkwarnung'],['Großmeister:in',p=>p.g,v=>v+'× groß 💩']];
   const aw=AW.map(([t,f,fmt])=>{const w=ps.slice().sort((a,b)=>f(b)-f(a))[0];const v=w?f(w):0;return v>0?`<div class="aw"><h4>${t}</h4><b>${esc(w.ava)} ${esc(w.nick)}</b><span>${fmt(v)}</span></div>`:''}).join('');
   const rs=IDS.map(id=>({id,...roomStats(id)}));
   const bars=(k,cls,emo)=>rs.filter(r=>r[k]!=null).sort((a,b)=>b[k]-a[k]).map(r=>`<div class="bar ${cls}"><span>${esc(rname(r.id))}</span><div class="trk"><i style="width:${(r[k]/5*100).toFixed(0)}%"></i></div><b>${f1(r[k])} ${emo}</b></div>`).join('')||'<p class="empty">Noch keine Bewertungen.</p>';
-  const rows=ps.sort((a,b)=>b.n-a.n).map(p=>`<tr><td>${esc(p.ava)} ${esc(p.nick)}</td><td class="n">${p.n}</td><td class="n">${Math.round(p.min)}</td><td class="n">${p.dn?f1(p.ds/p.dn):'–'}</td></tr>`).join('');
-  return `<div class="awards">${aw}</div><h3>Bestes Klo</h3>${bars('rolls','','🧻')}<h3>Todeszone</h3>${bars('death','death','💀')}<h3>Alle Thronenden</h3><table><thead><tr><th>Wer</th><th class="n">Besuche</th><th class="n">Minuten</th><th class="n">Ø 💀</th></tr></thead><tbody>${rows}</tbody></table>`;
+  const mx=Math.max(1,...rs.map(r=>r.g+r.k));
+  const split=rs.filter(r=>r.g+r.k).sort((a,b)=>(b.g+b.k)-(a.g+a.k)).map(r=>`<div class="bar"><span>${esc(rname(r.id))}</span><div class="trk split"><i class="g" style="width:${(r.g/mx*100).toFixed(0)}%"></i><i class="k" style="width:${(r.k/mx*100).toFixed(0)}%"></i></div><b>💩 ${r.g} · 💧 ${r.k}</b></div>`).join('')||'<p class="empty">Noch keine Angaben.</p>';
+  const rows=ps.sort((a,b)=>b.n-a.n).map(p=>`<tr><td>${esc(p.ava)} ${esc(p.nick)}</td><td class="n">${p.n}</td><td class="n">${p.g}</td><td class="n">${p.k}</td><td class="n">${Math.round(p.min)}</td></tr>`).join('');
+  return `<div class="awards">${aw}</div><h3>Bestes Klo</h3>${bars('rolls','','🧻')}<h3>Groß &amp; klein pro Klo</h3>${split}<h3>Alle Thronenden</h3><table><thead><tr><th>Wer</th><th class="n">Besuche</th><th class="n">💩</th><th class="n">💧</th><th class="n">Min.</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 function renderAll(){renderRooms();refreshPanel();paintMe()}
 
@@ -555,54 +552,50 @@ function forceFree(id){
 
 /* ---------- Bewertung ---------- */
 function openReview(id,start){
-  rv={id,start,end:now(),rolls:0,death:-1,stink:0,tags:[]};
+  rv={id,start,end:now(),rolls:0,size:'',stink:0};
   sheet(`<h2>Wie war's in ${esc(rname(id))}?</h2><p class="mute">${Math.max(0,Math.round((rv.end-start)/60000))} min Sitzung</p>
-<h4>Gesamteindruck in Klopapierrollen</h4><div class="scale" id="rvR">${[1,2,3,4,5].map(n=>`<button data-a="rvR" data-v="${n}" aria-label="${n} von 5">🧻</button>`).join('')}</div>
-<h4>Sterbebewertung</h4><div class="scale" id="rvD">${[0,1,2,3,4,5].map(n=>`<button data-a="rvD" data-v="${n}" aria-label="${n} von 5: ${DEATH[n]}">${n?'💀':'😇'}</button>`).join('')}</div><p class="lbl" id="rvDl"></p>
+<h4>Groß oder klein?</h4><div class="seg three" id="rvG">${SIZES.map(([v,l])=>`<button data-a="rvG" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</div>
+<h4>Bewertung in Klopapierrollen</h4><div class="scale" id="rvR">${[1,2,3,4,5].map(n=>`<button data-a="rvR" data-v="${n}" aria-label="${n} von 5: ${RATE[n]}">🧻</button>`).join('')}</div><p class="lbl" id="rvRl"></p>
 <h4>Stinkwarnung für die Nächsten</h4><div class="seg" id="rvS">${STINK.map((s,i)=>`<button data-a="rvS" data-v="${i}" aria-pressed="false">${s[1]} ${s[0]}</button>`).join('')}</div><p class="lbl" id="rvSl"></p>
-<h4>Sonst noch was?</h4><div class="tagrow">${TAGS.map(t=>`<button class="tag" data-a="rvT" data-v="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>
-<h4>Erfahrungsbericht</h4><textarea id="rvX" maxlength="280" rows="3" placeholder="Optional – aber die Nachwelt dankt es dir"></textarea>
+<h4>Kommentar</h4><textarea id="rvX" maxlength="280" rows="3" placeholder="Optional – aber die Nachwelt dankt es dir"></textarea>
 <div class="row" style="margin-top:14px"><button class="btn" data-a="rvGo">Abschicken</button><button class="btn ghost" data-a="rvSkip">Überspringen</button></div>`);
   paintRv();
 }
 function paintRv(){
   if(!rv)return;
   document.querySelectorAll('#rvR button').forEach(b=>b.classList.toggle('on',+b.dataset.v<=rv.rolls));
-  document.querySelectorAll('#rvD button').forEach(b=>b.classList.toggle('on',rv.death>=0&&(+b.dataset.v===0?rv.death===0:+b.dataset.v<=rv.death)));
+  document.querySelectorAll('#rvG button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v||'')===rv.size)));
   document.querySelectorAll('#rvS button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===rv.stink)));
-  document.querySelectorAll('.tag').forEach(b=>b.setAttribute('aria-pressed',String(rv.tags.includes(b.dataset.v))));
-  $('#rvDl').textContent=rv.death>=0?DEATH[rv.death]:'Wie nah warst du am Tod?';
+  $('#rvRl').textContent=RATE[rv.rolls];
   const m=STINK[rv.stink][2];$('#rvSl').textContent=m?`Ampel geht ${m} min auf Gelb ☣️`:'Ampel bleibt grün';
 }
 function reviewText(v){
   let t=`🚽 ${v.by} hat ${vroom(v)} nach ${v.dur} min verlassen.`;
-  if(v.rolls)t+=`\n🧻 ${v.rolls}/5`;
-  t+=`\n💀 Sterbebewertung ${v.death}/5 – ${DEATH[v.death]}`;
+  if(v.size)t+=v.size==='g'?' 💩 Groß':' 💧 Klein';
+  if(v.rolls)t+=`\n🧻 ${v.rolls}/5 – ${RATE[v.rolls]}`;
   if(STINK[v.stink][2])t+=`\n☣️ STINKWARNUNG: ${STINK[v.stink][2]} min nicht betreten!`;
-  if(v.tags.length)t+=`\n🏷️ ${v.tags.join(', ')}`;
   if(v.text)t+=`\n„${v.text}“`;
   return t;
 }
 function submitRv(rated){
   const r=rv;if(!r)return;rv=null;
   const v={room:r.id,roomName:rname(r.id),by:me.nick,ava:me.ava||'🦆',dev:me.dev,start:r.start,end:r.end,dur:Math.max(0,Math.round((r.end-r.start)/60000)),rated};
-  if(rated)Object.assign(v,{rolls:r.rolls,death:Math.max(0,r.death),stink:r.stink,tags:r.tags.slice(0,8),text:(($('#rvX')||{}).value||'').trim().slice(0,280)});
+  if(rated)Object.assign(v,{rolls:r.rolls,size:r.size,stink:r.stink,text:(($('#rvX')||{}).value||'').trim().slice(0,280)});
   addDoc('visits',v);
   if(!rated){hideSheet();toast('Weg ist er/sie 🏃');notify(`${me.nick} ist raus – ${rname(r.id)} ist wieder frei`,'🟢 '+rname(r.id)+' ist frei',3,'green_circle');return}
   const patch={},mm=STINK[v.stink][2];
   if(mm){patch.stinkUntil=now()+mm*60000;patch.stinkBy=me.nick}
-  if(v.tags.includes('Klopapier leer'))patch.paper=false;
   if(Object.keys(patch).length)putRoom(r.id,{...obj(rooms[r.id]),...patch});
   const txt=reviewText(v);
   notify(txt,(mm?'☣️ Stinkwarnung: ':'🟢 ')+rname(r.id)+(mm?'':' ist frei'),mm?4:3,mm?'skull':'green_circle');
-  sheet(`<h2>Bericht ist drin!</h2><p class="mute">Willst du die Gruppe zusätzlich in WhatsApp warnen? Der Text ist fertig – nur noch den Chat auswählen.</p><p class="txt code">${esc(txt)}</p><div class="row"><a class="btn" href="${esc(wa(txt))}" target="_blank" rel="noopener">In WhatsApp posten</a><button class="btn ghost" data-a="close">Schließen</button></div>`);
+  hideSheet();toast(mm?'Danke! Stinkwarnung ist an ☣️':'Danke für den Bericht 🧻');
 }
 
 /* ---------- Sheets ---------- */
 function openRoom(id){
   const d=obj(rooms[id]),s=state(id),st=roomStats(id);
   const list=visits.filter(v=>v.room===id).slice(0,6).map(reviewHTML).join('')||'<p class="empty">Noch keine Berichte.</p>';
-  sheet(`<h2>${esc(rname(id))}</h2><div class="stats"><div><b>${st.n}</b><span>Besuche</span></div><div><b>${f1(st.rolls)}</b><span>Ø 🧻</span></div><div><b>${f1(st.death)}</b><span>Ø 💀</span></div><div><b>${st.max}</b><span>Rekord-min</span></div></div>
+  sheet(`<h2>${esc(rname(id))}</h2><div class="stats"><div><b>${st.n}</b><span>Besuche</span></div><div><b>${f1(st.rolls)}</b><span>Ø 🧻</span></div><div><b>${st.g}</b><span>💩 Groß</span></div><div><b>${st.k}</b><span>💧 Klein</span></div></div>
 <h4>Name</h4><div class="row"><input id="rn" maxlength="30" value="${esc(rname(id))}" aria-label="Name des Raums" style="flex:1 1 180px"><button class="btn ghost" data-a="rename" data-id="${id}">Speichern</button></div>
 <h4>Aktionen</h4><div class="row">${btn('paper',id,d.paper===false?'Klopapier aufgefüllt':'Klopapier ist leer','ghost')}${s==='stink'?btn('clear',id,'Stinkwarnung beenden','ghost'):btn('stink',id,'Stinkwarnung (10 min)','ghost')}${s==='busy'&&d.byId!==me.dev?btn('free',id,'Notfall-Freigabe','ghost'):''}</div>
 <h4>Letzte Berichte</h4>${list}`);
@@ -623,7 +616,7 @@ function openSettings(){
   const tp=topic(),on=cfg.push!==false;
   sheet(`<h2>Teilen &amp; Push</h2>
 <h4>Gruppen-Link</h4><p class="mute">Wer diesen Link öffnet, ist sofort in eurer Klo-Ampel – ohne Konto.</p><p class="code">${esc(appLink())}</p>
-<div class="row"><a class="btn" href="${esc(wa('🚦 Unsere Klo-Ampel fürs Ferienhaus – damit keiner mehr an der Tür rüttelt:\n'+appLink()))}" target="_blank" rel="noopener">In WhatsApp teilen</a><button class="btn ghost" data-a="copy" data-v="${esc(appLink())}">Kopieren</button></div>
+<div class="row"><button class="btn" data-a="copy" data-v="${esc(appLink())}">Link kopieren</button></div>
 <h4>Push aufs Handy (auch wenn die Seite zu ist)</h4><ol><li>Gratis-App „ntfy“ installieren (App Store / Play Store), kein Konto nötig.</li><li>Plus antippen und dieses Thema abonnieren:</li></ol><p class="code">${esc(tp)}</p>
 <div class="row"><button class="btn ghost" data-a="copy" data-v="${esc(tp)}">Thema kopieren</button><a class="btn ghost" href="https://ntfy.sh/${esc(tp)}" target="_blank" rel="noopener">Im Browser öffnen</a></div>
 <p class="mute">Besetzt-Meldungen kommen leise, Stinkwarnungen und Klopapier-Alarm laut.</p>
@@ -648,8 +641,7 @@ const A={
   info:id=>openRoom(id),me:()=>openName(),settings:()=>openSettings(),setup:()=>openSetup(),
   ava:(id,v)=>{pick=v;document.querySelectorAll('.avas button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))},
   saveMe:()=>{const n=(($('#nk')||{}).value||'').trim().slice(0,20);if(!n){toast('Ohne Namen kein Thron 😉');return}me.nick=n;me.ava=pick||'🦆';ls.set('klo.me',me);paintMe();hideSheet();toast('Hi '+n+' '+me.ava);if(pend){const f=pend;pend=null;f()}},
-  rvR:(id,v)=>{rv.rolls=+v;paintRv()},rvD:(id,v)=>{rv.death=+v;paintRv()},rvS:(id,v)=>{rv.stink=+v;paintRv()},
-  rvT:(id,v)=>{const i=rv.tags.indexOf(v);i<0?rv.tags.push(v):rv.tags.splice(i,1);paintRv()},
+  rvR:(id,v)=>{rv.rolls=+v;paintRv()},rvS:(id,v)=>{rv.stink=+v;paintRv()},rvG:(id,v)=>{rv.size=v==='g'||v==='k'?v:'';paintRv()},
   rvGo:()=>submitRv(true),rvSkip:()=>submitRv(false),close:()=>close(),
   tab:(id,v)=>{tab=v;renderPanel()},filt:(id,v)=>{filt=v||'';renderPanel()},
   bell:()=>{bell=!bell;ls.set('klo.bell',bell);if(bell){unlockAudio();ding();toast('Ping ist an – ich sag Bescheid 🔔')}paintMe()},
@@ -706,7 +698,7 @@ function onRooms(val){
 const list=(val,k)=>Object.entries(obj(val)).filter(([,x])=>x&&typeof x==='object').map(([id,x])=>({...x,id})).sort((a,b)=>T(b[k])-T(a[k]));
 function onVisits(val){
   visits=list(val,'end');
-  if(visSeen)visits.forEach(v=>{if(!visSeen.has(v.id)&&v.dev!==me.dev){const d=num(v.death,0,5)|0;toast(v.rated?`💀 ${str(v.by,20)||'Jemand'} über ${vroom(v)}: ${DEATH[d]}`:`🏃 ${str(v.by,20)||'Jemand'} hat ${vroom(v)} verlassen`)}});
+  if(visSeen)visits.forEach(v=>{if(!visSeen.has(v.id)&&v.dev!==me.dev){const rr=num(v.rolls,0,5)|0,sz=sizeOf(v);toast(v.rated?`🧻 ${str(v.by,20)||'Jemand'} über ${vroom(v)}: ${rr?rr+'/5 – '+RATE[rr]:'ohne Sterne'}${sz?(sz==='g'?' · 💩':' · 💧'):''}`:`🏃 ${str(v.by,20)||'Jemand'} hat ${vroom(v)} verlassen`)}});
   visSeen=new Set(visits.map(v=>v.id));
   renderRooms();refreshPanel();
 }
