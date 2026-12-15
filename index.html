@@ -41,6 +41,7 @@ h1{font-size:clamp(38px,10vw,52px);font-weight:700}
 .sub{margin:6px 0 0;opacity:.88}
 .count{font:700 clamp(46px,13vw,72px)/.9 Fredoka,system-ui,sans-serif;color:var(--duck);text-align:right}
 .count small{display:block;font:800 15px/1.3 Nunito,sans-serif;color:#fff;opacity:.88}
+.wxl{font-weight:700;opacity:1;margin-top:8px}.wxl:empty{display:none}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .pill{min-height:44px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:0 16px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .pill[aria-pressed=true]{background:var(--duck);border-color:var(--duck);color:#211800}
@@ -52,12 +53,13 @@ h1{font-size:clamp(38px,10vw,52px);font-weight:700}
     <div class="top">
       <button id="meBtn" class="me" data-a="me">Name wählen</button>
       <span class="sp"></span>
-      <button class="me" data-a="settings">Teilen &amp; Push</button>
+      <button class="me" data-a="settings">Teilen</button>
     </div>
     <div class="hrow">
       <div>
         <h1>Klo-Ampel</h1>
         <p class="sub">3 WCs · 2 Bäder zum Duschen · live für alle im Haus</p>
+        <p class="sub wxl" id="wxl"></p>
       </div>
       <div class="count"><span id="cnt">–</span><small>frei</small></div>
     </div>
@@ -142,7 +144,7 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
     <button role="tab" data-a="tab" data-v="rank" aria-selected="false">Rangliste</button>
   </nav>
   <section id="panel" class="panel" role="tabpanel"></section>
-  <footer>Tipp: Ping einschalten – dann klingelt's, sobald ein Klo frei wird (solange die Seite offen ist). Für Meldungen bei geschlossener Seite: „Teilen &amp; Push“ → ntfy.</footer>
+  <footer>Tipp: Ping einschalten – dann klingelt's, sobald ein Klo frei wird (solange die Seite offen ist).</footer>
 </main>
 
 <style>
@@ -240,6 +242,12 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 .tvaw span{display:block;font-size:1vw;color:#9db5b3}.tvaw b{display:block;font-size:1.35vw;color:#fff;overflow:hidden;text-overflow:ellipsis}
 .tvfoot{margin-top:.9vw;font-size:1.05vw;color:#9db5b3}
 .tvfoot b{color:#ffcf33}
+.tvwx{display:-webkit-flex;display:flex;-webkit-flex:1 1 0;flex:1 1 0;-webkit-justify-content:center;justify-content:center;-webkit-align-items:flex-end;align-items:flex-end;margin:0 2vw}
+.wxc{text-align:center;margin:0 .9vw;min-width:5.5vw}
+.wxc span{display:block;font-size:1vw;color:#9db5b3;font-weight:800}
+.wxc b{display:block;font-family:Fredoka,Arial,sans-serif;font-weight:600;font-size:1.7vw;color:#fff;line-height:1.1}
+.wxc i{display:block;font-style:normal;font-size:.95vw;color:#8fd0ff;font-weight:800;min-height:1.2vw}
+.wxc.tm{border-left:2px solid #26434a;padding-left:1.6vw;margin-left:1.2vw}
 #tvvid{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:#000;cursor:auto}
 #tvcap{position:absolute;left:2vw;top:2vw;max-width:62vw;background:rgba(0,0,0,.7);color:#fff;border-radius:1vw;padding:.9vw 1.3vw;-webkit-transition:opacity .8s;transition:opacity .8s;pointer-events:none}
 #tvcap.off{opacity:0}
@@ -273,7 +281,44 @@ var KLO_WATER={h:'heiß',l:'lauwarm',k:'eiskalt'};
 var KLO_DEF='klo-ampel-default-rtdb.europe-west1.firebasedatabase.app';
 var KLO_TV=/[?&]tv(=|&|$)/.test(location.search)||location.hash==='#tv';
 var KLO_OK=false;
-var KLO_VERSION='13';
+var KLO_VERSION='14';
+var KLO_WX_URL='https://api.open-meteo.com/v1/forecast?latitude=50.2342&longitude=5.5041&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FBrussels&timeformat=unixtime&forecast_days=3';
+function KLO_wxCompact(j){
+  j=j&&typeof j==='object'?j:{};var hh=j.hourly||{},dd=j.daily||{},cu=j.current||{};
+  if(!hh.time||!hh.time.length||!dd.time||!dd.time.length)return null;
+  function arr(a,n){var o=[];for(var i=0;i<n;i++){var v=a&&a[i];o.push(typeof v==='number'?Math.round(v*10)/10:-99)}return o}
+  var n=Math.min(hh.time.length,72),m=dd.time.length;
+  return{at:new Date().getTime(),cur:{t:typeof cu.temperature_2m==='number'?cu.temperature_2m:-99,c:typeof cu.weather_code==='number'?cu.weather_code:-1,d:cu.is_day?1:0,ts:cu.time||0},
+    h:{ts:arr(hh.time,n),t:arr(hh.temperature_2m,n),c:arr(hh.weather_code,n),p:arr(hh.precipitation_probability,n),d:arr(hh.is_day,n)},
+    dd:{ts:arr(dd.time,m),mx:arr(dd.temperature_2m_max,m),mn:arr(dd.temperature_2m_min,m),c:arr(dd.weather_code,m),p:arr(dd.precipitation_probability_max,m)}};
+}
+function KLO_wxSlots(w,nowMs){
+  w=w&&typeof w==='object'?w:{};var h=w.h||{},ts=h.ts||[],nowS=nowMs/1000,k=-1,i,out={hours:[]};
+  if(!(nowMs-(+w.at||0)<6*3600000))return null;
+  for(i=0;i<ts.length;i++){if(ts[i]<=nowS&&nowS<ts[i]+3600){k=i;break}}
+  if(k<0)return null;
+  function at(j){return{ts:ts[j],t:h.t[j],c:h.c[j],d:h.d[j],p:h.p[j]}}
+  out.now=at(k);var cu=w.cur||{};if(cu.ts&&Math.abs(nowS-cu.ts)<5400&&cu.t>-99){out.now.t=cu.t;out.now.c=cu.c;out.now.d=cu.d}
+  for(var s=1;s<=4;s++){var j=k+2*s;if(j<ts.length)out.hours.push(at(j))}
+  var dd=w.dd||{},dts=dd.ts||[];
+  for(i=0;i<dts.length;i++){if(dts[i]>nowS){out.tom={mx:dd.mx[i],mn:dd.mn[i],c:dd.c[i],p:dd.p[i],ts:dts[i]};break}}
+  return out;
+}
+function KLO_wxKind(c,d){c=+c;if(c===0||c===1)return d===0?'moon':'sun';if(c===2)return d===0?'cloud':'part';if(c===45||c===48)return 'fog';if((c>=51&&c<=67)||(c>=80&&c<=82))return 'rain';if((c>=71&&c<=77)||c===85||c===86)return 'snow';if(c>=95)return 'storm';return 'cloud'}
+function KLO_wxPre(c){return KLO_wxKind(c,1)==='snow'?'Schnee':'Regen'}
+function KLO_wxLabel(c,d){c=+c;if(c===0)return d===0?'Klar':'Sonnig';if(c===1)return 'Heiter';if(c===2)return 'Teils bewölkt';if(c===3)return 'Bedeckt';if(c===45||c===48)return 'Nebel';if(c>=51&&c<=57)return 'Niesel';if(c>=61&&c<=67)return 'Regen';if(c>=80&&c<=82)return 'Schauer';if(c>=71&&c<=77)return 'Schnee';if(c===85||c===86)return 'Schneeschauer';if(c>=95)return 'Gewitter';return 'Bewölkt'}
+function KLO_wxIcon(c,d,size){
+  var k=KLO_wxKind(c,d),cl='<path d="M9 25h15a6 6 0 0 0 0-12 8 8 0 0 0-15-2A6.5 6.5 0 0 0 9 25z" fill="#d5dde0"/>',s='';
+  if(k==='sun')s='<circle cx="16" cy="16" r="6.5" fill="#ffcf33"/><g stroke="#ffcf33" stroke-width="2.4" stroke-linecap="round"><path d="M16 2.5v4M16 25.5v4M2.5 16h4M25.5 16h4M6.5 6.5l2.8 2.8M22.7 22.7l2.8 2.8M6.5 25.5l2.8-2.8M22.7 9.3l2.8-2.8"/></g>';
+  else if(k==='moon')s='<path d="M20 4a12 12 0 1 0 8 19A10 10 0 0 1 20 4z" fill="#e7f1ef"/>';
+  else if(k==='part')s='<circle cx="11" cy="11" r="5.5" fill="#ffcf33"/><g stroke="#ffcf33" stroke-width="2" stroke-linecap="round"><path d="M11 1.5v2.5M1.5 11h2.5M4.3 4.3l1.8 1.8M17.7 4.3l-1.8 1.8"/></g>'+cl;
+  else if(k==='fog')s='<g stroke="#d5dde0" stroke-width="2.6" stroke-linecap="round"><path d="M5 11h22M3 17h22M7 23h20"/></g>';
+  else if(k==='rain')s=cl+'<g stroke="#47a8ff" stroke-width="2.4" stroke-linecap="round"><path d="M11 26l-1.5 4M17 26l-1.5 4M23 26l-1.5 4"/></g>';
+  else if(k==='snow')s=cl+'<g fill="#fff"><circle cx="11" cy="29" r="1.6"/><circle cx="17" cy="30" r="1.6"/><circle cx="23" cy="29" r="1.6"/></g>';
+  else if(k==='storm')s=cl+'<path d="M17 20l-4 7h4l-2 5 6-8h-4l2-4z" fill="#ffcf33"/>';
+  else s=cl;
+  return '<svg viewBox="0 0 32 32" style="width:'+size+';height:'+size+';display:block;margin:0 auto" aria-hidden="true">'+s+'</svg>';
+}
 (function(){
   var started=false;
   function hostFrom(s){
@@ -297,11 +342,11 @@ var KLO_VERSION='13';
     if(!host){try{host=hostFrom(JSON.parse(localStorage.getItem('klo.db')))}catch(e){}}
     if(!host)host=KLO_DEF;
     var R=KLO_ROOMS,IDS=[],i;for(i=0;i<R.length;i++)IDS.push(R[i][0]);
-    var rooms={},visits=[],comments=[],err='',seen={r:'',v:'',c:'',t:null},tv={first:true,open:false,prev:{},player:null,api:0,waiting:null,lastTs:0,muted:false,fbT:0,done:{},qn:0,msg:'',hint:'',hintUntil:0,adv:0,nextCmd:null,fs:null,capT:0,ct:0,dur:0,pst:-1,pstAt:0,lastMsg:0,started:false,startAt:0,reloads:0,reloadCmd:null,statKey:'',cfgQ:'auto',curQ:'auto',mode:'simple',simple:true,loadAt:0,basePos:0,pausedPos:-1,lastProg:0,stalls:0,openAt:0,pq:'',pr:0},tk={newest:null,mode:'wait',pos:0,until:0};
+    var rooms={},visits=[],comments=[],err='',seen={r:'',v:'',c:'',t:null},tv={first:true,open:false,prev:{},player:null,api:0,waiting:null,lastTs:0,muted:false,fbT:0,done:{},qn:0,msg:'',hint:'',hintUntil:0,adv:0,nextCmd:null,fs:null,capT:0,ct:0,dur:0,pst:-1,pstAt:0,lastMsg:0,started:false,startAt:0,reloads:0,reloadCmd:null,statKey:'',wx:{},wxTry:0,cfgQ:'auto',curQ:'auto',mode:'simple',simple:true,loadAt:0,basePos:0,pausedPos:-1,lastProg:0,stalls:0,openAt:0,pq:'',pr:0},tk={newest:null,mode:'wait',pos:0,until:0};
     var root=document.getElementById('tvroot');
     document.documentElement.className+=' tvmode';
     root.removeAttribute('hidden');
-    root.innerHTML='<div class="tvh"><div><h1>Klo-Ampel</h1><p id="tvsub"></p></div><div class="tvfree"><span id="tvcnt">–</span><small>frei</small></div></div><div class="tvrooms" id="tvrooms"></div><div class="tvlow"><div class="tvbox l"><h2>Live-Ticker &amp; Klo-Talk</h2><div class="tvwrap"><div class="tvscroll" id="tvscroll"><div id="tvticker"></div></div><div class="tvfade"></div></div></div><div class="tvbox r"><h2>Hall of Fame &amp; Shame</h2><div id="tvaw" class="tvaws"></div></div></div><div class="tvfoot" id="tvfoot"></div><div id="tvvid" hidden><div id="ytbox"></div><div id="tvcap" class="off"><b id="tvvby"></b><span id="tvvmsg"></span></div></div>';
+    root.innerHTML='<div class="tvh"><div><h1>Klo-Ampel</h1><p id="tvsub"></p></div><div class="tvwx" id="tvwx"></div><div class="tvfree"><span id="tvcnt">–</span><small>frei</small></div></div><div class="tvrooms" id="tvrooms"></div><div class="tvlow"><div class="tvbox l"><h2>Live-Ticker &amp; Klo-Talk</h2><div class="tvwrap"><div class="tvscroll" id="tvscroll"><div id="tvticker"></div></div><div class="tvfade"></div></div></div><div class="tvbox r"><h2>Hall of Fame &amp; Shame</h2><div id="tvaw" class="tvaws"></div></div></div><div class="tvfoot" id="tvfoot"></div><div id="tvvid" hidden><div id="ytbox"></div><div id="tvcap" class="off"><b id="tvvby"></b><span id="tvvmsg"></span></div></div>';
     var $=function(id){return document.getElementById(id)};
 
     function name(id){var d=o(rooms[id]);if(typeof d.name==='string'&&d.name.replace(/\s/g,''))return d.name.replace(/^\s+|\s+$/g,'').slice(0,30);for(var k=0;k<R.length;k++)if(R[k][0]===id)return R[k][1];return id}
@@ -327,7 +372,8 @@ var KLO_VERSION='13';
       $('tvrooms').innerHTML=h;
       $('tvcnt').innerHTML=free+'/'+IDS.length;
       var d=new Date();
-      $('tvsub').innerHTML='Live-Anzeige · '+two(d.getHours())+':'+two(d.getMinutes())+' Uhr';
+      $('tvsub').innerHTML='Live-Anzeige · Rendeux · '+two(d.getHours())+':'+two(d.getMinutes())+' Uhr';
+      renderWx();
       renderMini();
     }
     function renderLow(){
@@ -397,6 +443,7 @@ var KLO_VERSION='13';
     pollRooms();pollVisits();pollComments();
     setInterval(pollRooms,3000);setInterval(pollVisits,20000);setInterval(pollComments,20000);
     pollTv();setInterval(pollTv,2000);pollQ();setInterval(pollQ,5000);
+    pollWx();setInterval(pollWx,5*60000);
     setInterval(function(){
       if(tv.open)return;
       var x=new XMLHttpRequest();x.open('GET',location.pathname+'?check='+now(),true);x.timeout=15000;
@@ -417,6 +464,26 @@ var KLO_VERSION='13';
       if(tk.mode==='end'){if(t>tk.until)tk.mode='up';return}
       if(tk.mode==='up'){tk.pos-=14;if(tk.pos<=0){tk.pos=0;tk.mode='wait';tk.until=t+10000}box.scrollTop=tk.pos}
     },45);
+    /* ---------- Wetter Rendeux ---------- */
+    function wxT(v){return v>-99?Math.round(v)+'°':'–'}
+    function renderWx(){
+      var el=$('tvwx');if(!el)return;
+      var s=KLO_wxSlots(tv.wx,now());if(!s){el.innerHTML='';return}
+      function cell(lbl,c,d,t,p){return '<div class="wxc"><span>'+lbl+'</span>'+KLO_wxIcon(c,d,'2.6vw')+'<b>'+t+'</b><i>'+(p>=20?p+' % '+KLO_wxPre(c):'')+'</i></div>'}
+      var h=cell('Jetzt',s.now.c,s.now.d,wxT(s.now.t),s.now.p);
+      for(var i=0;i<s.hours.length;i++){var x=s.hours[i];h+=cell(two(new Date(x.ts*1000).getHours())+' Uhr',x.c,x.d,wxT(x.t),x.p)}
+      if(s.tom)h+='<div class="wxc tm"><span>Morgen</span>'+KLO_wxIcon(s.tom.c,1,'2.6vw')+'<b>'+wxT(s.tom.mn)+' / '+wxT(s.tom.mx)+'</b><i>'+(s.tom.p>=20?s.tom.p+' % '+KLO_wxPre(s.tom.c):KLO_wxLabel(s.tom.c,1))+'</i></div>';
+      el.innerHTML=h;
+    }
+    function wxDirect(){
+      if(tv.wxTry&&now()-tv.wxTry<30*60000)return;tv.wxTry=now();
+      var x=new XMLHttpRequest();x.open('GET',KLO_WX_URL,true);x.timeout=15000;
+      x.onload=function(){if(x.status!==200)return;var c=null;try{c=KLO_wxCompact(JSON.parse(x.responseText))}catch(e){}if(c){tv.wx=c;renderWx();rest('weather',c,'PUT')}};
+      x.send();
+    }
+    function pollWx(){
+      get('weather','',function(t){var v=null;try{v=JSON.parse(t)}catch(e){}v=o(v);if(num(v.at,0,9e15)>num(o(tv.wx).at,0,9e15)){tv.wx=v;renderWx()}if(now()-num(o(tv.wx).at,0,9e15)>45*60000)wxDirect()});
+    }
     /* ---------- YouTube auf dem TV ---------- */
     function cmd(fn,arg){if(tv.simple)return;var f=$('ytframe');if(!f||!f.contentWindow)return;try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:arg||[],id:'klo',channel:'widget'}),'*')}catch(e){}}
     function rest(path,val,method){try{var x=new XMLHttpRequest();x.open('POST','https://'+host+'/klo/'+path+'.json?x-http-method-override='+method,true);x.send(val===undefined?'':JSON.stringify(val))}catch(e){}}
@@ -609,12 +676,11 @@ let me=obj(ls.get('klo.me'));
 if(!me.dev){me.dev=Math.random().toString(36).slice(2,10)+now().toString(36);ls.set('klo.me',me)}
 let host=cleanHost(new URLSearchParams(location.search).get('db'))||cleanHost(ls.get('klo.db'))||window.KLO_DEF;
 if(host&&host!==window.KLO_DEF)ls.set('klo.db',host);
-let F=null,live=false,online=false,everOnline=false,noteKind='',cfg={},tvState={},tvSeen=false,tvQueue=[],tvqSeen=null,tvStat={},tvCfg={};
+let wx={},F=null,live=false,online=false,everOnline=false,noteKind='',cfg={},tvState={},tvSeen=false,tvQueue=[],tvqSeen=null,tvStat={},tvCfg={};
 let rooms={},visits=[],comments=[],tab='rev',filt='',bell=!!ls.get('klo.bell'),actx=null;
 let prev=null,visSeen=null,comSeen=null,rv=null,pick='',pend=null;
 const appLink=()=>location.origin+location.pathname+(host===window.KLO_DEF?'':'?db='+host);
 const tvLink=()=>location.host+location.pathname+'?tv'+(host===window.KLO_DEF?'':'&db='+host);
-const topic=()=>host?'kloampel-'+fnv(host)+fnv('t'+host):'';
 
 function rname(id){const d=obj(rooms[id]);const def=(ROOMS.find(r=>r[0]===id)||[id,id])[1];return typeof d.name==='string'&&d.name.trim()?d.name.trim().slice(0,30):def}
 function vroom(v){return IDS.includes(v.room)?rname(v.room):str(v.roomName,30)||'?'}
@@ -669,10 +735,10 @@ function paintMe(){$('#meBtn').textContent=me.nick?`${me.ava||'🦆'} ${me.nick}
 function showNote(k){
   if(k!==undefined)noteKind=k;
   const m={
-    local:'Testmodus: Änderungen siehst nur du. Zum Live-Schalten unter „Teilen & Push“ eure Datenbank verbinden.',
+    local:'Testmodus: Änderungen siehst nur du. Zum Live-Schalten unter „Teilen“ eure Datenbank verbinden.',
     loading:'Verbinde mit eurer Klo-Datenbank …',
     nofb:'Die Datenbank-Bibliothek ließ sich nicht laden. Internet da? Seite neu laden.',
-    noconn:'Keine Verbindung zur Datenbank. Stimmt die Adresse? Prüfen unter „Teilen & Push“.',
+    noconn:'Keine Verbindung zur Datenbank. Stimmt die Adresse? Prüfen unter „Teilen“.',
     denied:'Die Datenbank verweigert den Zugriff – vermutlich ist der Firebase-Testmodus abgelaufen. In Firebase unter Realtime Database → Regeln das Datum verlängern.'
   };
   let t=m[noteKind]||'';
@@ -734,12 +800,6 @@ function sheet(h){$('#shb').innerHTML=h;$('#sheet').hidden=false;document.body.c
 function hideSheet(){$('#sheet').hidden=true;$('#shb').innerHTML='';document.body.classList.remove('lock')}
 function close(){if(rv){submitRv(false);return}hideSheet();pend=null}
 
-/* ---------- Push über ntfy.sh ---------- */
-function notify(msg,title,prio,tags){
-  if(!live||cfg.push===false||!topic())return;
-  const q=new URLSearchParams({title:title||'Klo-Ampel',priority:String(prio||3),tags:tags||'toilet',click:appLink()});
-  try{fetch('https://ntfy.sh/'+topic()+'?'+q,{method:'POST',body:msg,mode:'no-cors'}).catch(()=>{})}catch(e){}
-}
 
 /* ---------- Speichern ---------- */
 function ready(fn){if(!me.nick){pend=fn||null;openName();return false}return true}
@@ -783,8 +843,6 @@ async function claim(id,act){
   if(res==='timeout'){toast('Keine Verbindung – nochmal versuchen');return}
   if(!res||!res.committed){toast('Zu spät – '+(who||'jemand')+' war schneller 😅');return}
   toast(hi);
-  if(act==='dusche')notify(`${me.ava||'🦆'} ${me.nick} duscht in ${rname(id)}`,'🚿 '+rname(id)+' besetzt (Dusche)',2,'shower');
-  else notify(`${me.ava||'🦆'} ${me.nick} hat ${rname(id)} besetzt`,'🔴 '+rname(id)+' besetzt',2,'red_circle');
 }
 function release(id,review){
   if(!ready())return;
@@ -797,7 +855,6 @@ function forceFree(id){
   hideSheet();
   putRoom(id,{...obj(rooms[id]),status:'free',act:'',by:'',ava:'',byId:'',since:now(),last:me.nick});
   toast(rname(id)+' ist freigegeben');
-  notify(`${me.nick} hat ${rname(id)} notfall-freigegeben`,'🟢 '+rname(id)+' ist frei',3,'green_circle');
 }
 
 /* ---------- Bewertung ---------- */
@@ -846,17 +903,14 @@ function submitRv(rated){
     addDoc('visits',v);
     if(w)putRoom(r.id,{...obj(rooms[r.id]),water:{t:w,ts:now(),by:me.nick}});
     hideSheet();toast(w==='k'?'Danke – Warnung ist raus 🥶':'Frisch geduscht 🚿');
-    notify(`${me.nick} hat ${v.dur} min geduscht${w?' – Wasser '+WL[w]:''}`,(w==='k'?'🥶 Warmwasser alle: ':'🟢 ')+rname(r.id)+(w==='k'?'':' ist frei'),w==='k'?4:3,'shower');
     return;
   }
   if(rated)Object.assign(v,{rolls:r.rolls,size:r.size,stink:r.stink,text:(($('#rvX')||{}).value||'').trim().slice(0,280)});
   addDoc('visits',v);
-  if(!rated){hideSheet();toast('Weg ist er/sie 🏃');notify(`${me.nick} ist raus – ${rname(r.id)} ist wieder frei`,'🟢 '+rname(r.id)+' ist frei',3,'green_circle');return}
+  if(!rated){hideSheet();toast('Weg ist er/sie 🏃');return}
   const patch={},mm=STINK[v.stink][2];
   if(mm){patch.stinkUntil=now()+mm*60000;patch.stinkBy=me.nick}
   if(Object.keys(patch).length)putRoom(r.id,{...obj(rooms[r.id]),...patch});
-  const txt=reviewText(v);
-  notify(txt,(mm?'☣️ Stinkwarnung: ':'🟢 ')+rname(r.id)+(mm?'':' ist frei'),mm?4:3,mm?'skull':'green_circle');
   hideSheet();toast(mm?'Danke! Stinkwarnung ist an ☣️':'Danke für den Bericht 🧻');
 }
 
@@ -891,14 +945,9 @@ function openSetup(){
 }
 function openSettings(){
   if(!host){openSetup();return}
-  const tp=topic(),on=cfg.push!==false;
-  sheet(`<h2>Teilen &amp; Push</h2>
+  sheet(`<h2>Teilen</h2>
 <h4>Gruppen-Link</h4><p class="mute">Wer diesen Link öffnet, ist sofort in eurer Klo-Ampel – ohne Konto.</p><p class="code">${esc(appLink())}</p>
 <div class="row"><button class="btn" data-a="copy" data-v="${esc(appLink())}">Link kopieren</button></div>
-<h4>Push aufs Handy (auch wenn die Seite zu ist)</h4><ol><li>Gratis-App „ntfy“ installieren (App Store / Play Store), kein Konto nötig.</li><li>Plus antippen und dieses Thema abonnieren:</li></ol><p class="code">${esc(tp)}</p>
-<div class="row"><button class="btn ghost" data-a="copy" data-v="${esc(tp)}">Thema kopieren</button><a class="btn ghost" href="https://ntfy.sh/${esc(tp)}" target="_blank" rel="noopener">Im Browser öffnen</a></div>
-<p class="mute">Besetzt-Meldungen kommen leise, Stinkwarnungen und Klopapier-Alarm laut.</p>
-<button class="btn ghost" data-a="pushToggle" style="width:100%">Push für alle: ${on?'AN – ausschalten':'AUS – einschalten'}</button>
 <h4>Fernseher-Anzeige</h4><p class="mute">Große Live-Ansicht ohne Knöpfe – einfach im Browser des Fernsehers öffnen:</p><p class="code">${esc(tvLink())}</p>
 <h4>Datenbank</h4><p class="code">${esc(host)}</p><button class="btn ghost" data-a="setup" style="width:100%">Andere Datenbank verbinden</button><p class="mute" style="margin-top:14px">Version ${esc(window.KLO_VERSION)}</p>`);
 }
@@ -913,8 +962,8 @@ function unlockAudio(){try{if(!actx){const C=window.AudioContext||window.webkitA
 const A={
   claim:id=>claim(id,'klo'),shower:id=>claim(id,'dusche'),done:id=>release(id,true),undo:id=>release(id,false),free:id=>forceFree(id),
   clear:id=>{hideSheet();patchRoom(id,{stinkUntil:0,stinkBy:''},'Wieder fresh 🌸')},
-  stink:id=>{hideSheet();if(patchRoom(id,{stinkUntil:now()+600000,stinkBy:me.nick||''},'Stinkwarnung ausgelöst ☣️'))notify(`${me.nick} warnt: ${rname(id)} 10 min nicht betreten!`,'☣️ Stinkwarnung: '+rname(id),4,'skull')},
-  paper:id=>{const e=obj(rooms[id]).paper===false;hideSheet();if(patchRoom(id,{paper:e},e?'Klopapier aufgefüllt 🧻':'Klopapier-Alarm ausgelöst 🧻')&&!e)notify(`Klopapier-Alarm in ${rname(id)}! Wer bringt Nachschub?`,'🧻 Klopapier leer',4,'roll_of_paper')},
+  stink:id=>{hideSheet();patchRoom(id,{stinkUntil:now()+600000,stinkBy:me.nick||''},'Stinkwarnung ausgelöst ☣️')},
+  paper:id=>{const e=obj(rooms[id]).paper===false;hideSheet();patchRoom(id,{paper:e},e?'Klopapier aufgefüllt 🧻':'Klopapier-Alarm ausgelöst 🧻')},
   rename:id=>{const v=($('#rn')||{}).value||'';hideSheet();patchRoom(id,{name:v.trim().slice(0,30)},'Umbenannt ✓')},
   info:id=>openRoom(id),me:()=>openName(),settings:()=>openSettings(),setup:()=>openSetup(),
   ava:(id,v)=>{pick=v;document.querySelectorAll('.avas button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))},
@@ -972,7 +1021,6 @@ const A={
     tvWrite(q);
     if(v==='stop'){hideSheet();toast('Der TV zeigt wieder die Ampel 🚦')}
   },
-  pushToggle:()=>{if(!live)return;Promise.resolve(F.set(R('cfg/push'),cfg.push===false)).catch(fail);cfg.push=cfg.push===false;openSettings()},
   localMode:()=>{hideSheet();showNote('local')},
   setDb:()=>{
     const h=cleanHost(($('#dbu')||{}).value);
@@ -998,10 +1046,28 @@ document.addEventListener('submit',e=>{
   const room=$('#cr').value;
   addDoc('comments',{by:me.nick,ava:me.ava||'🦆',dev:me.dev,text,room,ts:now()});
   ta.value='';toast('Gepostet 💬');
-  notify(text,`💬 ${me.nick}${IDS.includes(room)?' über '+rname(room):''}`,3,'speech_balloon');
 });
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderRooms();renderTvBar()}});
 setInterval(renderTvBar,30000);
+
+/* ---------- Wetter Rendeux ---------- */
+const WXE={sun:'☀️',moon:'🌙',part:'⛅',cloud:'☁️',fog:'🌫️',rain:'🌧️',snow:'🌨️',storm:'⛈️'};
+function renderWx(){
+  const el=$('#wxl'),s=window.KLO_wxSlots(wx,now());if(!el)return;
+  if(!s){el.textContent='';return}
+  const t=v=>v>-99?Math.round(v)+'°':'–',e=(c,d)=>WXE[window.KLO_wxKind(c,d)]||'';
+  const hs=s.hours.slice(0,3).map(x=>`${new Date(x.ts*1000).getHours()} Uhr ${e(x.c,x.d)} ${t(x.t)}`).join(' · ');
+  const tm=s.tom?` · Morgen ${e(s.tom.c,1)} ${t(s.tom.mn)}/${t(s.tom.mx)}${s.tom.p>=20?`, ${s.tom.p} % ${window.KLO_wxPre(s.tom.c)}`:''}`:'';
+  el.textContent=`Rendeux: ${e(s.now.c,s.now.d)} ${t(s.now.t)} ${window.KLO_wxLabel(s.now.c,s.now.d)} · ${hs}${tm}`;
+}
+let wxBusy=false;
+async function wxRefresh(force){
+  if(wxBusy||(!force&&now()-T(obj(wx).at)<30*60000))return;
+  wxBusy=true;
+  try{const r=await fetch(window.KLO_WX_URL);if(r.ok){const c=window.KLO_wxCompact(await r.json());if(c){wx=c;renderWx();if(live)Promise.resolve(F.set(R('weather'),clean(c))).catch(()=>{})}}}catch(e){}
+  wxBusy=false;
+}
+setInterval(()=>{renderWx();wxRefresh(false)},5*60000);
 
 /* ---------- YouTube auf dem Fernseher ---------- */
 function updNoted(){document.body.classList.toggle('noted',!$('#note').hidden||!$('#tvbar').hidden)}
@@ -1161,13 +1227,13 @@ async function connect(){
   d.onValue(R('rooms'),s=>onRooms(s.val()),dbErr);
   d.onValue(d.query(R('visits'),d.orderByChild('end'),d.limitToLast(500)),s=>onVisits(s.val()),dbErr);
   d.onValue(d.query(R('comments'),d.orderByChild('ts'),d.limitToLast(200)),s=>onComments(s.val()),dbErr);
-  d.onValue(R('cfg'),s=>{cfg=obj(s.val())},()=>{});
   d.onValue(R('tv'),s=>{
     const v=obj(s.val()),old=obj(tvState);tvState=v;
     if(tvSeen&&v.ts&&v.ts!==old.ts&&v.state==='play'&&v.dev!==me.dev)toast(`📺 ${str(v.by,20)||'Jemand'} zeigt ein Video auf dem TV`);
     if(tvSeen&&v.state==='error'&&old.state!=='error')toast('📺 Das Video ließ sich auf dem TV nicht abspielen');
     tvSeen=true;renderTvBar();refreshTv();
   },()=>{});
+  d.onValue(R('weather'),s=>{const v=obj(s.val());if(T(v.at)>T(obj(wx).at)){wx=v;renderWx()}wxRefresh(false)},()=>{wxRefresh(false)});
   d.onValue(R('tvstat'),s=>{tvStat=obj(s.val());refreshTv()},()=>{});
   d.onValue(R('tvcfg'),s=>{tvCfg=obj(s.val());refreshTv()},()=>{});
   d.onValue(R('tvq'),s=>{
@@ -1180,6 +1246,7 @@ async function connect(){
 }
 
 renderPanel();renderAll();
+setTimeout(()=>{if(!live)wxRefresh(true)},8000);
 if(host){connect();if(location.hash==='#teilen'){history.replaceState(null,'',location.pathname+location.search);setTimeout(openSettings,300)}}
 else setTimeout(openSetup,200);
 }
