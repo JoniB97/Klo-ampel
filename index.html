@@ -189,17 +189,15 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 /* Fernseher-Ansicht: nur alte, überall laufende CSS-Regeln · Drei-Streifen-Look */
 .tvmode body>*{display:none!important}
 .tvmode #tvroot{display:-webkit-flex!important;display:flex!important}
-.tvmode #tvstripes{display:block!important}
+.tvmode #tvstripes,.tvmode #tvwinter,.tvmode #tvcat.on{display:block!important}
 .tvmode body{background:#000;background-image:none;color:#fff;overflow:hidden}
-#tvroot{height:100vh;-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-flex-direction:column;flex-direction:column;padding:1.5vw 4.9vw 1.1vw;font-family:Nunito,Arial,sans-serif;cursor:none;background:#000}
+#tvroot{height:100vh;-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-flex-direction:column;flex-direction:column;padding:1.5vw 3.2vw 1.1vw;font-family:Nunito,Arial,sans-serif;cursor:none;background:#000}
 .tvsl,.tvsr{position:fixed;top:0;bottom:0;width:3vw}
 .tvsl{left:1.3vw}.tvsr{right:1.3vw}
 .tvsl i,.tvsr i{float:left;width:.5vw;height:100%;background:#fff;margin-right:.5vw}
 .tvh,.tvrooms,.tvfoot{-webkit-flex:none;flex:none}
 .tvh{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:1.3vw}
-.tvh h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:3.3vw;line-height:1;margin:0;color:#fff;text-transform:uppercase;letter-spacing:.1vw;white-space:nowrap}
-.tv3{margin:.55vw 0 .45vw}
-.tv3 i{display:block;height:.3vw;background:#fff;margin-bottom:.3vw}
+.tvh h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:3.3vw;line-height:1;margin:0 0 .5vw;color:#fff;text-transform:uppercase;letter-spacing:.1vw;white-space:nowrap}
 #tvsub{margin:0;font-size:1.25vw;color:#b8b8b8;font-weight:800;white-space:nowrap}
 .tvclk{-webkit-flex:none;flex:none;margin-left:2.8vw;text-align:center}
 .tvclk b{display:block;font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:4.6vw;line-height:1;color:#fff;letter-spacing:.1vw}
@@ -207,15 +205,12 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 .tvfree{-webkit-flex:none;flex:none;font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:4.2vw;line-height:.9;color:#fff;text-align:right}
 .tvfree small{display:block;font-family:Nunito,Arial,sans-serif;font-size:1.25vw;color:#b8b8b8;font-weight:800;margin-top:.45vw;text-transform:uppercase;letter-spacing:.15vw}
 .tvrooms{display:-webkit-flex;display:flex}
-.tvroom{position:relative;-webkit-flex:1 1 0;flex:1 1 0;width:0;margin-right:1vw;background:#111;border:.3vw solid #333;border-radius:1vw;padding:1vw .6vw 1vw 1.9vw;text-align:center;overflow:hidden}
+.tvroom{position:relative;-webkit-flex:1 1 0;flex:1 1 0;width:0;margin-right:1vw;background:#111;border:.3vw solid #333;border-radius:1vw;padding:1vw;text-align:center;overflow:hidden}
 .tvroom:last-child{margin-right:0}
 .tvroom.gap{margin-left:1.6vw}
-.tvroom .s3{position:absolute;top:0;bottom:0;left:.5vw;width:1.4vw}
-.tvroom .s3 i{float:left;width:.24vw;height:100%;margin-right:.24vw;background:#fff}
 .tvroom.free{border-color:#1fbf5b;background:#09180e}
 .tvroom.busy{border-color:#ff4136;background:#1f0908}
 .tvroom.stink{border-color:#ffc400;background:#1f1905}
-.free .s3 i{background:#1fbf5b}.busy .s3 i{background:#ff4136}.stink .s3 i{background:#ffc400}
 .tvlt{display:inline-block;background:#1b1b1b;border:.15vw solid #2c2c2c;border-radius:2.4vw;padding:.45vw .5vw;margin-bottom:.7vw;white-space:nowrap}
 .tvlt i{display:inline-block;vertical-align:middle;width:3vw;height:3vw;border-radius:50%;background:#333;margin:0 .28vw}
 .busy .tvlt .r{background:#ff4136;box-shadow:0 0 1.6vw #ff4136}
@@ -235,9 +230,7 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 .tvfade{position:absolute;left:0;right:0;bottom:0;height:2.4vw;background:-webkit-linear-gradient(top,rgba(17,17,17,0),#111);background:linear-gradient(rgba(17,17,17,0),#111)}
 .tvbox.r{-webkit-flex:1 1 0;flex:1 1 0;width:0}
 .tvaws{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
-.tvbox h2{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:1.6vw;color:#fff;margin:0 0 .4vw;text-transform:uppercase;letter-spacing:.08vw;white-space:nowrap}
-.tvbox h2 .h3s{-webkit-flex:1 1 0;flex:1 1 0;margin-left:1.2vw}
-.h3s i{display:block;height:.22vw;background:#fff;margin:.22vw 0}
+.tvbox h2{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:1.6vw;color:#fff;margin:0 0 .4vw;text-transform:uppercase;letter-spacing:.08vw;white-space:nowrap}
 .tvev{font-size:1.3vw;line-height:1.35;padding:.5vw 0;border-top:1px solid #262626}
 .tvev .tl{display:inline-block;font-style:normal;background:#fff;color:#000;border-radius:.4vw;padding:0 .5vw;font-size:1vw;font-weight:800;margin-right:.3vw;vertical-align:.1vw}
 .tvev .tl.s{background:#8fd0ff;color:#06222e}
@@ -253,8 +246,47 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 .wxc span{display:block;font-size:1vw;color:#b8b8b8;font-weight:800}
 .wxc b{display:block;font-family:Fredoka,Arial,sans-serif;font-weight:600;font-size:1.7vw;color:#fff;line-height:1.1}
 .wxc i{display:block;font-style:normal;font-size:.95vw;color:#8fd0ff;font-weight:800;min-height:1.2vw}
-.wxs{-webkit-flex:none;flex:none;width:1.8vw;height:5.6vw;margin:0 .8vw 0 1.1vw}
-.wxs i{float:left;width:.2vw;height:100%;background:#fff;margin-right:.3vw}
+.wxc.tm{border-left:2px solid #333;padding-left:1.4vw;margin-left:1vw}
+/* Tri-Poloski-Edition: drei Streifen nur an den Seiten */
+.ed-tri #tvroot{padding-left:4.9vw;padding-right:4.9vw}
+/* Wintertraum-Edition */
+.tvmode.ed-winter body{background:#071830;background-image:-webkit-linear-gradient(top,#040d1c,#0c2645);background-image:linear-gradient(#040d1c,#0c2645)}
+.ed-winter #tvroot{background:transparent;position:relative;z-index:2;padding:3vw 4.2vw 3vw}
+.ed-winter #tvsub,.ed-winter .tvclk span,.ed-winter .tvfree small,.ed-winter .wxc span{color:#bcd5ee}
+.ed-winter .tvh h1{text-shadow:0 0 1.4vw rgba(140,205,255,.6)}
+.ed-winter .tvfree,.ed-winter .tvbox h2{color:#c4e8ff}
+.ed-winter .tvroom{background:#0e2039}
+.ed-winter .tvroom.free{background:#082a2b}
+.ed-winter .tvroom.busy{background:#2b1124}
+.ed-winter .tvroom.stink{background:#2a2414}
+.ed-winter .tvlt{background:#081426;border-color:#22395a}
+.ed-winter .tvlt i{background:#22354f}
+.ed-winter .tvstat{border-top-color:#2a4767;color:#abc4dc}
+.ed-winter .tvbox{background:#0d1e34;border-color:#1f3b5c}
+.ed-winter .tvfade{background:-webkit-linear-gradient(top,rgba(13,30,52,0),#0d1e34);background:linear-gradient(rgba(13,30,52,0),#0d1e34)}
+.ed-winter .tvev{border-top-color:#1f3b5c}
+.ed-winter .tvev span,.ed-winter .tvaw span,.ed-winter .tvfoot{color:#abc4dc}
+.ed-winter .tvev .tl.k{background:#25415f}
+.ed-winter .wxc.tm{border-left-color:#2a4767}
+#tvwinter{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;z-index:1}
+.flk{position:absolute;top:-2vh;border-radius:50%;background:#fff;-webkit-animation:kfa 14s linear infinite;animation:kfa 14s linear infinite}
+.flk.b{-webkit-animation-name:kfb;animation-name:kfb}
+@-webkit-keyframes kfa{0%{-webkit-transform:translate(0,0)}50%{-webkit-transform:translate(1.5vw,53vh)}100%{-webkit-transform:translate(0,106vh)}}
+@keyframes kfa{0%{transform:translate(0,0)}50%{transform:translate(1.5vw,53vh)}100%{transform:translate(0,106vh)}}
+@-webkit-keyframes kfb{0%{-webkit-transform:translate(0,0)}50%{-webkit-transform:translate(-1.5vw,53vh)}100%{-webkit-transform:translate(0,106vh)}}
+@keyframes kfb{0%{transform:translate(0,0)}50%{transform:translate(-1.5vw,53vh)}100%{transform:translate(0,106vh)}}
+.icl{position:absolute;top:0;left:0;right:0;height:2.8vw;overflow:hidden;white-space:nowrap;text-align:center}
+.icl b{display:block;height:.5vw;background:#eef8ff;border-radius:0 0 .4vw .4vw}
+.icl i{display:inline-block;vertical-align:top;width:0;height:0;border-left:.42vw solid transparent;border-right:.42vw solid transparent;border-top:1.4vw solid #cfeaff;margin:0 .33vw;opacity:.85}
+.drift{position:absolute;left:0;right:0;bottom:0;height:3vw}
+.drift i{position:absolute;border-radius:50%;background:#e9f5ff}
+.tree{position:absolute;bottom:.9vw;width:3.2vw;height:5.6vw}
+/* Die Katze */
+#tvcat{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;overflow:hidden}
+#tvcat.full{background:rgba(2,8,18,.62)}
+.catw{position:absolute;text-align:center}
+.catb{display:inline-block;background:#fff;color:#111;font-family:Fredoka,Arial,sans-serif;font-weight:700;border-radius:3vw;letter-spacing:.1vw;white-space:nowrap;box-shadow:0 .3vw 1.2vw rgba(0,0,0,.45)}
+.catf svg,.catf img{display:block;width:100%}
 </style>
 <div id="tvroot" hidden></div>
 <script>
@@ -264,7 +296,9 @@ var KLO_WATER={h:'heiß',l:'lauwarm',k:'eiskalt'};
 var KLO_DEF='klo-ampel-default-rtdb.europe-west1.firebasedatabase.app';
 var KLO_TV=/[?&]tv(=|&|$)/.test(location.search)||location.hash==='#tv';
 var KLO_OK=false;
-var KLO_VERSION='16';
+var KLO_VERSION='17';
+var KLO_EDITION='winter'; /* Dashboard-Look: 'winter' = Wintertraum, 'tri' = Tri-Poloski (Streifen nur an den Seiten), 'pur' = schlicht schwarz. Am TV auch per Link: ?tv&ed=tri */
+var KLO_CAT={min:3,max:9}; /* die Katze kommt alle 3 bis 9 Minuten (zum Testen: ?tv&katze) */
 var KLO_WX_URL='https://api.open-meteo.com/v1/forecast?latitude=50.2342&longitude=5.5041&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FBrussels&timeformat=unixtime&forecast_days=3';
 function KLO_wxCompact(j){
   j=j&&typeof j==='object'?j:{};var hh=j.hourly||{},dd=j.daily||{},cu=j.current||{};
@@ -327,10 +361,23 @@ function KLO_wxIcon(c,d,size){
     var R=KLO_ROOMS,IDS=[],i;for(i=0;i<R.length;i++)IDS.push(R[i][0]);
     var rooms={},visits=[],comments=[],err='',seen={r:'',v:'',c:'',t:null},tv={first:true,open:false,prev:{},player:null,api:0,waiting:null,lastTs:0,muted:false,fbT:0,done:{},qn:0,msg:'',hint:'',hintUntil:0,adv:0,nextCmd:null,fs:null,capT:0,ct:0,dur:0,pst:-1,pstAt:0,lastMsg:0,started:false,startAt:0,reloads:0,reloadCmd:null,statKey:'',wx:{},wxTry:0,cfgQ:'auto',curQ:'auto',mode:'simple',simple:true,loadAt:0,basePos:0,pausedPos:-1,lastProg:0,stalls:0,openAt:0,pq:'',pr:0},tk={newest:null,mode:'wait',pos:0,until:0};
     var root=document.getElementById('tvroot');
-    document.documentElement.className+=' tvmode';
+    var ed=KLO_EDITION,me=/[?&]ed=(\w+)/.exec(location.search);if(me)ed=me[1];if(ed!=='tri'&&ed!=='pur')ed='winter';
+    var EDN={winter:'Wintertraum-Edition',tri:'Tri-Poloski-Edition',pur:''}[ed];
+    document.documentElement.className+=' tvmode ed-'+ed;
     root.removeAttribute('hidden');
-    var S3='<i></i><i></i><i></i>',stp=document.createElement('div');stp.id='tvstripes';stp.innerHTML='<div class="tvsl">'+S3+'</div><div class="tvsr">'+S3+'</div>';document.body.appendChild(stp);
-    root.innerHTML='<div class="tvh"><div><h1>Klo-Ampel</h1><div class="tv3">'+S3+'</div><p id="tvsub">Live-Anzeige · Rendeux</p></div><div class="tvclk"><b id="tvtime">–</b><span id="tvdate"></span></div><div class="tvwx" id="tvwx"></div><div class="tvfree"><span id="tvcnt">–</span><small>frei</small></div></div><div class="tvrooms" id="tvrooms"></div><div class="tvlow"><div class="tvbox l"><h2>Live-Ticker &amp; Klo-Talk<span class="h3s">'+S3+'</span></h2><div class="tvwrap"><div class="tvscroll" id="tvscroll"><div id="tvticker"></div></div><div class="tvfade"></div></div></div><div class="tvbox r"><h2>Hall of Fame &amp; Shame<span class="h3s">'+S3+'</span></h2><div id="tvaw" class="tvaws"></div></div></div><div class="tvfoot" id="tvfoot"></div>';
+    function deco(id,html){var el=document.createElement('div');el.id=id;el.innerHTML=html;document.body.appendChild(el);return el}
+    function rnd(a,b){return a+Math.random()*(b-a)}
+    if(ed==='tri'){var S3='<i></i><i></i><i></i>';deco('tvstripes','<div class="tvsl">'+S3+'</div><div class="tvsr">'+S3+'</div>')}
+    if(ed==='winter'){
+      var w='',k2;
+      for(k2=0;k2<34;k2++){var sz=rnd(.25,.75).toFixed(2),du=rnd(10,22),fl='left:'+rnd(0,100).toFixed(1)+'vw;width:'+sz+'vw;height:'+sz+'vw;opacity:'+rnd(.45,.95).toFixed(2)+';-webkit-animation-duration:'+du.toFixed(1)+'s;animation-duration:'+du.toFixed(1)+'s;-webkit-animation-delay:-'+rnd(0,du).toFixed(1)+'s;animation-delay:-'+rnd(0,du).toFixed(1)+'s';w+='<i class="flk'+(k2%2?' b':'')+'" style="'+fl+'"></i>'}
+      w+='<div class="icl"><b></b>';for(k2=0;k2<66;k2++)w+='<i style="border-top-width:'+rnd(.6,2.2).toFixed(2)+'vw"></i>';w+='</div><div class="drift">';
+      for(k2=0;k2<9;k2++){var dw=rnd(15,24);w+='<i style="left:'+(k2*12-6+rnd(-2,2)).toFixed(1)+'vw;width:'+dw.toFixed(1)+'vw;height:5.4vw;bottom:-'+rnd(3,3.9).toFixed(2)+'vw"></i>'}
+      var TREE='<svg viewBox="0 0 40 70" width="100%" height="100%"><rect x="17" y="56" width="6" height="12" fill="#5a3a22"/><polygon points="20,1 6,27 34,27" fill="#1d6a4a"/><polygon points="20,15 3,44 37,44" fill="#1a5f43"/><polygon points="20,29 0,61 40,61" fill="#16553c"/><polygon points="20,1 15,11 25,11" fill="#fff"/><polygon points="20,15 13,26 27,26" fill="#eef8ff"/><polygon points="20,29 11,42 29,42" fill="#eef8ff"/></svg>';
+      w+='</div><div class="tree" style="left:.5vw">'+TREE+'</div><div class="tree" style="right:.5vw">'+TREE+'</div>';
+      deco('tvwinter',w);
+    }
+    root.innerHTML='<div class="tvh"><div><h1>Klo-Ampel</h1><p id="tvsub">Live-Anzeige · Rendeux</p></div><div class="tvclk"><b id="tvtime">–</b><span id="tvdate"></span></div><div class="tvwx" id="tvwx"></div><div class="tvfree"><span id="tvcnt">–</span><small>frei</small></div></div><div class="tvrooms" id="tvrooms"></div><div class="tvlow"><div class="tvbox l"><h2>Live-Ticker &amp; Klo-Talk</h2><div class="tvwrap"><div class="tvscroll" id="tvscroll"><div id="tvticker"></div></div><div class="tvfade"></div></div></div><div class="tvbox r"><h2>Hall of Fame &amp; Shame</h2><div id="tvaw" class="tvaws"></div></div></div><div class="tvfoot" id="tvfoot"></div>';
     var $=function(id){return document.getElementById(id)};
 
     function name(id){var d=o(rooms[id]);if(typeof d.name==='string'&&d.name.replace(/\s/g,''))return d.name.replace(/^\s+|\s+$/g,'').slice(0,30);for(var k=0;k<R.length;k++)if(R[k][0]===id)return R[k][1];return id}
@@ -351,7 +398,7 @@ function KLO_wxIcon(c,d,size){
         else if(s==='stink'){line='Stinkwarnung!';sub='noch '+Math.ceil((num(d.stinkUntil,0,9e15)-now())/60000)+' min lüften'+(d.stinkBy?'<br>dank '+esc(str(d.stinkBy,20)):'')}
         else{line='Frei';if(bath&&KLO_WATER[wt.t])sub='Wasser zuletzt '+KLO_WATER[wt.t]+'<br>'+ago(num(wt.ts,0,9e15))}
         var stat=bath?st.sh+(st.sh===1?' Dusche':' Duschen')+'<br>Ø '+(st.sh?Math.round(st.shm/st.sh):0)+' min':st.n+(st.n===1?' Besuch':' Besuche')+' · Ø '+f1(st.rolls)+' Rollen<br>'+st.g+'× groß · '+st.k+'× klein';
-        h+='<div class="tvroom '+s+(shw?' shower':'')+(gap?' gap':'')+'"><div class="s3">'+S3+'</div><div class="tvlt"><i class="r"></i><i class="y"></i><i class="g"></i></div><div class="tvname">'+esc(name(id))+'</div><div class="tvst">'+line+'</div><div class="tvsub">'+sub+'</div>'+(!bath&&d.paper===false?'<div class="tvpaper">Klopapier leer!</div>':'')+'<div class="tvstat">'+stat+'</div></div>';
+        h+='<div class="tvroom '+s+(shw?' shower':'')+(gap?' gap':'')+'"><div class="tvlt"><i class="r"></i><i class="y"></i><i class="g"></i></div><div class="tvname">'+esc(name(id))+'</div><div class="tvst">'+line+'</div><div class="tvsub">'+sub+'</div>'+(!bath&&d.paper===false?'<div class="tvpaper">Klopapier leer!</div>':'')+'<div class="tvstat">'+stat+'</div></div>';
       }
       $('tvrooms').innerHTML=h;
       $('tvcnt').innerHTML=free+'/'+IDS.length;
@@ -403,7 +450,7 @@ function KLO_wxIcon(c,d,size){
       if(top)a+='<div class="tvaw"><span>Bestes Klo</span><b>'+esc(name(top.id))+' · Ø '+f1(top.v)+' Rollen</b></div>';
       $('tvaw').innerHTML=a||'<div class="tvaw"><span>Noch keine Daten – geht mal aufs Klo!</span></div>';
 
-      $('tvfoot').innerHTML=err?'<b>'+err+'</b>':(tv.hint&&now()<tv.hintUntil)?'<b>'+esc(tv.hint)+'</b>':(auto?'Dieser Browser kann nur anzeigen – geschaltet wird am Handy.':'Schalten und bewerten am Handy: <b>'+esc(location.host+location.pathname)+'</b>')+' · Version '+KLO_VERSION+' · Tri-Poloski-Edition';
+      $('tvfoot').innerHTML=err?'<b>'+err+'</b>':(tv.hint&&now()<tv.hintUntil)?'<b>'+esc(tv.hint)+'</b>':(auto?'Dieser Browser kann nur anzeigen – geschaltet wird am Handy.':'Schalten und bewerten am Handy: <b>'+esc(location.host+location.pathname)+'</b>')+' · Version '+KLO_VERSION+(EDN?' · '+EDN:'');
     }
     function toList(val,key){
       var out=[],ks=Object.keys(o(val));
@@ -454,7 +501,7 @@ function KLO_wxIcon(c,d,size){
       function cell(lbl,c,d,t,p){return '<div class="wxc"><span>'+lbl+'</span>'+KLO_wxIcon(c,d,'2.6vw')+'<b>'+t+'</b><i>'+(p>=20?p+' % '+KLO_wxPre(c):'')+'</i></div>'}
       var h=cell('Jetzt',s.now.c,s.now.d,wxT(s.now.t),s.now.p);
       for(var i=0;i<s.hours.length;i++){var x=s.hours[i];h+=cell(two(new Date(x.ts*1000).getHours())+' Uhr',x.c,x.d,wxT(x.t),x.p)}
-      if(s.tom)h+='<div class="wxs"><i></i><i></i><i></i></div><div class="wxc tm"><span>Morgen</span>'+KLO_wxIcon(s.tom.c,1,'2.6vw')+'<b>'+wxT(s.tom.mn)+' / '+wxT(s.tom.mx)+'</b><i>'+(s.tom.p>=20?s.tom.p+' % '+KLO_wxPre(s.tom.c):KLO_wxLabel(s.tom.c,1))+'</i></div>';
+      if(s.tom)h+='<div class="wxc tm"><span>Morgen</span>'+KLO_wxIcon(s.tom.c,1,'2.6vw')+'<b>'+wxT(s.tom.mn)+' / '+wxT(s.tom.mx)+'</b><i>'+(s.tom.p>=20?s.tom.p+' % '+KLO_wxPre(s.tom.c):KLO_wxLabel(s.tom.c,1))+'</i></div>';
       el.innerHTML=h;
     }
     function wxDirect(){
@@ -466,6 +513,44 @@ function KLO_wxIcon(c,d,size){
     function pollWx(){
       get('weather','',function(t){var v=null;try{v=JSON.parse(t)}catch(e){}v=o(v);if(num(v.at,0,9e15)>num(o(tv.wx).at,0,9e15)){tv.wx=v;renderWx()}if(now()-num(o(tv.wx).at,0,9e15)>45*60000)wxDirect()});
     }
+
+    /* ---------- Die Katze (OIIA) ---------- */
+    var CATF='<svg viewBox="0 0 100 122"><path d="M74 104 C97 102 99 76 86 66" stroke="#9b9b9b" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="90" rx="28" ry="27" fill="#fbfaf6" stroke="#d6d6d6" stroke-width="1.5"/><ellipse cx="39" cy="115" rx="9" ry="5.5" fill="#fff" stroke="#d6d6d6" stroke-width="1.5"/><ellipse cx="61" cy="115" rx="9" ry="5.5" fill="#fff" stroke="#d6d6d6" stroke-width="1.5"/><polygon points="25,33 21,4 46,20" fill="#a3a3a3"/><polygon points="28,28 25,11 40,21" fill="#f2b3bd"/><polygon points="75,33 79,4 54,20" fill="#a3a3a3"/><polygon points="72,28 75,11 60,21" fill="#f2b3bd"/><ellipse cx="50" cy="45" rx="30" ry="26" fill="#fbfaf6" stroke="#d6d6d6" stroke-width="1.5"/><path d="M31 27 Q50 13 69 27 Q62 37 50 36 Q38 37 31 27Z" fill="#a8a8a8"/><path d="M44 23 L45 30 M50 21 L50 31 M56 23 L55 30" stroke="#7b7b7b" stroke-width="2" stroke-linecap="round"/><ellipse cx="38" cy="46" rx="6.5" ry="7.5" fill="#b9d66a"/><ellipse cx="62" cy="46" rx="6.5" ry="7.5" fill="#b9d66a"/><ellipse cx="38" cy="46.5" rx="2.4" ry="5.8" fill="#151515"/><ellipse cx="62" cy="46.5" rx="2.4" ry="5.8" fill="#151515"/><circle cx="40" cy="43" r="1.6" fill="#fff"/><circle cx="64" cy="43" r="1.6" fill="#fff"/><polygon points="46.5,54 53.5,54 50,57.5" fill="#e9909e"/><ellipse id="catm" cx="50" cy="63" rx="6" ry="6.5" fill="#6a2232"/><path d="M27 56 L12 53 M27 60 L12 61 M73 56 L88 53 M73 60 L88 61" stroke="#c8c8c8" stroke-width="1.3" stroke-linecap="round"/></svg>';
+    var CATB='<svg viewBox="0 0 100 122"><ellipse cx="50" cy="90" rx="28" ry="27" fill="#fbfaf6" stroke="#d6d6d6" stroke-width="1.5"/><polygon points="25,33 21,4 46,20" fill="#9b9b9b"/><polygon points="75,33 79,4 54,20" fill="#9b9b9b"/><ellipse cx="50" cy="45" rx="30" ry="26" fill="#fbfaf6" stroke="#d6d6d6" stroke-width="1.5"/><path d="M22 40 Q24 20 50 19 Q76 20 78 40 Q66 50 50 49 Q34 50 22 40Z" fill="#a8a8a8"/><path d="M38 25 L40 42 M50 22 L50 46 M62 25 L60 42" stroke="#7b7b7b" stroke-width="2.4" stroke-linecap="round"/><path d="M50 112 C76 116 88 88 72 74" stroke="#9b9b9b" stroke-width="8" fill="none" stroke-linecap="round"/></svg>';
+    var cat={el:null,t:null,img:''},catTest=/[?&]katze(=|&|$)/.test(location.search);
+    (function(){try{var im=new Image();im.onload=function(){cat.img=im.src};im.src='katze.gif?v='+KLO_VERSION}catch(e){}})();
+    function tf(el,v){el.style.webkitTransform=v;el.style.msTransform=v;el.style.transform=v}
+    function catLater(first){var a=catTest?.3:KLO_CAT.min,b=catTest?.8:KLO_CAT.max;setTimeout(catShow,first&&catTest?3000:rnd(a,b)*60000)}
+    function catShow(){
+      if(cat.el){catLater();return}
+      var r=Math.random(),mode=r<.22?'full':(r<.6?'run':'pop'),vw=window.innerWidth||1280,H=(window.innerHeight||720)/vw*100;
+      var w=mode==='full'?Math.min(28,H*.62):rnd(10,14),fs=mode==='full'?4:1.5,ch=w*1.22+fs*1.9;
+      var box=document.createElement('div');box.id='tvcat';box.className='on'+(mode==='full'?' full':'');
+      box.innerHTML='<div class="catw" id="catw" style="width:'+w.toFixed(1)+'vw"><span class="catb" style="font-size:'+fs+'vw;padding:'+(fs*.18).toFixed(2)+'vw '+(fs*.55).toFixed(2)+'vw;margin-bottom:'+(fs*.25).toFixed(2)+'vw" id="catt">OIIA OIIA</span><div class="catf" id="catf">'+(cat.img?'<img src="'+cat.img+'">':CATF)+'</div><div class="catf" id="catk" style="display:none">'+CATB+'</div></div>';
+      document.body.appendChild(box);cat.el=box;
+      var cw=$('catw'),cf=$('catf'),ck=$('catk'),ct=$('catt'),mo=document.getElementById('catm');
+      var x,y,dir=Math.random()<.5?1:-1,dur=mode==='run'?11000:(mode==='full'?6500:7500),t0=now(),ang=0,last=t0,st='spin',stT=t0,goal=0;
+      if(mode==='full'){x=50-w/2;y=Math.max(0,(H-ch)/2)}else if(mode==='run'){x=dir>0?-w-2:102;y=rnd(4,Math.max(5,H-ch-2))}else{x=rnd(3,97-w);y=rnd(3,Math.max(4,H-ch-3))}
+      var O=['OIIA OIIA','OIIA OIIA!','OIIAIOIIIAI'],M=[[6,6.5],[2.6,7.5],[2.6,7.5],[8,5.5]];
+      cat.t=setInterval(function(){
+        var t=now(),e=t-t0,dt=Math.min(120,t-last);last=t;
+        if(e>dur){clearInterval(cat.t);cat.t=null;if(box.parentNode)box.parentNode.removeChild(box);cat.el=null;catLater();return}
+        var sc=Math.min(1,e/350,(dur-e)/350);
+        if(st==='spin'){ang+=.016*dt;if(t-stT>1300){st='settle';goal=Math.ceil(ang/6.2832)*6.2832}}
+        else if(st==='settle'){ang+=.016*dt;if(ang>=goal){ang=goal;st='hold';stT=t}}
+        else if(t-stT>650){st='spin';stT=t}
+        var burst=st!=='hold';
+        var c=Math.cos(ang),sx=cat.img?1:(Math.abs(c)<.06?.06:Math.abs(c));
+        if(!cat.img){cf.style.display=c>=0?'block':'none';ck.style.display=c>=0?'none':'block'}
+        var px=x;if(mode==='run')px=dir>0?x+(e/dur)*(104+w):x-(e/dur)*(104+w);
+        var bob=Math.abs(Math.sin(e/160))*(mode==='full'?1.2:.7);
+        cw.style.left=px.toFixed(2)+'vw';cw.style.top=(y-bob).toFixed(2)+'vw';
+        tf(cf,'scale('+sx.toFixed(3)+',1)');tf(ck,'scale('+sx.toFixed(3)+',1)');tf(cw,'scale('+sc.toFixed(3)+')');
+        var ph=Math.floor(e/170)%4;if(mo){mo.setAttribute('rx',M[ph][0]);mo.setAttribute('ry',M[ph][1])}
+        ct.innerHTML=burst?O[Math.floor(e/2000)%3]:'…';
+      },40);
+    }
+    catLater(true);
     function rest(path,val,method){try{var x=new XMLHttpRequest();x.open('POST','https://'+host+'/klo/'+path+'.json?x-http-method-override='+method,true);x.send(val===undefined?'':JSON.stringify(val))}catch(e){}}
   }
   if(KLO_TV)start(false);
