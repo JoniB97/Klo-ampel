@@ -169,7 +169,8 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 .tvb{display:block;width:100%;text-align:left;border:0;background:#1d6fb8;color:#fff;cursor:pointer;font:inherit;font-weight:700;min-height:44px}
 .ytnow{display:flex;gap:12px;align-items:center;margin:12px 0}
 .ytnow img{width:128px;height:72px;border-radius:10px;object-fit:cover;background:#000;flex:none}
-.ytnow b{display:block;font-size:17px}.ytnow span{color:var(--mute);font-size:14px}
+.ytnow>div{min-width:0;flex:1}.ytnow b{display:block;font-size:17px;overflow-wrap:anywhere}.ytnow span{color:var(--mute);font-size:14px}
+.ytnow.sm{margin:8px 0}.ytnow.sm img{width:80px;height:45px}.ytnow.sm b{font-size:15px}.ytnow .qx{flex:none;min-width:44px}
 .avas button{width:48px;height:48px;font-size:26px;border-radius:12px;border:2px solid var(--line);background:transparent;cursor:pointer}
 .avas button[aria-pressed=true]{border-color:var(--duck);background:rgba(255,207,51,.25)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center}
@@ -237,7 +238,12 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 .tvaw span{display:block;font-size:1vw;color:#9db5b3}.tvaw b{display:block;font-size:1.35vw;color:#fff;overflow:hidden;text-overflow:ellipsis}
 .tvfoot{margin-top:.9vw;font-size:1.05vw;color:#9db5b3}
 .tvfoot b{color:#ffcf33}
-#tvvid{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:#05090a;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;padding:1.2vw 2vw;-webkit-box-sizing:border-box;box-sizing:border-box;cursor:auto}
+#tvvid{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:#000;cursor:auto}
+#tvcap{position:absolute;left:2vw;top:2vw;max-width:62vw;background:rgba(0,0,0,.7);color:#fff;border-radius:1vw;padding:.9vw 1.3vw;-webkit-transition:opacity .8s;transition:opacity .8s;pointer-events:none}
+#tvcap.off{opacity:0}
+#tvcap b{display:block;font-family:Fredoka,Arial,sans-serif;font-weight:600;font-size:1.7vw;line-height:1.2}
+#tvcap small{display:block;font-family:Nunito,Arial,sans-serif;font-size:1.15vw;color:#cfe0dd;margin-top:.2vw}
+#tvcap span{display:block;font-weight:800;font-size:1.2vw;color:#ffd54a;margin-top:.3vw}
 .tvvh{-webkit-flex:none;flex:none;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;margin-bottom:1vw}
 .tvvh b{font-family:Fredoka,Arial,sans-serif;font-weight:600;font-size:1.8vw;color:#fff}
 .tvvh span{color:#ffd54a;font-size:1.25vw;font-weight:800;margin-left:1vw}
@@ -287,11 +293,11 @@ var KLO_OK=false;
     if(!host){try{host=hostFrom(JSON.parse(localStorage.getItem('klo.db')))}catch(e){}}
     if(!host)host=KLO_DEF;
     var R=KLO_ROOMS,IDS=[],i;for(i=0;i<R.length;i++)IDS.push(R[i][0]);
-    var rooms={},visits=[],comments=[],err='',seen={r:'',v:'',c:'',t:null},tv={first:true,open:false,prev:{},player:null,api:0,waiting:null,lastTs:0,muted:false,fbT:0},tk={newest:null,mode:'wait',pos:0,until:0};
+    var rooms={},visits=[],comments=[],err='',seen={r:'',v:'',c:'',t:null},tv={first:true,open:false,prev:{},player:null,api:0,waiting:null,lastTs:0,muted:false,fbT:0,done:{},qn:0,msg:'',hint:'',hintUntil:0,adv:0,nextCmd:null,fs:null,capT:0},tk={newest:null,mode:'wait',pos:0,until:0};
     var root=document.getElementById('tvroot');
     document.documentElement.className+=' tvmode';
     root.removeAttribute('hidden');
-    root.innerHTML='<div class="tvh"><div><h1>Klo-Ampel</h1><p id="tvsub"></p></div><div class="tvfree"><span id="tvcnt">–</span><small>frei</small></div></div><div class="tvrooms" id="tvrooms"></div><div class="tvlow"><div class="tvbox l"><h2>Live-Ticker &amp; Klo-Talk</h2><div class="tvwrap"><div class="tvscroll" id="tvscroll"><div id="tvticker"></div></div><div class="tvfade"></div></div></div><div class="tvbox r"><h2>Hall of Fame &amp; Shame</h2><div id="tvaw" class="tvaws"></div></div></div><div class="tvfoot" id="tvfoot"></div><div id="tvvid" hidden><div class="tvvh"><div><b id="tvvby"></b><span id="tvvmsg"></span></div><button class="tvvx" id="tvvx">Zurück zur Ampel</button></div><div class="tvvb"><div class="tvvp"><div id="ytbox"></div></div><div class="tvvs"><h2 id="tvvcnt">Klo-Ampel</h2><div id="tvvmini"></div><h2 class="sm">Neu im Ticker</h2><div id="tvvt"></div></div></div></div>';
+    root.innerHTML='<div class="tvh"><div><h1>Klo-Ampel</h1><p id="tvsub"></p></div><div class="tvfree"><span id="tvcnt">–</span><small>frei</small></div></div><div class="tvrooms" id="tvrooms"></div><div class="tvlow"><div class="tvbox l"><h2>Live-Ticker &amp; Klo-Talk</h2><div class="tvwrap"><div class="tvscroll" id="tvscroll"><div id="tvticker"></div></div><div class="tvfade"></div></div></div><div class="tvbox r"><h2>Hall of Fame &amp; Shame</h2><div id="tvaw" class="tvaws"></div></div></div><div class="tvfoot" id="tvfoot"></div><div id="tvvid" hidden><div id="ytbox"></div><div id="tvcap" class="off"><b id="tvvby"></b><span id="tvvmsg"></span></div></div>';
     var $=function(id){return document.getElementById(id)};
 
     function name(id){var d=o(rooms[id]);if(typeof d.name==='string'&&d.name.replace(/\s/g,''))return d.name.replace(/^\s+|\s+$/g,'').slice(0,30);for(var k=0;k<R.length;k++)if(R[k][0]===id)return R[k][1];return id}
@@ -362,7 +368,7 @@ var KLO_OK=false;
       if(top)a+='<div class="tvaw"><span>Bestes Klo</span><b>'+esc(name(top.id))+' · Ø '+f1(top.v)+' Rollen</b></div>';
       $('tvaw').innerHTML=a||'<div class="tvaw"><span>Noch keine Daten – geht mal aufs Klo!</span></div>';
 
-      $('tvfoot').innerHTML=err?'<b>'+err+'</b>':(auto?'Dieser Browser kann nur anzeigen – geschaltet wird am Handy.':'Schalten und bewerten am Handy: <b>'+esc(location.host+location.pathname)+'</b>');
+      $('tvfoot').innerHTML=err?'<b>'+err+'</b>':(tv.hint&&now()<tv.hintUntil)?'<b>'+esc(tv.hint)+'</b>':(isFs()?'':'<b>OK-Taste</b> auf der Fernbedienung: Vollbild &amp; Ton · ')+(auto?'Dieser Browser kann nur anzeigen – geschaltet wird am Handy.':'Schalten und bewerten am Handy: <b>'+esc(location.host+location.pathname)+'</b>');
     }
     function toList(val,key){
       var out=[],ks=Object.keys(o(val));
@@ -384,7 +390,7 @@ var KLO_OK=false;
     renderRooms();renderLow();
     pollRooms();pollVisits();pollComments();
     setInterval(pollRooms,3000);setInterval(pollVisits,20000);setInterval(pollComments,20000);
-    pollTv();setInterval(pollTv,2000);
+    pollTv();setInterval(pollTv,2000);pollQ();setInterval(pollQ,5000);
     setInterval(function(){renderRooms();renderLow()},15000);
     setInterval(function(){
       var box=$('tvscroll'),inner=$('tvticker');if(!box||!inner)return;
@@ -397,20 +403,15 @@ var KLO_OK=false;
     },45);
     /* ---------- YouTube auf dem TV ---------- */
     function cmd(fn,arg){try{if(tv.player&&tv.player[fn])tv.player[fn].apply(tv.player,arg||[])}catch(e){}}
-    function putTv(key,val){try{var x=new XMLHttpRequest();x.open('POST','https://'+host+'/klo/tv/'+key+'.json?x-http-method-override=PUT',true);x.send(JSON.stringify(val))}catch(e){}}
-    function vidMsg(t){var m=$('tvvmsg');if(m)m.innerHTML=t||''}
-    function renderMini(){
-      if(!tv.open)return;
-      var h2='',fr=0;
-      for(var k=0;k<IDS.length;k++){
-        var id=IDS[k],d=o(rooms[id]),s=state(id),bath=!!R[k][2],sub;
-        if(s==='free'){fr++;sub='Frei'}
-        else if(s==='busy')sub=(bath?'Duscht: ':'Besetzt: ')+esc(str(d.by,20)||'Jemand')+' · '+mins(num(d.since,0,9e15))+' min';
-        else sub='Stinkwarnung';
-        h2+='<div class="mini '+s+'"><i></i><div><b>'+esc(name(id))+'</b><span>'+sub+'</span></div></div>';
-      }
-      $('tvvmini').innerHTML=h2;$('tvvcnt').innerHTML='Klo-Ampel · '+fr+'/'+IDS.length+' frei';
-    }
+    function rest(path,val,method){try{var x=new XMLHttpRequest();x.open('POST','https://'+host+'/klo/'+path+'.json?x-http-method-override='+method,true);x.send(val===undefined?'':JSON.stringify(val))}catch(e){}}
+    function putTv(key,val){rest('tv/'+key,val,'PUT')}
+    function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement||document.webkitIsFullScreen)}
+    function goFs(){if(isFs())return;var el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen||el.webkitRequestFullScreen;if(!f)return;try{var r=f.call(el);if(r&&r.then)r.then(null,function(){})}catch(e){}}
+    function capShow(ms){var c=$('tvcap');if(!c)return;c.className='';clearTimeout(tv.capT);if(ms)tv.capT=setTimeout(function(){if(!tv.msg)c.className='off'},ms)}
+    function vidMsg(t){tv.msg=t||'';var m=$('tvvmsg');if(m)m.innerHTML=tv.msg;if(tv.msg)capShow(0);else capShow(2500)}
+    function hint(t){if(tv.open){vidMsg(t);setTimeout(function(){if(tv.msg===t)vidMsg('')},8000)}else{tv.hint=t;tv.hintUntil=now()+9000;renderLow()}}
+    function renderMini(){}
+    function capText(d){d=o(d);$('tvvby').innerHTML=(d.title?esc(str(d.title,120)):'YouTube-Video')+'<small>Geteilt von '+esc(str(d.by,20)||'jemandem')+(tv.qn?' · danach noch '+tv.qn+' in der Warteschlange':'')+'</small>'}
     function killPlayer(){clearTimeout(tv.fbT);if(tv.player){try{tv.player.destroy()}catch(e){}}tv.player=null;tv.waiting=null;var b=$('ytbox');if(b)b.innerHTML=''}
     function loadApi(cb){
       if(window.YT&&window.YT.Player){cb();return}
@@ -421,9 +422,9 @@ var KLO_OK=false;
     function openVideo(d){
       var id=d.id,start=num(d.start,0,86400)|0,myTs=num(d.ts,0,9e15),done=false;
       killPlayer();
-      tv.lastTs=myTs;tv.open=true;tv.muted=false;
-      $('tvvby').innerHTML='Geteilt von '+esc(str(d.by,20)||'jemandem');vidMsg('');
-      $('tvvid').removeAttribute('hidden');renderMini();renderLow();
+      tv.lastTs=myTs;tv.open=true;tv.muted=false;tv.msg='';
+      capText(d);vidMsg('');capShow(7000);
+      $('tvvid').removeAttribute('hidden');
       $('ytbox').innerHTML='<div id="ytp"></div>';
       tv.fbT=setTimeout(function(){if(done||!tv.open||tv.lastTs!==myTs)return;done=true;tv.waiting=null;fallback(id,start)},9000);
       loadApi(function(){
@@ -437,33 +438,57 @@ var KLO_OK=false;
                 try{pl.setVolume(d.vol==null?80:num(d.vol,0,100));if(d.mute){pl.mute();tv.muted=true}pl.playVideo()}catch(x){}
                 setTimeout(function(){try{var st=pl.getPlayerState();if(tv.player===pl&&tv.open&&st!==1&&st!==3&&o(tv.prev).state!=='pause'){pl.mute();tv.muted=true;pl.playVideo();vidMsg('Ton aus – einmal OK auf der Fernbedienung drücken')}}catch(x){}},3500);
               },
-              onStateChange:function(e){if(e.data===0&&tv.lastTs===myTs)closeVideo('ended')},
-              onError:function(){vidMsg('Dieses Video lässt sich hier nicht abspielen.');setTimeout(function(){if(tv.lastTs===myTs&&tv.open)closeVideo('error')},6000)}
+              onStateChange:function(e){if(e.data===0&&tv.lastTs===myTs&&tv.open){tv.done[myTs]=1;advance('ended')}},
+              onError:function(){vidMsg('Dieses Video lässt sich hier nicht abspielen – geht gleich weiter.');setTimeout(function(){if(tv.lastTs===myTs&&tv.open){tv.done[myTs]=1;advance('error')}},6000)}
             }});
         }catch(x){tv.player=null;fallback(id,start)}
       });
     }
     function closeVideo(reason){
       if(!tv.open)return;
-      tv.open=false;killPlayer();$('tvvid').setAttribute('hidden','');vidMsg('');
+      tv.open=false;tv.done[tv.lastTs]=1;killPlayer();$('tvvid').setAttribute('hidden','');tv.msg='';
       if(reason&&num(o(tv.prev).ts,0,9e15)===tv.lastTs)putTv('state',reason);
       renderRooms();renderLow();
+    }
+    function advance(emptyReason){
+      if(tv.adv)return;tv.adv=1;
+      var x=new XMLHttpRequest();
+      x.open('GET','https://'+host+'/klo/tvq.json',true);x.timeout=8000;
+      function fin(v){
+        tv.adv=0;
+        var ks=Object.keys(o(v)).sort(),it=null,key='',k;
+        for(k=0;k<ks.length;k++){var c=o(v[ks[k]]);if(/^[A-Za-z0-9_-]{11}$/.test(c.id)){it=c;key=ks[k];break}rest('tvq/'+ks[k],undefined,'DELETE')}
+        tv.qn=it?ks.length-k-1:0;
+        if(!it){if(tv.open)closeVideo(emptyReason||'ended');else putTv('state',emptyReason||'ended');return}
+        rest('tvq/'+key,undefined,'DELETE');
+        var pv=o(tv.prev),nd={id:it.id,start:num(it.start,0,86400)|0,by:str(it.by,20),ava:str(it.ava,8),dev:str(it.dev,60),title:str(it.title,120),ts:now(),state:'play',mute:!!pv.mute,vol:pv.vol==null?80:num(pv.vol,0,100),cmd:now()};
+        rest('tv',nd,'PUT');
+        tv.prev=nd;openVideo(nd);
+      }
+      x.onload=function(){var v=null;if(x.status===200){try{v=JSON.parse(x.responseText)}catch(e){}}fin(v)};
+      x.onerror=x.ontimeout=function(){fin(null)};
+      x.send();
     }
     function handleTv(d){
       var id=/^[A-Za-z0-9_-]{11}$/.test(d.id)?d.id:'',ts=num(d.ts,0,9e15),p=tv.prev||{};
       tv.prev=d;
-      if(tv.first){tv.first=false;tv.lastTs=ts;if(id&&d.state==='play'&&now()-ts<15*60000)openVideo(d);return}
-      if(id&&ts!==tv.lastTs&&d.state==='play'){openVideo(d);return}
+      if(tv.first){tv.first=false;tv.lastTs=ts;tv.nextCmd=d.cmd;tv.fs=d.fs;if(id&&d.state==='play'&&now()-ts<15*60000)openVideo(d);return}
+      if(d.fs&&d.fs!==tv.fs){tv.fs=d.fs;goFs();setTimeout(function(){if(!isFs())hint('Vollbild bitte einmal mit OK auf der Fernbedienung bestätigen')},1500)}
+      if(d.state==='next'&&d.cmd!==tv.nextCmd){tv.nextCmd=d.cmd;if(tv.open)tv.done[tv.lastTs]=1;advance('ended');return}
+      if(id&&ts!==tv.lastTs&&!tv.done[ts]&&d.state==='play'){openVideo(d);return}
       if(!tv.open||ts!==tv.lastTs)return;
       if(d.state==='stop'||d.state==='ended'||d.state==='error'){closeVideo('');return}
       if(d.state!==p.state){if(d.state==='pause')cmd('pauseVideo');if(d.state==='play')cmd('playVideo')}
       if(!!d.mute!==!!p.mute){if(d.mute){cmd('mute');tv.muted=true}else{cmd('unMute');tv.muted=false;vidMsg('')}}
       if(d.vol!==p.vol)cmd('setVolume',[d.vol==null?80:num(d.vol,0,100)]);
+      if(d.title!==p.title)capText(d);
     }
     function pollTv(){get('tv','',function(t){if(t!==seen.t){seen.t=t;var v=null;try{v=JSON.parse(t)}catch(e){}handleTv(o(v))}})}
-    $('tvvx').onclick=function(e){if(e&&e.stopPropagation)e.stopPropagation();closeVideo('stop')};
-    $('tvvid').onclick=function(){if(tv.muted){cmd('unMute');tv.muted=false;vidMsg('')}};
-    root.onclick=function(){var el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen||el.webkitRequestFullScreen;try{if(f)f.call(el)}catch(e){}};
+    function pollQ(){get('tvq','?shallow=true',function(t){var v=null;try{v=JSON.parse(t)}catch(e){}tv.qn=Object.keys(o(v)).length})}
+    function wake(){goFs();if(tv.muted){cmd('unMute');tv.muted=false;vidMsg('')}}
+    document.onkeydown=function(e){e=e||window.event;var kc=e.keyCode||e.which;if(kc===13||kc===32)wake()};
+    if(document.addEventListener){document.addEventListener('fullscreenchange',renderLow);document.addEventListener('webkitfullscreenchange',renderLow)}
+    root.onclick=wake;
   }
   if(KLO_TV)start(false);
   else setTimeout(function(){if(!KLO_OK)start(true)},3000);
@@ -505,7 +530,7 @@ let me=obj(ls.get('klo.me'));
 if(!me.dev){me.dev=Math.random().toString(36).slice(2,10)+now().toString(36);ls.set('klo.me',me)}
 let host=cleanHost(new URLSearchParams(location.search).get('db'))||cleanHost(ls.get('klo.db'))||window.KLO_DEF;
 if(host&&host!==window.KLO_DEF)ls.set('klo.db',host);
-let F=null,live=false,online=false,everOnline=false,noteKind='',cfg={},tvState={},tvSeen=false;
+let F=null,live=false,online=false,everOnline=false,noteKind='',cfg={},tvState={},tvSeen=false,tvQueue=[],tvqSeen=null;
 let rooms={},visits=[],comments=[],tab='rev',filt='',bell=!!ls.get('klo.bell'),actx=null;
 let prev=null,visSeen=null,comSeen=null,rv=null,pick='',pend=null;
 const appLink=()=>location.origin+location.pathname+(host===window.KLO_DEF?'':'?db='+host);
@@ -826,11 +851,30 @@ const A={
     const p=ytParse(($('#ytu')||{}).value);
     if(!p){toast('Das sieht nicht nach einem YouTube-Link aus 🤔');return}
     if(!ready(()=>openTv()))return;
-    const d=obj(tvState);
-    tvWrite({id:p.id,start:p.start,by:me.nick,ava:me.ava||'🦆',dev:me.dev,ts:now(),state:'play',mute:false,vol:d.vol==null?80:num(d.vol,0,100),cmd:now()},true);
+    const d=obj(tvState),ts=now();
+    tvWrite({id:p.id,start:p.start,by:me.nick,ava:me.ava||'🦆',dev:me.dev,ts,state:'play',mute:false,vol:d.vol==null?80:num(d.vol,0,100),cmd:ts},true);
     toast('Läuft gleich auf dem TV 📺');const i=$('#ytu');if(i)i.value='';
+    ytTitle(p.id).then(t=>{if(t&&live&&obj(tvState).ts===ts)Promise.resolve(F.update(R('tv'),{title:t})).catch(()=>{})});
+  },
+  tvAdd:()=>{
+    const p=ytParse(($('#ytu')||{}).value);
+    if(!p){toast('Das sieht nicht nach einem YouTube-Link aus 🤔');return}
+    if(!ready(()=>openTv()))return;
+    const item={id:p.id,start:p.start,by:me.nick,ava:me.ava||'🦆',dev:me.dev,ts:now()};
+    const i=$('#ytu');if(i)i.value='';
+    toast(tvActive()?'In der Warteschlange ✓':'In der Warteschlange ✓ – „Warteschlange starten“ tippen');
+    if(!live){tvQueue.push({...item,key:'l'+now()});refreshTv();renderTvBar();return}
+    const ref=F.push(R('tvq'),clean(item));Promise.resolve(ref).catch(fail);
+    ytTitle(p.id).then(t=>{if(t)Promise.resolve(F.update(F.ref(F.db,ROOT+'tvq/'+ref.key),{title:t})).catch(()=>{})});
+  },
+  tvDel:(id,v)=>{
+    if(!v)return;
+    if(!live){tvQueue=tvQueue.filter(q=>q.key!==v);refreshTv();renderTvBar();return}
+    Promise.resolve(F.set(F.ref(F.db,ROOT+'tvq/'+v),null)).catch(fail);toast('Aus der Warteschlange entfernt');
   },
   tvCmd:(id,v)=>{
+    if(v==='fs'){tvWrite({fs:now()});toast('Vollbild angefragt – klappt es nicht, einmal OK am TV drücken');return}
+    if(v==='next'){if(!tvActive()&&!tvQueue.length)return;tvWrite({state:'next',cmd:now()});toast(tvQueue.length?'Nächstes Video kommt ⏭':'Zurück zur Ampel 🚦');return}
     if(!tvActive())return;
     const d=obj(tvState),vol=d.vol==null?80:num(d.vol,0,100),q={cmd:now()};
     if(v==='pause'||v==='play'||v==='stop')q.state=v;
@@ -873,7 +917,7 @@ setInterval(renderTvBar,30000);
 /* ---------- YouTube auf dem Fernseher ---------- */
 function updNoted(){document.body.classList.toggle('noted',!$('#note').hidden||!$('#tvbar').hidden)}
 const YTID=/^[A-Za-z0-9_-]{11}$/;
-function tvActive(){const d=obj(tvState);return (d.state==='play'||d.state==='pause')&&YTID.test(d.id)&&now()-T(d.ts)<3*3600000}
+function tvActive(){const d=obj(tvState);return ['play','pause','next'].includes(d.state)&&YTID.test(d.id)&&now()-T(d.ts)<3*3600000}
 function ytParse(s){
   s=String(s||'').trim();const m=s.match(/https?:\/\/\S+/i);if(m)s=m[0];
   let u;try{u=new URL(/^https?:/i.test(s)?s:'https://'+s)}catch(e){return null}
@@ -888,34 +932,64 @@ function ytParse(s){
   const x=String(t).match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);if(t&&x)start=(+x[1]||0)*3600+(+x[2]||0)*60+(+x[3]||0);
   return{id,start:Math.min(start,86400)};
 }
+async function ytTitle(id){
+  const u=encodeURIComponent('https://www.youtube.com/watch?v='+id);
+  for(const t of ['https://www.youtube.com/oembed?format=json&url='+u,'https://noembed.com/embed?url='+u]){
+    try{const r=await Promise.race([fetch(t),new Promise((_,j)=>setTimeout(()=>j(0),4000))]);if(r.ok){const j=await r.json();if(j&&typeof j.title==='string'&&j.title)return j.title.slice(0,120)}}catch(e){}
+  }
+  return '';
+}
 function tvWrite(q,full){
-  if(!live){tvState=full?q:{...obj(tvState),...q};renderTvBar();refreshTv();return}
+  if(!live){
+    if(q.state==='next'){const n=tvQueue.shift();tvState=n?{...n,ts:now(),state:'play',vol:obj(tvState).vol}:{...obj(tvState),state:'ended'}}
+    else tvState=full?q:{...obj(tvState),...q};
+    renderTvBar();refreshTv();return;
+  }
   Promise.resolve(full?F.set(R('tv'),clean(q)):F.update(R('tv'),clean(q))).catch(fail);
 }
 function renderTvBar(){
-  const b=$('#tvbar'),a=tvActive(),d=obj(tvState);
-  b.hidden=!a;if(a)b.textContent=`📺 ${d.state==='pause'?'Pausiert':'Läuft gerade'} auf dem TV – von ${str(d.by,20)||'jemandem'} · tippen zum Steuern`;
+  const b=$('#tvbar'),a=tvActive(),d=obj(tvState),qn=tvQueue.length;
+  b.hidden=!a&&!qn;
+  if(a)b.textContent=`📺 ${d.state==='pause'?'Pausiert':'Läuft gerade'} auf dem TV – von ${str(d.by,20)||'jemandem'}${qn?` · ${qn} in der Warteschlange`:''} · tippen zum Steuern`;
+  else if(qn)b.textContent=`📺 ${qn} ${qn===1?'Video wartet':'Videos warten'} in der Warteschlange · tippen zum Starten`;
   updNoted();
 }
+function vidHTML(id,title,sub,big,extra){
+  return `<div class="ytnow${big?'':' sm'}"><img src="https://i.ytimg.com/vi/${id}/${big?'mqdefault':'default'}.jpg" alt="" onerror="this.style.visibility='hidden'"><div><b>${title?esc(title):'YouTube-Video'}</b><span>${sub}</span></div>${extra||''}</div>`;
+}
 function tvNowHTML(){
-  const d=obj(tvState),tb=(v,l,c)=>`<button class="btn ${c==null?'ghost':c}" data-a="tvCmd" data-v="${v}">${l}</button>`;
+  const d=obj(tvState),qn=tvQueue.length,tb=(v,l,c)=>`<button class="btn ${c==null?'ghost':c}" data-a="tvCmd" data-v="${v}">${l}</button>`;
   if(tvActive()){
     const vol=d.vol==null?80:num(d.vol,0,100);
-    return `<div class="ytnow"><img src="https://i.ytimg.com/vi/${d.id}/mqdefault.jpg" alt="" onerror="this.style.visibility='hidden'"><div><b>${d.state==='pause'?'⏸ Pausiert':'▶ Läuft gerade'}</b><span>von ${esc(str(d.by,20)||'jemandem')} · ${ago(T(d.ts))}<br>Lautstärke ${vol} %${d.mute?' · Ton aus':''}</span></div></div>
+    return vidHTML(d.id,str(d.title,120),`${d.state==='pause'?'⏸ Pausiert':'▶ Läuft'} · von ${esc(str(d.by,20)||'jemandem')} · ${ago(T(d.ts))}<br>Lautstärke ${vol} %${d.mute?' · Ton aus':''}`,true)+`
 <div class="row">${d.state==='pause'?tb('play','▶ Weiter'):tb('pause','⏸ Pause')}${d.mute?tb('unmute','🔊 Ton an'):tb('mute','🔇 Ton aus')}</div>
 <div class="row" style="margin-top:8px">${tb('down','− Leiser')}${tb('up','+ Lauter')}</div>
+<div class="row" style="margin-top:8px">${tb('next',qn?`⏭ Nächstes (${qn})`:'⏭ Überspringen')}${tb('fs','⛶ Vollbild am TV')}</div>
 <div class="row" style="margin-top:8px">${tb('stop','⏹ Stopp – zurück zur Ampel','')}</div>`;
   }
-  if(d.state==='error'&&now()-T(d.ts)<3600000)return '<p class="mute">Das letzte Video ließ sich auf dem TV nicht abspielen – manche Videos verbieten das Einbetten.</p>';
-  return '<p class="mute">Gerade läuft nichts – der TV zeigt die Ampel.</p>';
+  let h='';
+  if(d.state==='error'&&now()-T(d.ts)<3600000)h+='<p class="mute">Das letzte Video ließ sich auf dem TV nicht abspielen – manche Videos verbieten das Einbetten.</p>';
+  h+='<p class="mute">Gerade läuft nichts – der TV zeigt die Ampel.</p>';
+  return h+`<div class="row">${qn?tb('next','▶ Warteschlange starten',''):''}${tb('fs','⛶ Vollbild am TV')}</div>`;
 }
-function refreshTv(){const n=$('#tvnow');if(n)n.innerHTML=tvNowHTML()}
-function openTv(){
+function tvQueueHTML(){
+  if(!tvQueue.length)return '';
+  return `<h4>Warteschlange (${tvQueue.length})</h4>`+tvQueue.map((q,i)=>vidHTML(q.id,str(q.title,120),`${i===0?'Als Nächstes · ':''}von ${esc(str(q.by,20)||'jemandem')}`,false,`<button class="btn ghost sm qx" data-a="tvDel" data-v="${esc(q.key)}" aria-label="Aus der Warteschlange entfernen">✕</button>`)).join('');
+}
+function tvBtnsHTML(){
   const paste=navigator.clipboard&&navigator.clipboard.readText?'<button class="btn ghost" data-a="tvPaste">Einfügen</button>':'';
-  sheet(`<h2>Auf dem TV zeigen</h2><div id="tvnow">${tvNowHTML()}</div>
+  return tvActive()?`${paste}<button class="btn" data-a="tvAdd">＋ In die Warteschlange</button><button class="btn ghost" data-a="tvPlay">Sofort abspielen</button>`
+    :`${paste}<button class="btn" data-a="tvPlay">📺 Auf dem TV abspielen</button><button class="btn ghost" data-a="tvAdd">＋ Warteschlange</button>`;
+}
+function refreshTv(){
+  const n=$('#tvnow'),q=$('#tvq'),b=$('#tvbtns');
+  if(n)n.innerHTML=tvNowHTML();if(q)q.innerHTML=tvQueueHTML();if(b)b.innerHTML=tvBtnsHTML();
+}
+function openTv(){
+  sheet(`<h2>Auf dem TV zeigen</h2><div id="tvnow">${tvNowHTML()}</div><div id="tvq">${tvQueueHTML()}</div>
 <h4>YouTube-Link teilen</h4><input id="ytu" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…" aria-label="YouTube-Link">
-<div class="row" style="margin-top:8px">${paste}<button class="btn" data-a="tvPlay">📺 Auf dem TV abspielen</button></div>
-<p class="mute">In der YouTube-App: Teilen → Link kopieren, hier einfügen. Ein neues Video ersetzt das laufende. Am Ende springt der Fernseher von selbst zurück zur Ampel, die Ampel bleibt währenddessen am Rand sichtbar.</p>`);
+<div class="row" id="tvbtns" style="margin-top:8px">${tvBtnsHTML()}</div>
+<p class="mute">In der YouTube-App: Teilen → Link kopieren, hier einfügen. Läuft schon etwas, kommt dein Video in die Warteschlange – oder „Sofort abspielen“. Ist die Schlange leer, springt der TV zurück zur Ampel.</p>`);
 }
 setInterval(renderRooms,20000);
 
@@ -970,6 +1044,13 @@ async function connect(){
     if(tvSeen&&v.ts&&v.ts!==old.ts&&v.state==='play'&&v.dev!==me.dev)toast(`📺 ${str(v.by,20)||'Jemand'} zeigt ein Video auf dem TV`);
     if(tvSeen&&v.state==='error'&&old.state!=='error')toast('📺 Das Video ließ sich auf dem TV nicht abspielen');
     tvSeen=true;renderTvBar();refreshTv();
+  },()=>{});
+  d.onValue(R('tvq'),s=>{
+    const v=obj(s.val());
+    tvQueue=Object.keys(v).sort().map(k=>({...obj(v[k]),key:k})).filter(q=>YTID.test(q.id));
+    if(tvqSeen)tvQueue.forEach(q=>{if(!tvqSeen.has(q.key)&&q.dev!==me.dev)toast(`🎬 ${str(q.by,20)||'Jemand'} hat ein Video in die Warteschlange gestellt`)});
+    tvqSeen=new Set(tvQueue.map(q=>q.key));
+    renderTvBar();refreshTv();
   },()=>{});
 }
 
