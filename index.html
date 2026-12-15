@@ -55,7 +55,7 @@ h1{font-size:clamp(38px,10vw,52px);font-weight:700}
     <div class="hrow">
       <div>
         <h1>Klo-Ampel</h1>
-        <p class="sub">2 Bäder · 3 WCs · live für alle im Haus</p>
+        <p class="sub">3 WCs · 2 Bäder zum Duschen · live für alle im Haus</p>
       </div>
       <div class="count"><span id="cnt">–</span><small>frei</small></div>
     </div>
@@ -85,6 +85,7 @@ h1{font-size:clamp(38px,10vw,52px);font-weight:700}
 .meta{margin:2px 0 0;font-size:14px;color:var(--mute)}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .acts .btn:first-child{flex:1 1 140px}
+.acts .btn.big{flex:1 1 110px}
 .chip{display:inline-flex;align-items:center;border-radius:999px;padding:2px 10px;font:800 13px/1.6 Nunito,sans-serif;background:var(--line);color:var(--ink)}
 .chip.bad{background:var(--red);color:#fff}
 .chip.warn{background:var(--yel);color:#211800}
@@ -158,10 +159,11 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 .lbl{margin:6px 0 0;font-weight:800;min-height:1.5em}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:6px}
 .seg button,.tag{min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;font-weight:700;cursor:pointer;padding:0 10px}
-.seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}.seg.three button{padding:0 4px;font-size:15px}
+.seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}.seg.four{grid-template-columns:repeat(2,minmax(0,1fr))}.seg.three button{padding:0 4px;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#211800}
 .tagrow{display:flex;gap:6px;flex-wrap:wrap}
 .tag[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:#fff}
+.grp{grid-column:1/-1;margin:14px 0 -2px;font:600 20px/1.1 Fredoka,system-ui,sans-serif;color:var(--mute)}
 .avas{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
 .avas button{width:48px;height:48px;font-size:26px;border-radius:12px;border:2px solid var(--line);background:transparent;cursor:pointer}
 .avas button[aria-pressed=true]{border-color:var(--duck);background:rgba(255,207,51,.25)}
@@ -184,9 +186,10 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 <style>
 /* Fernseher-Ansicht: nur alte, überall laufende CSS-Regeln */
 .tvmode body>*{display:none!important}
-.tvmode #tvroot{display:block!important}
+.tvmode #tvroot{display:-webkit-flex!important;display:flex!important}
 .tvmode body{background:#0b1618;background-image:none;color:#e7f1ef;overflow:hidden}
-#tvroot{padding:1.8vw 3vw;font-family:Nunito,Arial,sans-serif;cursor:none}
+#tvroot{height:100vh;-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-flex-direction:column;flex-direction:column;padding:1.8vw 3vw;font-family:Nunito,Arial,sans-serif;cursor:none}
+.tvh,.tvrooms,.tvfoot{-webkit-flex:none;flex:none}
 .tvh{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:flex-end;align-items:flex-end;margin-bottom:1.3vw}
 .tvh h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:3.8vw;line-height:1;margin:0;color:#fff}
 .tvh p{margin:.5vw 0 0;font-size:1.4vw;color:#9db5b3}
@@ -195,6 +198,7 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 .tvrooms{display:-webkit-flex;display:flex}
 .tvroom{-webkit-flex:1 1 0;flex:1 1 0;width:0;margin-right:1.3vw;background:#13272a;border:.35vw solid #26434a;border-radius:1.6vw;padding:1vw;text-align:center}
 .tvroom:last-child{margin-right:0}
+.tvroom.gap{margin-left:1.6vw}
 .tvroom.free{border-color:#1fbf5b;background:#123222}
 .tvroom.busy{border-color:#ff4136;background:#3a1715}
 .tvroom.stink{border-color:#ffc400;background:#3a3010}
@@ -205,18 +209,24 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 .free .tvlt .g{background:#1fbf5b;box-shadow:0 0 1.6vw #1fbf5b}
 .tvname{font-family:Fredoka,Arial,sans-serif;font-weight:600;font-size:2.4vw;line-height:1.05;color:#fff}
 .tvst{font-weight:800;font-size:1.9vw;margin-top:.3vw}
-.free .tvst{color:#5ee08f}.busy .tvst{color:#ff8a80}.stink .tvst{color:#ffd54a}
+.free .tvst{color:#5ee08f}.busy .tvst{color:#ff8a80}.stink .tvst{color:#ffd54a}.busy.shower .tvst{color:#8fd0ff}
 .tvsub{font-size:1.25vw;line-height:1.35;color:#cfe0dd;min-height:3.4vw;margin-top:.2vw}
 .tvpaper{display:inline-block;background:#ff4136;color:#fff;font-weight:800;font-size:1.1vw;border-radius:2vw;padding:.1vw .8vw;margin-top:.4vw}
 .tvstat{font-size:1.05vw;line-height:1.35;color:#9db5b3;margin-top:.5vw;border-top:1px solid #26434a;padding-top:.5vw}
-.tvlow{display:-webkit-flex;display:flex;margin-top:1.3vw}
+.tvlow{display:-webkit-flex;display:flex;-webkit-flex:1 1 0;flex:1 1 0;min-height:0;margin-top:1.3vw}
 .tvbox{background:#13272a;border-radius:1.6vw;padding:1vw 1.6vw;overflow:hidden}
-.tvbox.l{-webkit-flex:1 1 0;flex:1 1 0;width:0;margin-right:1.3vw}
+.tvbox.l{-webkit-flex:1 1 0;flex:1 1 0;width:0;margin-right:1.3vw;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.tvwrap{position:relative;-webkit-flex:1 1 0;flex:1 1 0;min-height:0}
+.tvscroll{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden}
+.tvfade{position:absolute;left:0;right:0;bottom:0;height:2.4vw;background:-webkit-linear-gradient(top,rgba(19,39,42,0),#13272a);background:linear-gradient(rgba(19,39,42,0),#13272a)}
 .tvbox.r{-webkit-flex:1 1 0;flex:1 1 0;width:0}
 .tvaws{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
 .tvbox h2{font-family:Fredoka,Arial,sans-serif;font-weight:600;font-size:1.7vw;color:#ffcf33;margin:0 0 .4vw}
-.tvev{font-size:1.3vw;line-height:1.35;padding:.45vw 0;border-top:1px solid #26434a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tvev:first-of-type{border-top:0}
+.tvev{font-size:1.3vw;line-height:1.35;padding:.5vw 0;border-top:1px solid #26434a}
+.tvev .tl{display:inline-block;font-style:normal;background:#ffcf33;color:#211800;border-radius:.6vw;padding:0 .5vw;font-size:1vw;font-weight:800;margin-right:.3vw;vertical-align:.1vw}
+.tvev .tl.s{background:#8fd0ff;color:#06222e}
+.tvev .tl.k{background:#26434a;color:#e7f1ef}
+.tvev:first-child{border-top:0}
 .tvev b{color:#fff}.tvev span{color:#9db5b3}.tvev em{color:#ffd54a;font-style:normal;font-weight:800}
 .tvaw{width:50%;padding:.35vw 1vw .35vw 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tvaw span{display:block;font-size:1vw;color:#9db5b3}.tvaw b{display:block;font-size:1.35vw;color:#fff;overflow:hidden;text-overflow:ellipsis}
@@ -226,7 +236,8 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 <div id="tvroot" hidden></div>
 <script>
 /* Gemeinsame Daten + Fernseher-Ansicht (bewusst in altem JavaScript, läuft auch auf alten TV-Browsern) */
-var KLO_ROOMS=[['bad1','Bad OG'],['wc1','WC OG'],['wc2','WC EG'],['bad2','Bad UG'],['wc3','WC UG']];
+var KLO_ROOMS=[['wc1','WC OG'],['wc2','WC EG'],['wc3','WC UG'],['bad1','Bad OG',1],['bad2','Bad UG',1]];
+var KLO_WATER={h:'heiß',l:'lauwarm',k:'eiskalt'};
 var KLO_DEF='klo-ampel-default-rtdb.europe-west1.firebasedatabase.app';
 var KLO_TV=/[?&]tv(=|&|$)/.test(location.search)||location.hash==='#tv';
 var KLO_OK=false;
@@ -253,30 +264,31 @@ var KLO_OK=false;
     if(!host){try{host=hostFrom(JSON.parse(localStorage.getItem('klo.db')))}catch(e){}}
     if(!host)host=KLO_DEF;
     var R=KLO_ROOMS,IDS=[],i;for(i=0;i<R.length;i++)IDS.push(R[i][0]);
-    var rooms={},visits=[],comments=[],err='',seen={r:'',v:'',c:''};
+    var rooms={},visits=[],comments=[],err='',seen={r:'',v:'',c:''},tk={newest:null,mode:'wait',pos:0,until:0};
     var root=document.getElementById('tvroot');
     document.documentElement.className+=' tvmode';
     root.removeAttribute('hidden');
-    root.innerHTML='<div class="tvh"><div><h1>Klo-Ampel</h1><p id="tvsub"></p></div><div class="tvfree"><span id="tvcnt">–</span><small>frei</small></div></div><div class="tvrooms" id="tvrooms"></div><div class="tvlow"><div class="tvbox l"><h2>Live-Ticker</h2><div id="tvticker"></div></div><div class="tvbox r"><h2>Hall of Fame &amp; Shame</h2><div id="tvaw" class="tvaws"></div></div></div><div class="tvfoot" id="tvfoot"></div>';
+    root.innerHTML='<div class="tvh"><div><h1>Klo-Ampel</h1><p id="tvsub"></p></div><div class="tvfree"><span id="tvcnt">–</span><small>frei</small></div></div><div class="tvrooms" id="tvrooms"></div><div class="tvlow"><div class="tvbox l"><h2>Live-Ticker &amp; Klo-Talk</h2><div class="tvwrap"><div class="tvscroll" id="tvscroll"><div id="tvticker"></div></div><div class="tvfade"></div></div></div><div class="tvbox r"><h2>Hall of Fame &amp; Shame</h2><div id="tvaw" class="tvaws"></div></div></div><div class="tvfoot" id="tvfoot"></div>';
     var $=function(id){return document.getElementById(id)};
 
     function name(id){var d=o(rooms[id]);if(typeof d.name==='string'&&d.name.replace(/\s/g,''))return d.name.replace(/^\s+|\s+$/g,'').slice(0,30);for(var k=0;k<R.length;k++)if(R[k][0]===id)return R[k][1];return id}
     function vname(v){return IDS.indexOf(v.room)>=0?name(v.room):(str(v.roomName,30)||'?')}
     function state(id){var d=o(rooms[id]);if(d.status==='busy')return 'busy';if(num(d.stinkUntil,0,9e15)>now())return 'stink';return 'free'}
     function stats(id){
-      var n=0,rs=0,rn=0,g=0,kl=0;
-      for(var k=0;k<visits.length;k++){var v=visits[k];if(v.room!==id)continue;n++;if(v.size==='g')g++;if(v.size==='k')kl++;if(v.rated){var r=num(v.rolls,0,5);if(r>0){rs+=r;rn++}}}
-      return {n:n,rolls:rn?rs/rn:null,g:g,k:kl};
+      var n=0,rs=0,rn=0,g=0,kl=0,sh=0,shm=0;
+      for(var k=0;k<visits.length;k++){var v=visits[k];if(v.room!==id)continue;if(v.kind==='dusche'){sh++;shm+=num(v.dur,0,999);continue}n++;if(v.size==='g')g++;if(v.size==='k')kl++;if(v.rated){var r=num(v.rolls,0,5);if(r>0){rs+=r;rn++}}}
+      return {n:n,rolls:rn?rs/rn:null,g:g,k:kl,sh:sh,shm:shm};
     }
     function renderRooms(){
       var h='',free=0;
       for(var k=0;k<IDS.length;k++){
-        var id=IDS[k],d=o(rooms[id]),s=state(id),st=stats(id),line,sub='';
+        var id=IDS[k],d=o(rooms[id]),s=state(id),st=stats(id),line,sub='',bath=!!R[k][2],shw=s==='busy'&&(bath||d.act==='dusche'),wt=o(d.water),gap=bath&&k>0&&!R[k-1][2];
         if(s==='free')free++;
-        if(s==='busy'){line='Besetzt';var mm=mins(num(d.since,0,9e15));sub=esc(str(d.by,20)||'Jemand')+'<br>'+(mm>45?'schon '+mm+' min – Hallo?':'seit '+mm+' min')}
+        if(s==='busy'){line=shw?'Duscht':'Besetzt';var mm=mins(num(d.since,0,9e15));sub=esc(str(d.by,20)||'Jemand')+'<br>'+(mm>45?'schon '+mm+' min – Hallo?':'seit '+mm+' min')}
         else if(s==='stink'){line='Stinkwarnung!';sub='noch '+Math.ceil((num(d.stinkUntil,0,9e15)-now())/60000)+' min lüften'+(d.stinkBy?'<br>dank '+esc(str(d.stinkBy,20)):'')}
-        else line='Frei';
-        h+='<div class="tvroom '+s+'"><div class="tvlt"><i class="r"></i><i class="y"></i><i class="g"></i></div><div class="tvname">'+esc(name(id))+'</div><div class="tvst">'+line+'</div><div class="tvsub">'+sub+'</div>'+(d.paper===false?'<div class="tvpaper">Klopapier leer!</div>':'')+'<div class="tvstat">'+st.n+(st.n===1?' Besuch':' Besuche')+' · Ø '+f1(st.rolls)+' Rollen<br>'+st.g+'× groß · '+st.k+'× klein</div></div>';
+        else{line='Frei';if(bath&&KLO_WATER[wt.t])sub='Wasser zuletzt '+KLO_WATER[wt.t]+'<br>'+ago(num(wt.ts,0,9e15))}
+        var stat=bath?st.sh+(st.sh===1?' Dusche':' Duschen')+'<br>Ø '+(st.sh?Math.round(st.shm/st.sh):0)+' min':st.n+(st.n===1?' Besuch':' Besuche')+' · Ø '+f1(st.rolls)+' Rollen<br>'+st.g+'× groß · '+st.k+'× klein';
+        h+='<div class="tvroom '+s+(shw?' shower':'')+(gap?' gap':'')+'"><div class="tvlt"><i class="r"></i><i class="y"></i><i class="g"></i></div><div class="tvname">'+esc(name(id))+'</div><div class="tvst">'+line+'</div><div class="tvsub">'+sub+'</div>'+(!bath&&d.paper===false?'<div class="tvpaper">Klopapier leer!</div>':'')+'<div class="tvstat">'+stat+'</div></div>';
       }
       $('tvrooms').innerHTML=h;
       $('tvcnt').innerHTML=free+'/'+IDS.length;
@@ -285,38 +297,43 @@ var KLO_OK=false;
     }
     function renderLow(){
       var ev=[],k;
-      for(k=0;k<visits.length&&k<12;k++)ev.push({t:num(visits[k].end,0,9e15),v:visits[k]});
-      for(k=0;k<comments.length&&k<12;k++)ev.push({t:num(comments[k].ts,0,9e15),c:comments[k]});
+      for(k=0;k<visits.length&&k<40;k++)ev.push({t:num(visits[k].end,0,9e15),v:visits[k]});
+      for(k=0;k<comments.length&&k<40;k++)ev.push({t:num(comments[k].ts,0,9e15),c:comments[k]});
       ev.sort(function(a,b){return b.t-a.t});
-      var h='';
-      for(k=0;k<ev.length&&k<4;k++){
+      var h='',newest=ev.length?ev[0].t+'|'+ev.length:'';
+      if(newest!==tk.newest){tk.newest=newest;tk.mode='wait';tk.pos=0;tk.until=now()+10000;var sc=$('tvscroll');if(sc)sc.scrollTop=0}
+      for(k=0;k<ev.length&&k<40;k++){
         var e=ev[k],who='<b>'+esc(str((e.v||e.c).by,20)||'Jemand')+'</b> ';
-        if(e.v){
+        if(e.v&&e.v.kind==='dusche'){
+          var sv=e.v;
+          h+='<div class="tvev"><span>'+ago(e.t)+' · </span><i class="tl s">Dusche</i> '+who+'hat '+(num(sv.dur,0,999)|0)+' min in '+esc(vname(sv))+' geduscht'+(KLO_WATER[sv.water]?' – Wasser '+KLO_WATER[sv.water]:'')+(sv.text?' · „'+esc(str(sv.text,200))+'“':'')+'</div>';
+        }else if(e.v){
           var v=e.v,parts=[],rr=num(v.rolls,0,5)|0;
           if(v.size==='g')parts.push('groß');if(v.size==='k')parts.push('klein');
           if(v.rated&&rr)parts.push(rr+'/5 Rollen');
           if(v.rated&&num(v.stink,0,3)>=2)parts.push('<em>Stinkwarnung</em>');
-          if(v.rated&&v.text)parts.push('„'+esc(str(v.text,80))+'“');
-          h+='<div class="tvev"><span>'+ago(e.t)+' · </span>'+who+(num(v.dur,0,999)|0)+' min auf '+esc(vname(v))+(parts.length?' – '+parts.join(' · '):(v.rated?'':' – ohne Bewertung abgehauen'))+'</div>';
-        }else h+='<div class="tvev"><span>'+ago(e.t)+' · </span>'+who+'im Klo-Talk: „'+esc(str(e.c.text,120))+'“</div>';
+          if(v.rated&&v.text)parts.push('„'+esc(str(v.text,200))+'“');
+          h+='<div class="tvev"><span>'+ago(e.t)+' · </span><i class="tl k">Klo</i> '+who+(num(v.dur,0,999)|0)+' min auf '+esc(vname(v))+(parts.length?' – '+parts.join(' · '):(v.rated?'':' – ohne Bewertung abgehauen'))+'</div>';
+        }else h+='<div class="tvev"><span>'+ago(e.t)+' · </span><i class="tl">Klo-Talk</i> '+who.replace(/ $/,'')+(IDS.indexOf(e.c.room)>=0?' über '+esc(name(e.c.room))+': ':': ')+'„'+esc(str(e.c.text,280))+'“</div>';
       }
       $('tvticker').innerHTML=h||'<div class="tvev"><span>Noch nichts los. Der erste Thron wartet!</span></div>';
 
       var P={},keys=[];
       for(k=0;k<visits.length;k++){
         var x=visits[k],key=str(x.dev||x.by||'?',60);
-        if(!P[key]){P[key]={nick:str(x.by,20)||'Anonym',n:0,max:0,g:0,st:0};keys.push(key)}
-        var p=P[key],du=num(x.dur,0,999);p.n++;if(du>p.max)p.max=du;if(x.size==='g')p.g++;
+        if(!P[key]){P[key]={nick:str(x.by,20)||'Anonym',n:0,max:0,g:0,st:0,shm:0};keys.push(key)}
+        var p=P[key],du=num(x.dur,0,999);
+        if(x.kind==='dusche'){p.shm+=du;continue}
+        p.n++;if(du>p.max)p.max=du;if(x.size==='g')p.g++;
         if(x.rated&&num(x.stink,0,3)>=2)p.st++
       }
       function best(f){var w=null,bv=0;for(var j=0;j<keys.length;j++){var val=f(P[keys[j]]);if(val>bv){bv=val;w=P[keys[j]]}}return w?{p:w,v:bv}:null}
-      var aw=[['Thron-König:in',function(p){return p.n},function(v){return v+(v===1?' Besuch':' Besuche')}],['Dauersitzer:in',function(p){return p.max},function(v){return v+' min am Stück'}],['Giftmischer:in',function(p){return p.st},function(v){return v+'× Stinkwarnung'}],['Großmeister:in',function(p){return p.g},function(v){return v+'× groß'}]];
+      var aw=[['Thron-König:in',function(p){return p.n},function(v){return v+(v===1?' Besuch':' Besuche')}],['Dauersitzer:in',function(p){return p.max},function(v){return v+' min am Stück'}],['Großmeister:in',function(p){return p.g},function(v){return v+'× groß'}],['Warmwasser-Vernichter:in',function(p){return p.shm},function(v){return v+' min geduscht'}],['Giftmischer:in',function(p){return p.st},function(v){return v+'× Stinkwarnung'}]];
       var a='';
       for(k=0;k<aw.length;k++){var b=best(aw[k][1]);if(b)a+='<div class="tvaw"><span>'+aw[k][0]+'</span><b>'+esc(b.p.nick)+' · '+aw[k][2](b.v)+'</b></div>'}
       var top=null,low=null;
       for(k=0;k<IDS.length;k++){var s2=stats(IDS[k]);if(s2.rolls!=null&&(!top||s2.rolls>top.v))top={id:IDS[k],v:s2.rolls};if(s2.rolls!=null&&(!low||s2.rolls<low.v))low={id:IDS[k],v:s2.rolls}}
       if(top)a+='<div class="tvaw"><span>Bestes Klo</span><b>'+esc(name(top.id))+' · Ø '+f1(top.v)+' Rollen</b></div>';
-      if(low&&top&&low.id!==top.id)a+='<div class="tvaw"><span>Flop-Klo</span><b>'+esc(name(low.id))+' · Ø '+f1(low.v)+' Rollen</b></div>';
       $('tvaw').innerHTML=a||'<div class="tvaw"><span>Noch keine Daten – geht mal aufs Klo!</span></div>';
 
       $('tvfoot').innerHTML=err?'<b>'+err+'</b>':(auto?'Dieser Browser kann nur anzeigen – geschaltet wird am Handy.':'Schalten und bewerten am Handy: <b>'+esc(location.host+location.pathname)+'</b>');
@@ -337,11 +354,20 @@ var KLO_OK=false;
     }
     function pollRooms(){get('rooms','',function(t){if(t!==seen.r){seen.r=t;try{rooms=o(JSON.parse(t))}catch(e){}renderRooms();renderLow()}})}
     function pollVisits(){get('visits','?orderBy=%22%24key%22&limitToLast=400',function(t){if(t!==seen.v){seen.v=t;try{visits=toList(JSON.parse(t),'end')}catch(e){}renderRooms();renderLow()}})}
-    function pollComments(){get('comments','?orderBy=%22%24key%22&limitToLast=20',function(t){if(t!==seen.c){seen.c=t;try{comments=toList(JSON.parse(t),'ts')}catch(e){}renderLow()}})}
+    function pollComments(){get('comments','?orderBy=%22%24key%22&limitToLast=40',function(t){if(t!==seen.c){seen.c=t;try{comments=toList(JSON.parse(t),'ts')}catch(e){}renderLow()}})}
     renderRooms();renderLow();
     pollRooms();pollVisits();pollComments();
     setInterval(pollRooms,3000);setInterval(pollVisits,20000);setInterval(pollComments,20000);
     setInterval(function(){renderRooms();renderLow()},15000);
+    setInterval(function(){
+      var box=$('tvscroll'),inner=$('tvticker');if(!box||!inner)return;
+      var max=inner.offsetHeight-box.clientHeight,t=now();
+      if(max<=2){box.scrollTop=0;tk.pos=0;return}
+      if(tk.mode==='wait'){if(t>tk.until)tk.mode='down';return}
+      if(tk.mode==='down'){tk.pos+=1;if(tk.pos>=max){tk.pos=max;tk.mode='end';tk.until=t+6000}box.scrollTop=tk.pos;return}
+      if(tk.mode==='end'){if(t>tk.until)tk.mode='up';return}
+      if(tk.mode==='up'){tk.pos-=14;if(tk.pos<=0){tk.pos=0;tk.mode='wait';tk.until=t+10000}box.scrollTop=tk.pos}
+    },45);
     root.onclick=function(){var el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen||el.webkitRequestFullScreen;try{if(f)f.call(el)}catch(e){}};
   }
   if(KLO_TV)start(false);
@@ -395,20 +421,36 @@ function rname(id){const d=obj(rooms[id]);const def=(ROOMS.find(r=>r[0]===id)||[
 function vroom(v){return IDS.includes(v.room)?rname(v.room):str(v.roomName,30)||'?'}
 function state(id){const d=obj(rooms[id]);if(d.status==='busy')return 'busy';if(T(d.stinkUntil)>now())return 'stink';return 'free'}
 const sizeOf=v=>v.size==='g'?'g':v.size==='k'?'k':'';
+const isShower=v=>v.kind==='dusche';
+const BATH=id=>!!(ROOMS.find(r=>r[0]===id)||[])[2];
+const WATER=[['','Keine Angabe'],['h','Heiß 🔥'],['l','Lauwarm'],['k','Eiskalt 🥶']];
+const WL={h:'heiß 🔥',l:'lauwarm',k:'eiskalt 🥶'};
+const WHINT={'':'Hilft den Nächsten: Lohnt sich Duschen gerade?',h:'Genug Warmwasser für die Nächsten 👍',l:'Wird knapp – kurz warten lohnt sich',k:'Boiler leer – erst mal warten 🥶'};
 function roomStats(id){
-  const v=visits.filter(x=>x.room===id);
+  const all=visits.filter(x=>x.room===id),v=all.filter(x=>!isShower(x)),sh=all.filter(isShower);
   const r=v.filter(x=>x.rated&&num(x.rolls,0,5)>0);
-  return{n:v.length,rolls:r.length?r.reduce((s,x)=>s+num(x.rolls,0,5),0)/r.length:null,g:v.filter(x=>sizeOf(x)==='g').length,k:v.filter(x=>sizeOf(x)==='k').length,max:v.reduce((m,x)=>Math.max(m,num(x.dur,0,999)),0)}
+  return{sh:sh.length,shm:sh.reduce((s,x)=>s+num(x.dur,0,999),0),n:v.length,rolls:r.length?r.reduce((s,x)=>s+num(x.rolls,0,5),0)/r.length:null,g:v.filter(x=>sizeOf(x)==='g').length,k:v.filter(x=>sizeOf(x)==='k').length,max:v.reduce((m,x)=>Math.max(m,num(x.dur,0,999)),0)}
 }
 const btn=(a,id,label,cls)=>`<button class="btn ${cls||''}" data-a="${a}" data-id="${id}">${label}</button>`;
 
 function roomHTML(id){
   const d=obj(rooms[id]),s=state(id),st=roomStats(id),name=esc(rname(id));
-  const mine=s==='busy'&&d.byId===me.dev;
+  const mine=s==='busy'&&d.byId===me.dev,bath=BATH(id),shw=s==='busy'&&(bath||d.act==='dusche'),wt=obj(d.water);
   let line='',acts='';
+  if(bath){
+    if(s==='busy'){
+      const m=mins(T(d.since));
+      line=mine?`Du duschst seit ${m} min 🚿`:`Duscht: ${esc(str(d.ava,8))} ${esc(str(d.by,20)||'Jemand')} · seit ${m} min 🚿`;
+      if(mine)acts=btn('done',id,'Fertig!')+btn('undo',id,'Doch nicht','ghost');
+      else if(now()-T(d.since)>STALE)acts=btn('free',id,'Vergessen? Freigeben','ghost');
+    }else{line='Frei';acts=btn('shower',id,'Duschen 🚿')}
+    acts+=btn('info',id,'Details','ghost sm');
+    const avg=st.sh?Math.round(st.shm/st.sh):0;
+    return `<article class="room ${s==='busy'?'busy':'free'}${mine?' mine':''}"><div class="lt" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></div><div><h3>${name}</h3><p class="st">${line}</p><p class="meta">🚿 ${st.sh} ${st.sh===1?'Dusche':'Duschen'} · Ø ${avg} min${WL[wt.t]?`<br>Wasser zuletzt ${WL[wt.t]}, ${ago(T(wt.ts))}`:''}</p></div><div class="acts">${acts}</div></article>`;
+  }
   if(s==='busy'){
     const m=mins(T(d.since));
-    line=mine?`Du thronst seit ${m} min`:`Besetzt von ${esc(str(d.ava,8))} ${esc(str(d.by,20)||'jemandem')} · seit ${m} min`;
+    line=mine?(shw?`Du duschst seit ${m} min 🚿`:`Du thronst seit ${m} min`):(shw?`Duscht: ${esc(str(d.ava,8))} ${esc(str(d.by,20)||'Jemand')} · seit ${m} min 🚿`:`Besetzt von ${esc(str(d.ava,8))} ${esc(str(d.by,20)||'jemandem')} · seit ${m} min`);
     if(mine)acts=btn('done',id,'Fertig!')+btn('undo',id,'Doch nicht','ghost');
     else if(now()-T(d.since)>STALE)acts=btn('free',id,'Eingeschlafen? Freigeben','ghost');
   }else if(s==='stink'){
@@ -421,7 +463,7 @@ function roomHTML(id){
   return `<article class="room ${s}${mine?' mine':''}"><div class="lt" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></div><div><h3>${name} ${paper}</h3><p class="st">${line}</p><p class="meta">🧻 ${f1(st.rolls)} · ${st.n} ${st.n===1?'Besuch':'Besuche'} · 💩 ${st.g} · 💧 ${st.k}</p></div><div class="acts">${acts}</div></article>`;
 }
 function renderRooms(){
-  $('#rooms').innerHTML=IDS.map(roomHTML).join('');
+  $('#rooms').innerHTML=IDS.map((id,i)=>(BATH(id)&&i>0&&!BATH(IDS[i-1])?'<p class="grp">Bäder · nur Dusche</p>':'')+roomHTML(id)).join('');
   $('#cnt').textContent=IDS.filter(id=>state(id)==='free').length+'/'+IDS.length;
 }
 function paintMe(){$('#meBtn').textContent=me.nick?`${me.ava||'🦆'} ${me.nick} ✎`:'Name wählen';$('#bell').setAttribute('aria-pressed',String(bell))}
@@ -440,6 +482,10 @@ function showNote(k){
 }
 
 function reviewHTML(v){
+  if(isShower(v)){
+    const ch=['<span class="chip">🚿 Dusche</span>'];if(WL[v.water])ch.push(`<span class="chip">Wasser ${WL[v.water]}</span>`);
+    return `<article class="rv"><p class="who">${esc(str(v.ava,8))} ${esc(str(v.by,20)||'Anonym')} <span>· ${esc(vroom(v))} · ${ago(T(v.end))} · ${num(v.dur,0,999)|0} min</span></p><div class="tg">${ch.join('')}</div>${v.text?`<p class="txt">${esc(str(v.text,280))}</p>`:''}</article>`;
+  }
   const rated=!!v.rated,rolls=num(v.rolls,0,5)|0,stink=num(v.stink,0,3)|0,sz=sizeOf(v);
   let h=`<article class="rv"><p class="who">${esc(str(v.ava,8))} ${esc(str(v.by,20)||'Anonym')} <span>· ${esc(vroom(v))} · ${ago(T(v.end))} · ${num(v.dur,0,999)|0} min</span></p>`;
   const chips=[];
@@ -468,17 +514,19 @@ function refreshPanel(){
 function rankHTML(){
   if(!visits.length)return '<p class="empty">Noch keine Daten. Geht mal aufs Klo!</p>';
   const P={};
-  visits.forEach(v=>{const key=str(v.dev||v.by||'?',60);const p=P[key]||(P[key]={nick:str(v.by,20)||'Anonym',ava:str(v.ava,8),n:0,min:0,max:0,g:0,k:0,st:0});
-    const d=num(v.dur,0,999),sz=sizeOf(v);p.n++;p.min+=d;p.max=Math.max(p.max,d);if(sz==='g')p.g++;if(sz==='k')p.k++;if(v.rated&&num(v.stink,0,3)>=2)p.st++});
+  visits.forEach(v=>{const key=str(v.dev||v.by||'?',60);const p=P[key]||(P[key]={nick:str(v.by,20)||'Anonym',ava:str(v.ava,8),n:0,min:0,max:0,g:0,k:0,st:0,sh:0,shm:0});
+    const d=num(v.dur,0,999),sz=sizeOf(v);if(isShower(v)){p.sh++;p.shm+=d;return}p.n++;p.min+=d;p.max=Math.max(p.max,d);if(sz==='g')p.g++;if(sz==='k')p.k++;if(v.rated&&num(v.stink,0,3)>=2)p.st++});
   const ps=Object.values(P);
-  const AW=[['Thron-König:in',p=>p.n,v=>v+(v===1?' Besuch':' Besuche')],['Dauersitzer:in',p=>p.max,v=>v+' min am Stück'],['Giftmischer:in',p=>p.st,v=>v+'× Stinkwarnung'],['Großmeister:in',p=>p.g,v=>v+'× groß 💩']];
+  const AW=[['Thron-König:in',p=>p.n,v=>v+(v===1?' Besuch':' Besuche')],['Dauersitzer:in',p=>p.max,v=>v+' min am Stück'],['Giftmischer:in',p=>p.st,v=>v+'× Stinkwarnung'],['Großmeister:in',p=>p.g,v=>v+'× groß 💩'],['Warmwasser-Vernichter:in',p=>p.shm,v=>v+' min geduscht 🚿']];
   const aw=AW.map(([t,f,fmt])=>{const w=ps.slice().sort((a,b)=>f(b)-f(a))[0];const v=w?f(w):0;return v>0?`<div class="aw"><h4>${t}</h4><b>${esc(w.ava)} ${esc(w.nick)}</b><span>${fmt(v)}</span></div>`:''}).join('');
-  const rs=IDS.map(id=>({id,...roomStats(id)}));
+  const all=IDS.map(id=>({id,...roomStats(id)})),rs=all.filter(r=>!BATH(r.id));
   const bars=(k,cls,emo)=>rs.filter(r=>r[k]!=null).sort((a,b)=>b[k]-a[k]).map(r=>`<div class="bar ${cls}"><span>${esc(rname(r.id))}</span><div class="trk"><i style="width:${(r[k]/5*100).toFixed(0)}%"></i></div><b>${f1(r[k])} ${emo}</b></div>`).join('')||'<p class="empty">Noch keine Bewertungen.</p>';
   const mx=Math.max(1,...rs.map(r=>r.g+r.k));
   const split=rs.filter(r=>r.g+r.k).sort((a,b)=>(b.g+b.k)-(a.g+a.k)).map(r=>`<div class="bar"><span>${esc(rname(r.id))}</span><div class="trk split"><i class="g" style="width:${(r.g/mx*100).toFixed(0)}%"></i><i class="k" style="width:${(r.k/mx*100).toFixed(0)}%"></i></div><b>💩 ${r.g} · 💧 ${r.k}</b></div>`).join('')||'<p class="empty">Noch keine Angaben.</p>';
-  const rows=ps.sort((a,b)=>b.n-a.n).map(p=>`<tr><td>${esc(p.ava)} ${esc(p.nick)}</td><td class="n">${p.n}</td><td class="n">${p.g}</td><td class="n">${p.k}</td><td class="n">${Math.round(p.min)}</td></tr>`).join('');
-  return `<div class="awards">${aw}</div><h3>Bestes Klo</h3>${bars('rolls','','🧻')}<h3>Groß &amp; klein pro Klo</h3>${split}<h3>Alle Thronenden</h3><table><thead><tr><th>Wer</th><th class="n">Besuche</th><th class="n">💩</th><th class="n">💧</th><th class="n">Min.</th></tr></thead><tbody>${rows}</tbody></table>`;
+  const bs=all.filter(r=>BATH(r.id)),smx=Math.max(1,...bs.map(r=>r.sh));
+  const shw=bs.some(r=>r.sh)?bs.map(r=>`<div class="bar"><span>${esc(rname(r.id))}</span><div class="trk"><i style="width:${(r.sh/smx*100).toFixed(0)}%;background:#47a8ff"></i></div><b>🚿 ${r.sh} · Ø ${r.sh?Math.round(r.shm/r.sh):0} min</b></div>`).join(''):'<p class="empty">Noch keiner geduscht 🙊</p>';
+  const rows=ps.sort((a,b)=>(b.n+b.sh)-(a.n+a.sh)).map(p=>`<tr><td>${esc(p.ava)} ${esc(p.nick)}</td><td class="n">${p.n}</td><td class="n">${p.g}</td><td class="n">${p.k}</td><td class="n">${p.sh}</td><td class="n">${Math.round(p.min)}</td></tr>`).join('');
+  return `<div class="awards">${aw}</div><h3>Bestes Klo</h3>${bars('rolls','','🧻')}<h3>Groß &amp; klein pro Klo</h3>${split}<h3>Duschen pro Bad</h3>${shw}<h3>Alle Thronenden</h3><table><thead><tr><th>Wer</th><th class="n">🚽</th><th class="n">💩</th><th class="n">💧</th><th class="n">🚿</th><th class="n">Klo-Min.</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 function renderAll(){renderRooms();refreshPanel();paintMe()}
 
@@ -520,32 +568,35 @@ function patchRoom(id,patch,msg){
   return true;
 }
 
-async function claim(id){
-  if(!ready(()=>claim(id)))return;
+async function claim(id,act){
+  act=BATH(id)?'dusche':'klo';
+  if(!ready(()=>claim(id,act)))return;
   const other=IDS.find(x=>x!==id&&state(x)==='busy'&&obj(rooms[x]).byId===me.dev);
   if(other){toast('Du sitzt doch schon in '+rname(other)+' 🤨');return}
-  const mk=d=>({...d,status:'busy',by:me.nick,ava:me.ava||'🦆',byId:me.dev,since:now(),stinkUntil:0,stinkBy:'',actor:me.dev});
+  const mk=d=>({...d,status:'busy',act,by:me.nick,ava:me.ava||'🦆',byId:me.dev,since:now(),stinkUntil:0,stinkBy:'',actor:me.dev});
+  const hi=act==='dusche'?'Viel Spaß unter der Dusche 🚿':'Viel Erfolg da drin 🫡';
   const taken=d=>d.status==='busy'&&d.byId!==me.dev&&now()-T(d.since)<STALE;
-  if(!live){const d=obj(rooms[id]);if(taken(d)){toast('Zu spät 😅');return}putRoom(id,mk(d));toast('Viel Erfolg da drin 🫡');return}
+  if(!live){const d=obj(rooms[id]);if(taken(d)){toast('Zu spät 😅');return}putRoom(id,mk(d));toast(hi);return}
   let who='';
   const tx=F.runTransaction(R('rooms/'+id),cur=>{const d={...obj(cur)};if(taken(d)){who=str(d.by,20);return}return clean(mk(d))},{applyLocally:false});
   let res;
   try{res=await Promise.race([tx,new Promise(r=>setTimeout(()=>r('timeout'),9000))])}catch(e){fail(e);return}
   if(res==='timeout'){toast('Keine Verbindung – nochmal versuchen');return}
   if(!res||!res.committed){toast('Zu spät – '+(who||'jemand')+' war schneller 😅');return}
-  toast('Viel Erfolg da drin 🫡');
-  notify(`${me.ava||'🦆'} ${me.nick} hat ${rname(id)} besetzt`,'🔴 '+rname(id)+' besetzt',2,'red_circle');
+  toast(hi);
+  if(act==='dusche')notify(`${me.ava||'🦆'} ${me.nick} duscht in ${rname(id)}`,'🚿 '+rname(id)+' besetzt (Dusche)',2,'shower');
+  else notify(`${me.ava||'🦆'} ${me.nick} hat ${rname(id)} besetzt`,'🔴 '+rname(id)+' besetzt',2,'red_circle');
 }
 function release(id,review){
   if(!ready())return;
-  const d={...obj(rooms[id])},start=T(d.since)||now();
-  putRoom(id,{...d,status:'free',by:'',ava:'',byId:'',since:now(),last:me.nick});
-  if(review)openReview(id,start);else toast('Okay, wieder freigegeben');
+  const d={...obj(rooms[id])},start=T(d.since)||now(),shw=BATH(id)||d.act==='dusche';
+  putRoom(id,{...d,status:'free',act:'',by:'',ava:'',byId:'',since:now(),last:me.nick});
+  if(review)(shw?openShower:openReview)(id,start);else toast('Okay, wieder freigegeben');
 }
 function forceFree(id){
   if(!ready())return;
   hideSheet();
-  putRoom(id,{...obj(rooms[id]),status:'free',by:'',ava:'',byId:'',since:now(),last:me.nick});
+  putRoom(id,{...obj(rooms[id]),status:'free',act:'',by:'',ava:'',byId:'',since:now(),last:me.nick});
   toast(rname(id)+' ist freigegeben');
   notify(`${me.nick} hat ${rname(id)} notfall-freigegeben`,'🟢 '+rname(id)+' ist frei',3,'green_circle');
 }
@@ -561,8 +612,17 @@ function openReview(id,start){
 <div class="row" style="margin-top:14px"><button class="btn" data-a="rvGo">Abschicken</button><button class="btn ghost" data-a="rvSkip">Überspringen</button></div>`);
   paintRv();
 }
+function openShower(id,start){
+  rv={id,start,end:now(),kind:'dusche',water:''};
+  sheet(`<h2>Wie war die Dusche?</h2><p class="mute">${Math.max(0,Math.round((rv.end-start)/60000))} min in ${esc(rname(id))}</p>
+<h4>Wie warm war das Wasser am Ende?</h4><div class="seg four" id="rvW">${WATER.map(([v,l])=>`<button data-a="rvW" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</div><p class="lbl" id="rvWl"></p>
+<h4>Kommentar</h4><textarea id="rvX" maxlength="280" rows="3" placeholder="Optional"></textarea>
+<div class="row" style="margin-top:14px"><button class="btn" data-a="rvGo">Abschicken</button><button class="btn ghost" data-a="rvSkip">Überspringen</button></div>`);
+  paintRv();
+}
 function paintRv(){
   if(!rv)return;
+  if(rv.kind==='dusche'){document.querySelectorAll('#rvW button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v||'')===rv.water)));$('#rvWl').textContent=WHINT[rv.water];return}
   document.querySelectorAll('#rvR button').forEach(b=>b.classList.toggle('on',+b.dataset.v<=rv.rolls));
   document.querySelectorAll('#rvG button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v||'')===rv.size)));
   document.querySelectorAll('#rvS button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===rv.stink)));
@@ -580,6 +640,16 @@ function reviewText(v){
 function submitRv(rated){
   const r=rv;if(!r)return;rv=null;
   const v={room:r.id,roomName:rname(r.id),by:me.nick,ava:me.ava||'🦆',dev:me.dev,start:r.start,end:r.end,dur:Math.max(0,Math.round((r.end-r.start)/60000)),rated};
+  if(r.kind==='dusche'){
+    v.kind='dusche';
+    const w=rated&&WL[r.water]?r.water:'';
+    if(rated)Object.assign(v,{water:w,text:(($('#rvX')||{}).value||'').trim().slice(0,280)});
+    addDoc('visits',v);
+    if(w)putRoom(r.id,{...obj(rooms[r.id]),water:{t:w,ts:now(),by:me.nick}});
+    hideSheet();toast(w==='k'?'Danke – Warnung ist raus 🥶':'Frisch geduscht 🚿');
+    notify(`${me.nick} hat ${v.dur} min geduscht${w?' – Wasser '+WL[w]:''}`,(w==='k'?'🥶 Warmwasser alle: ':'🟢 ')+rname(r.id)+(w==='k'?'':' ist frei'),w==='k'?4:3,'shower');
+    return;
+  }
   if(rated)Object.assign(v,{rolls:r.rolls,size:r.size,stink:r.stink,text:(($('#rvX')||{}).value||'').trim().slice(0,280)});
   addDoc('visits',v);
   if(!rated){hideSheet();toast('Weg ist er/sie 🏃');notify(`${me.nick} ist raus – ${rname(r.id)} ist wieder frei`,'🟢 '+rname(r.id)+' ist frei',3,'green_circle');return}
@@ -595,6 +665,15 @@ function submitRv(rated){
 function openRoom(id){
   const d=obj(rooms[id]),s=state(id),st=roomStats(id);
   const list=visits.filter(v=>v.room===id).slice(0,6).map(reviewHTML).join('')||'<p class="empty">Noch keine Berichte.</p>';
+  const bath=BATH(id),wt=obj(d.water);
+  if(bath){
+    const sl=visits.filter(v=>v.room===id&&isShower(v)).slice(0,6).map(reviewHTML).join('')||'<p class="empty">Noch keiner geduscht.</p>';
+    sheet(`<h2>${esc(rname(id))}</h2><div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>${st.sh}</b><span>🚿 Duschen</span></div><div><b>${st.sh?Math.round(st.shm/st.sh):0}</b><span>Ø Minuten</span></div><div><b>${WL[wt.t]?esc(WL[wt.t].split(' ')[0]):'–'}</b><span>Wasser zuletzt</span></div></div>${WL[wt.t]?`<p class="mute" style="margin:10px 0 0">Gemeldet ${ago(T(wt.ts))}${wt.by?' von '+esc(str(wt.by,20)):''}</p>`:''}
+<h4>Name</h4><div class="row"><input id="rn" maxlength="30" value="${esc(rname(id))}" aria-label="Name des Raums" style="flex:1 1 180px"><button class="btn ghost" data-a="rename" data-id="${id}">Speichern</button></div>
+${s==='busy'&&d.byId!==me.dev?`<h4>Aktionen</h4><div class="row">${btn('free',id,'Notfall-Freigabe','ghost')}</div>`:''}
+<h4>Letzte Duschen</h4>${sl}`);
+    return;
+  }
   sheet(`<h2>${esc(rname(id))}</h2><div class="stats"><div><b>${st.n}</b><span>Besuche</span></div><div><b>${f1(st.rolls)}</b><span>Ø 🧻</span></div><div><b>${st.g}</b><span>💩 Groß</span></div><div><b>${st.k}</b><span>💧 Klein</span></div></div>
 <h4>Name</h4><div class="row"><input id="rn" maxlength="30" value="${esc(rname(id))}" aria-label="Name des Raums" style="flex:1 1 180px"><button class="btn ghost" data-a="rename" data-id="${id}">Speichern</button></div>
 <h4>Aktionen</h4><div class="row">${btn('paper',id,d.paper===false?'Klopapier aufgefüllt':'Klopapier ist leer','ghost')}${s==='stink'?btn('clear',id,'Stinkwarnung beenden','ghost'):btn('stink',id,'Stinkwarnung (10 min)','ghost')}${s==='busy'&&d.byId!==me.dev?btn('free',id,'Notfall-Freigabe','ghost'):''}</div>
@@ -633,7 +712,7 @@ function ding(){
 function unlockAudio(){try{if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(C)actx=new C()}actx&&actx.resume&&actx.resume()}catch(e){}}
 
 const A={
-  claim:id=>claim(id),done:id=>release(id,true),undo:id=>release(id,false),free:id=>forceFree(id),
+  claim:id=>claim(id,'klo'),shower:id=>claim(id,'dusche'),done:id=>release(id,true),undo:id=>release(id,false),free:id=>forceFree(id),
   clear:id=>{hideSheet();patchRoom(id,{stinkUntil:0,stinkBy:''},'Wieder fresh 🌸')},
   stink:id=>{hideSheet();if(patchRoom(id,{stinkUntil:now()+600000,stinkBy:me.nick||''},'Stinkwarnung ausgelöst ☣️'))notify(`${me.nick} warnt: ${rname(id)} 10 min nicht betreten!`,'☣️ Stinkwarnung: '+rname(id),4,'skull')},
   paper:id=>{const e=obj(rooms[id]).paper===false;hideSheet();if(patchRoom(id,{paper:e},e?'Klopapier aufgefüllt 🧻':'Klopapier-Alarm ausgelöst 🧻')&&!e)notify(`Klopapier-Alarm in ${rname(id)}! Wer bringt Nachschub?`,'🧻 Klopapier leer',4,'roll_of_paper')},
@@ -641,7 +720,7 @@ const A={
   info:id=>openRoom(id),me:()=>openName(),settings:()=>openSettings(),setup:()=>openSetup(),
   ava:(id,v)=>{pick=v;document.querySelectorAll('.avas button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))},
   saveMe:()=>{const n=(($('#nk')||{}).value||'').trim().slice(0,20);if(!n){toast('Ohne Namen kein Thron 😉');return}me.nick=n;me.ava=pick||'🦆';ls.set('klo.me',me);paintMe();hideSheet();toast('Hi '+n+' '+me.ava);if(pend){const f=pend;pend=null;f()}},
-  rvR:(id,v)=>{rv.rolls=+v;paintRv()},rvS:(id,v)=>{rv.stink=+v;paintRv()},rvG:(id,v)=>{rv.size=v==='g'||v==='k'?v:'';paintRv()},
+  rvR:(id,v)=>{rv.rolls=+v;paintRv()},rvS:(id,v)=>{rv.stink=+v;paintRv()},rvG:(id,v)=>{rv.size=v==='g'||v==='k'?v:'';paintRv()},rvW:(id,v)=>{rv.water=WL[v]?v:'';paintRv()},
   rvGo:()=>submitRv(true),rvSkip:()=>submitRv(false),close:()=>close(),
   tab:(id,v)=>{tab=v;renderPanel()},filt:(id,v)=>{filt=v||'';renderPanel()},
   bell:()=>{bell=!bell;ls.set('klo.bell',bell);if(bell){unlockAudio();ding();toast('Ping ist an – ich sag Bescheid 🔔')}paintMe()},
@@ -686,11 +765,13 @@ function onRooms(val){
     const a=prev[id],b=state(id),d=obj(rooms[id]),o=obj(old[id]);
     if(d.actor===me.dev)return;
     if(a!==b){
-      if(b==='busy')toast(`🔴 ${str(d.by,20)||'Jemand'} hat ${rname(id)} besetzt`);
+      if(b==='busy')toast(d.act==='dusche'||BATH(id)?`🚿 ${str(d.by,20)||'Jemand'} duscht jetzt in ${rname(id)}`:`🔴 ${str(d.by,20)||'Jemand'} hat ${rname(id)} besetzt`);
       else if(b==='stink')toast(`☣️ Stinkwarnung für ${rname(id)}!`,true);
       else if(a==='busy'){if(bell){toast(`🟢 ${rname(id)} ist frei – LAUF!`,true);ding()}else toast(`🟢 ${rname(id)} ist wieder frei`)}
     }
     if(o.paper!==false&&d.paper===false)toast(`🧻 Klopapier-Alarm in ${rname(id)}!`,true);
+    const nw=obj(d.water),ow=obj(o.water);
+    if(WL[nw.t]&&nw.ts!==ow.ts)toast(nw.t==='k'?`🥶 Warmwasser in ${rname(id)} ist alle!`:`🚿 Wasser in ${rname(id)}: ${WL[nw.t]}`,nw.t==='k');
   });
   prev=Object.fromEntries(IDS.map(id=>[id,state(id)]));
   renderRooms();refreshPanel();
@@ -698,7 +779,7 @@ function onRooms(val){
 const list=(val,k)=>Object.entries(obj(val)).filter(([,x])=>x&&typeof x==='object').map(([id,x])=>({...x,id})).sort((a,b)=>T(b[k])-T(a[k]));
 function onVisits(val){
   visits=list(val,'end');
-  if(visSeen)visits.forEach(v=>{if(!visSeen.has(v.id)&&v.dev!==me.dev){const rr=num(v.rolls,0,5)|0,sz=sizeOf(v);toast(v.rated?`🧻 ${str(v.by,20)||'Jemand'} über ${vroom(v)}: ${rr?rr+'/5 – '+RATE[rr]:'ohne Sterne'}${sz?(sz==='g'?' · 💩':' · 💧'):''}`:`🏃 ${str(v.by,20)||'Jemand'} hat ${vroom(v)} verlassen`)}});
+  if(visSeen)visits.forEach(v=>{if(!visSeen.has(v.id)&&v.dev!==me.dev&&isShower(v)){toast(`🚿 ${str(v.by,20)||'Jemand'} hat in ${vroom(v)} geduscht`);return}if(!visSeen.has(v.id)&&v.dev!==me.dev){const rr=num(v.rolls,0,5)|0,sz=sizeOf(v);toast(v.rated?`🧻 ${str(v.by,20)||'Jemand'} über ${vroom(v)}: ${rr?rr+'/5 – '+RATE[rr]:'ohne Sterne'}${sz?(sz==='g'?' · 💩':' · 💧'):''}`:`🏃 ${str(v.by,20)||'Jemand'} hat ${vroom(v)} verlassen`)}});
   visSeen=new Set(visits.map(v=>v.id));
   renderRooms();refreshPanel();
 }
