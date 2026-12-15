@@ -186,60 +186,75 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 <div id="toasts" class="toasts" aria-live="polite"></div>
 
 <style>
-/* Fernseher-Ansicht: nur alte, überall laufende CSS-Regeln */
+/* Fernseher-Ansicht: nur alte, überall laufende CSS-Regeln · Drei-Streifen-Look */
 .tvmode body>*{display:none!important}
 .tvmode #tvroot{display:-webkit-flex!important;display:flex!important}
-.tvmode body{background:#0b1618;background-image:none;color:#e7f1ef;overflow:hidden}
-#tvroot{height:100vh;-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-flex-direction:column;flex-direction:column;padding:1.8vw 3vw;font-family:Nunito,Arial,sans-serif;cursor:none}
+.tvmode #tvstripes{display:block!important}
+.tvmode body{background:#000;background-image:none;color:#fff;overflow:hidden}
+#tvroot{height:100vh;-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-flex-direction:column;flex-direction:column;padding:1.5vw 4.9vw 1.1vw;font-family:Nunito,Arial,sans-serif;cursor:none;background:#000}
+.tvsl,.tvsr{position:fixed;top:0;bottom:0;width:3vw}
+.tvsl{left:1.3vw}.tvsr{right:1.3vw}
+.tvsl i,.tvsr i{float:left;width:.5vw;height:100%;background:#fff;margin-right:.5vw}
 .tvh,.tvrooms,.tvfoot{-webkit-flex:none;flex:none}
-.tvh{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:flex-end;align-items:flex-end;margin-bottom:1.3vw}
-.tvh h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:3.8vw;line-height:1;margin:0;color:#fff}
-.tvh p{margin:.5vw 0 0;font-size:1.4vw;color:#9db5b3}
-.tvfree{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:4.4vw;line-height:.9;color:#ffcf33;text-align:right}
-.tvfree small{display:block;font-family:Nunito,Arial,sans-serif;font-size:1.3vw;color:#e7f1ef;font-weight:800;margin-top:.4vw}
+.tvh{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:1.3vw}
+.tvh h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:3.3vw;line-height:1;margin:0;color:#fff;text-transform:uppercase;letter-spacing:.1vw;white-space:nowrap}
+.tv3{margin:.55vw 0 .45vw}
+.tv3 i{display:block;height:.3vw;background:#fff;margin-bottom:.3vw}
+#tvsub{margin:0;font-size:1.25vw;color:#b8b8b8;font-weight:800;white-space:nowrap}
+.tvclk{-webkit-flex:none;flex:none;margin-left:2.8vw;text-align:center}
+.tvclk b{display:block;font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:4.6vw;line-height:1;color:#fff;letter-spacing:.1vw}
+.tvclk span{display:block;font-size:1.2vw;color:#b8b8b8;font-weight:800;margin-top:.35vw;white-space:nowrap}
+.tvfree{-webkit-flex:none;flex:none;font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:4.2vw;line-height:.9;color:#fff;text-align:right}
+.tvfree small{display:block;font-family:Nunito,Arial,sans-serif;font-size:1.25vw;color:#b8b8b8;font-weight:800;margin-top:.45vw;text-transform:uppercase;letter-spacing:.15vw}
 .tvrooms{display:-webkit-flex;display:flex}
-.tvroom{-webkit-flex:1 1 0;flex:1 1 0;width:0;margin-right:1.3vw;background:#13272a;border:.35vw solid #26434a;border-radius:1.6vw;padding:1vw;text-align:center}
+.tvroom{position:relative;-webkit-flex:1 1 0;flex:1 1 0;width:0;margin-right:1vw;background:#111;border:.3vw solid #333;border-radius:1vw;padding:1vw .6vw 1vw 1.9vw;text-align:center;overflow:hidden}
 .tvroom:last-child{margin-right:0}
 .tvroom.gap{margin-left:1.6vw}
-.tvroom.free{border-color:#1fbf5b;background:#123222}
-.tvroom.busy{border-color:#ff4136;background:#3a1715}
-.tvroom.stink{border-color:#ffc400;background:#3a3010}
-.tvlt{display:inline-block;background:#1a1f22;border-radius:2.4vw;padding:.5vw .55vw;margin-bottom:.7vw;white-space:nowrap}
-.tvlt i{display:inline-block;vertical-align:middle;width:3.2vw;height:3.2vw;border-radius:50%;background:#353c41;margin:0 .3vw}
+.tvroom .s3{position:absolute;top:0;bottom:0;left:.5vw;width:1.4vw}
+.tvroom .s3 i{float:left;width:.24vw;height:100%;margin-right:.24vw;background:#fff}
+.tvroom.free{border-color:#1fbf5b;background:#09180e}
+.tvroom.busy{border-color:#ff4136;background:#1f0908}
+.tvroom.stink{border-color:#ffc400;background:#1f1905}
+.free .s3 i{background:#1fbf5b}.busy .s3 i{background:#ff4136}.stink .s3 i{background:#ffc400}
+.tvlt{display:inline-block;background:#1b1b1b;border:.15vw solid #2c2c2c;border-radius:2.4vw;padding:.45vw .5vw;margin-bottom:.7vw;white-space:nowrap}
+.tvlt i{display:inline-block;vertical-align:middle;width:3vw;height:3vw;border-radius:50%;background:#333;margin:0 .28vw}
 .busy .tvlt .r{background:#ff4136;box-shadow:0 0 1.6vw #ff4136}
 .stink .tvlt .y{background:#ffc400;box-shadow:0 0 1.6vw #ffc400}
 .free .tvlt .g{background:#1fbf5b;box-shadow:0 0 1.6vw #1fbf5b}
-.tvname{font-family:Fredoka,Arial,sans-serif;font-weight:600;font-size:2.4vw;line-height:1.05;color:#fff}
+.tvname{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:2.3vw;line-height:1.05;color:#fff;text-transform:uppercase;letter-spacing:.05vw}
 .tvst{font-weight:800;font-size:1.9vw;margin-top:.3vw}
 .free .tvst{color:#5ee08f}.busy .tvst{color:#ff8a80}.stink .tvst{color:#ffd54a}.busy.shower .tvst{color:#8fd0ff}
-.tvsub{font-size:1.25vw;line-height:1.35;color:#cfe0dd;min-height:3.4vw;margin-top:.2vw}
+.tvsub{font-size:1.25vw;line-height:1.35;color:#ececec;min-height:3.4vw;margin-top:.2vw}
 .tvpaper{display:inline-block;background:#ff4136;color:#fff;font-weight:800;font-size:1.1vw;border-radius:2vw;padding:.1vw .8vw;margin-top:.4vw}
-.tvstat{font-size:1.05vw;line-height:1.35;color:#9db5b3;margin-top:.5vw;border-top:1px solid #26434a;padding-top:.5vw}
+.tvstat{font-size:1.05vw;line-height:1.35;color:#ababab;margin-top:.5vw;border-top:1px solid #333;padding-top:.5vw}
 .tvlow{display:-webkit-flex;display:flex;-webkit-flex:1 1 0;flex:1 1 0;min-height:0;margin-top:1.3vw}
-.tvbox{background:#13272a;border-radius:1.6vw;padding:1vw 1.6vw;overflow:hidden}
-.tvbox.l{-webkit-flex:1 1 0;flex:1 1 0;width:0;margin-right:1.3vw;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.tvbox{background:#111;border:1px solid #262626;border-radius:1vw;padding:1vw 1.6vw;overflow:hidden}
+.tvbox.l{-webkit-flex:1 1 0;flex:1 1 0;width:0;margin-right:1vw;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
 .tvwrap{position:relative;-webkit-flex:1 1 0;flex:1 1 0;min-height:0}
 .tvscroll{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden}
-.tvfade{position:absolute;left:0;right:0;bottom:0;height:2.4vw;background:-webkit-linear-gradient(top,rgba(19,39,42,0),#13272a);background:linear-gradient(rgba(19,39,42,0),#13272a)}
+.tvfade{position:absolute;left:0;right:0;bottom:0;height:2.4vw;background:-webkit-linear-gradient(top,rgba(17,17,17,0),#111);background:linear-gradient(rgba(17,17,17,0),#111)}
 .tvbox.r{-webkit-flex:1 1 0;flex:1 1 0;width:0}
 .tvaws{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
-.tvbox h2{font-family:Fredoka,Arial,sans-serif;font-weight:600;font-size:1.7vw;color:#ffcf33;margin:0 0 .4vw}
-.tvev{font-size:1.3vw;line-height:1.35;padding:.5vw 0;border-top:1px solid #26434a}
-.tvev .tl{display:inline-block;font-style:normal;background:#ffcf33;color:#211800;border-radius:.6vw;padding:0 .5vw;font-size:1vw;font-weight:800;margin-right:.3vw;vertical-align:.1vw}
+.tvbox h2{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:1.6vw;color:#fff;margin:0 0 .4vw;text-transform:uppercase;letter-spacing:.08vw;white-space:nowrap}
+.tvbox h2 .h3s{-webkit-flex:1 1 0;flex:1 1 0;margin-left:1.2vw}
+.h3s i{display:block;height:.22vw;background:#fff;margin:.22vw 0}
+.tvev{font-size:1.3vw;line-height:1.35;padding:.5vw 0;border-top:1px solid #262626}
+.tvev .tl{display:inline-block;font-style:normal;background:#fff;color:#000;border-radius:.4vw;padding:0 .5vw;font-size:1vw;font-weight:800;margin-right:.3vw;vertical-align:.1vw}
 .tvev .tl.s{background:#8fd0ff;color:#06222e}
-.tvev .tl.k{background:#26434a;color:#e7f1ef}
+.tvev .tl.k{background:#333;color:#fff}
 .tvev:first-child{border-top:0}
-.tvev b{color:#fff}.tvev span{color:#9db5b3}.tvev em{color:#ffd54a;font-style:normal;font-weight:800}
+.tvev b{color:#fff}.tvev span{color:#ababab}.tvev em{color:#ffd54a;font-style:normal;font-weight:800}
 .tvaw{width:50%;padding:.35vw 1vw .35vw 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tvaw span{display:block;font-size:1vw;color:#9db5b3}.tvaw b{display:block;font-size:1.35vw;color:#fff;overflow:hidden;text-overflow:ellipsis}
-.tvfoot{margin-top:.9vw;font-size:1.05vw;color:#9db5b3}
-.tvfoot b{color:#ffcf33}
-.tvwx{display:-webkit-flex;display:flex;-webkit-flex:1 1 0;flex:1 1 0;-webkit-justify-content:center;justify-content:center;-webkit-align-items:flex-end;align-items:flex-end;margin:0 2vw}
-.wxc{text-align:center;margin:0 .9vw;min-width:5.5vw}
-.wxc span{display:block;font-size:1vw;color:#9db5b3;font-weight:800}
+.tvaw span{display:block;font-size:1vw;color:#ababab}.tvaw b{display:block;font-size:1.35vw;color:#fff;overflow:hidden;text-overflow:ellipsis}
+.tvfoot{margin-top:.8vw;font-size:1.05vw;color:#ababab}
+.tvfoot b{color:#fff}
+.tvwx{display:-webkit-flex;display:flex;-webkit-flex:1 1 0;flex:1 1 0;-webkit-justify-content:center;justify-content:center;-webkit-align-items:center;align-items:center;margin:0 1.6vw}
+.wxc{text-align:center;margin:0 .6vw;min-width:5vw}
+.wxc span{display:block;font-size:1vw;color:#b8b8b8;font-weight:800}
 .wxc b{display:block;font-family:Fredoka,Arial,sans-serif;font-weight:600;font-size:1.7vw;color:#fff;line-height:1.1}
 .wxc i{display:block;font-style:normal;font-size:.95vw;color:#8fd0ff;font-weight:800;min-height:1.2vw}
-.wxc.tm{border-left:2px solid #26434a;padding-left:1.6vw;margin-left:1.2vw}
+.wxs{-webkit-flex:none;flex:none;width:1.8vw;height:5.6vw;margin:0 .8vw 0 1.1vw}
+.wxs i{float:left;width:.2vw;height:100%;background:#fff;margin-right:.3vw}
 </style>
 <div id="tvroot" hidden></div>
 <script>
@@ -249,7 +264,7 @@ var KLO_WATER={h:'heiß',l:'lauwarm',k:'eiskalt'};
 var KLO_DEF='klo-ampel-default-rtdb.europe-west1.firebasedatabase.app';
 var KLO_TV=/[?&]tv(=|&|$)/.test(location.search)||location.hash==='#tv';
 var KLO_OK=false;
-var KLO_VERSION='15';
+var KLO_VERSION='16';
 var KLO_WX_URL='https://api.open-meteo.com/v1/forecast?latitude=50.2342&longitude=5.5041&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FBrussels&timeformat=unixtime&forecast_days=3';
 function KLO_wxCompact(j){
   j=j&&typeof j==='object'?j:{};var hh=j.hourly||{},dd=j.daily||{},cu=j.current||{};
@@ -314,7 +329,8 @@ function KLO_wxIcon(c,d,size){
     var root=document.getElementById('tvroot');
     document.documentElement.className+=' tvmode';
     root.removeAttribute('hidden');
-    root.innerHTML='<div class="tvh"><div><h1>Klo-Ampel</h1><p id="tvsub"></p></div><div class="tvwx" id="tvwx"></div><div class="tvfree"><span id="tvcnt">–</span><small>frei</small></div></div><div class="tvrooms" id="tvrooms"></div><div class="tvlow"><div class="tvbox l"><h2>Live-Ticker &amp; Klo-Talk</h2><div class="tvwrap"><div class="tvscroll" id="tvscroll"><div id="tvticker"></div></div><div class="tvfade"></div></div></div><div class="tvbox r"><h2>Hall of Fame &amp; Shame</h2><div id="tvaw" class="tvaws"></div></div></div><div class="tvfoot" id="tvfoot"></div>';
+    var S3='<i></i><i></i><i></i>',stp=document.createElement('div');stp.id='tvstripes';stp.innerHTML='<div class="tvsl">'+S3+'</div><div class="tvsr">'+S3+'</div>';document.body.appendChild(stp);
+    root.innerHTML='<div class="tvh"><div><h1>Klo-Ampel</h1><div class="tv3">'+S3+'</div><p id="tvsub">Live-Anzeige · Rendeux</p></div><div class="tvclk"><b id="tvtime">–</b><span id="tvdate"></span></div><div class="tvwx" id="tvwx"></div><div class="tvfree"><span id="tvcnt">–</span><small>frei</small></div></div><div class="tvrooms" id="tvrooms"></div><div class="tvlow"><div class="tvbox l"><h2>Live-Ticker &amp; Klo-Talk<span class="h3s">'+S3+'</span></h2><div class="tvwrap"><div class="tvscroll" id="tvscroll"><div id="tvticker"></div></div><div class="tvfade"></div></div></div><div class="tvbox r"><h2>Hall of Fame &amp; Shame<span class="h3s">'+S3+'</span></h2><div id="tvaw" class="tvaws"></div></div></div><div class="tvfoot" id="tvfoot"></div>';
     var $=function(id){return document.getElementById(id)};
 
     function name(id){var d=o(rooms[id]);if(typeof d.name==='string'&&d.name.replace(/\s/g,''))return d.name.replace(/^\s+|\s+$/g,'').slice(0,30);for(var k=0;k<R.length;k++)if(R[k][0]===id)return R[k][1];return id}
@@ -335,14 +351,15 @@ function KLO_wxIcon(c,d,size){
         else if(s==='stink'){line='Stinkwarnung!';sub='noch '+Math.ceil((num(d.stinkUntil,0,9e15)-now())/60000)+' min lüften'+(d.stinkBy?'<br>dank '+esc(str(d.stinkBy,20)):'')}
         else{line='Frei';if(bath&&KLO_WATER[wt.t])sub='Wasser zuletzt '+KLO_WATER[wt.t]+'<br>'+ago(num(wt.ts,0,9e15))}
         var stat=bath?st.sh+(st.sh===1?' Dusche':' Duschen')+'<br>Ø '+(st.sh?Math.round(st.shm/st.sh):0)+' min':st.n+(st.n===1?' Besuch':' Besuche')+' · Ø '+f1(st.rolls)+' Rollen<br>'+st.g+'× groß · '+st.k+'× klein';
-        h+='<div class="tvroom '+s+(shw?' shower':'')+(gap?' gap':'')+'"><div class="tvlt"><i class="r"></i><i class="y"></i><i class="g"></i></div><div class="tvname">'+esc(name(id))+'</div><div class="tvst">'+line+'</div><div class="tvsub">'+sub+'</div>'+(!bath&&d.paper===false?'<div class="tvpaper">Klopapier leer!</div>':'')+'<div class="tvstat">'+stat+'</div></div>';
+        h+='<div class="tvroom '+s+(shw?' shower':'')+(gap?' gap':'')+'"><div class="s3">'+S3+'</div><div class="tvlt"><i class="r"></i><i class="y"></i><i class="g"></i></div><div class="tvname">'+esc(name(id))+'</div><div class="tvst">'+line+'</div><div class="tvsub">'+sub+'</div>'+(!bath&&d.paper===false?'<div class="tvpaper">Klopapier leer!</div>':'')+'<div class="tvstat">'+stat+'</div></div>';
       }
       $('tvrooms').innerHTML=h;
       $('tvcnt').innerHTML=free+'/'+IDS.length;
-      var d=new Date();
-      $('tvsub').innerHTML='Live-Anzeige · Rendeux · '+two(d.getHours())+':'+two(d.getMinutes())+' Uhr';
+      clock();
       renderWx();
     }
+    var WD=['So','Mo','Di','Mi','Do','Fr','Sa'],MO=['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.'];
+    function clock(){var d=new Date(),t=$('tvtime');if(!t)return;t.innerHTML=two(d.getHours())+':'+two(d.getMinutes());$('tvdate').innerHTML=WD[d.getDay()]+', '+d.getDate()+'. '+MO[d.getMonth()]}
     function renderLow(){
       if(tv.open)return;
       var ev=[],k;
@@ -386,7 +403,7 @@ function KLO_wxIcon(c,d,size){
       if(top)a+='<div class="tvaw"><span>Bestes Klo</span><b>'+esc(name(top.id))+' · Ø '+f1(top.v)+' Rollen</b></div>';
       $('tvaw').innerHTML=a||'<div class="tvaw"><span>Noch keine Daten – geht mal aufs Klo!</span></div>';
 
-      $('tvfoot').innerHTML=err?'<b>'+err+'</b>':(tv.hint&&now()<tv.hintUntil)?'<b>'+esc(tv.hint)+'</b>':(auto?'Dieser Browser kann nur anzeigen – geschaltet wird am Handy.':'Schalten und bewerten am Handy: <b>'+esc(location.host+location.pathname)+'</b>')+' · Version '+KLO_VERSION;
+      $('tvfoot').innerHTML=err?'<b>'+err+'</b>':(tv.hint&&now()<tv.hintUntil)?'<b>'+esc(tv.hint)+'</b>':(auto?'Dieser Browser kann nur anzeigen – geschaltet wird am Handy.':'Schalten und bewerten am Handy: <b>'+esc(location.host+location.pathname)+'</b>')+' · Version '+KLO_VERSION+' · Tri-Poloski-Edition';
     }
     function toList(val,key){
       var out=[],ks=Object.keys(o(val));
@@ -408,7 +425,7 @@ function KLO_wxIcon(c,d,size){
     renderRooms();renderLow();
     pollRooms();pollVisits();pollComments();
     setInterval(pollRooms,3000);setInterval(pollVisits,20000);setInterval(pollComments,20000);
-    pollWx();setInterval(pollWx,5*60000);
+    pollWx();setInterval(pollWx,5*60000);setInterval(clock,5000);
     setInterval(function(){
       if(tv.open)return;
       var x=new XMLHttpRequest();x.open('GET',location.pathname+'?check='+now(),true);x.timeout=15000;
@@ -437,7 +454,7 @@ function KLO_wxIcon(c,d,size){
       function cell(lbl,c,d,t,p){return '<div class="wxc"><span>'+lbl+'</span>'+KLO_wxIcon(c,d,'2.6vw')+'<b>'+t+'</b><i>'+(p>=20?p+' % '+KLO_wxPre(c):'')+'</i></div>'}
       var h=cell('Jetzt',s.now.c,s.now.d,wxT(s.now.t),s.now.p);
       for(var i=0;i<s.hours.length;i++){var x=s.hours[i];h+=cell(two(new Date(x.ts*1000).getHours())+' Uhr',x.c,x.d,wxT(x.t),x.p)}
-      if(s.tom)h+='<div class="wxc tm"><span>Morgen</span>'+KLO_wxIcon(s.tom.c,1,'2.6vw')+'<b>'+wxT(s.tom.mn)+' / '+wxT(s.tom.mx)+'</b><i>'+(s.tom.p>=20?s.tom.p+' % '+KLO_wxPre(s.tom.c):KLO_wxLabel(s.tom.c,1))+'</i></div>';
+      if(s.tom)h+='<div class="wxs"><i></i><i></i><i></i></div><div class="wxc tm"><span>Morgen</span>'+KLO_wxIcon(s.tom.c,1,'2.6vw')+'<b>'+wxT(s.tom.mn)+' / '+wxT(s.tom.mx)+'</b><i>'+(s.tom.p>=20?s.tom.p+' % '+KLO_wxPre(s.tom.c):KLO_wxLabel(s.tom.c,1))+'</i></div>';
       el.innerHTML=h;
     }
     function wxDirect(){
