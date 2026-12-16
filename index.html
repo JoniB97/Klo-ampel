@@ -217,7 +217,7 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 /* Fernseher-Ansicht: nur alte, überall laufende CSS-Regeln · Drei-Streifen-Look */
 .tvmode body>*{display:none!important}
 .tvmode #tvroot{display:-webkit-flex!important;display:flex!important}
-.tvmode #tvstripes,.tvmode #tvwinter{display:block!important}
+.tvmode #tvstripes,.tvmode #tvwinter,.tvmode #tvenergy{display:block!important}
 .tvmode body{background:#000;background-image:none;color:#fff;overflow:hidden}
 #tvroot{height:100vh;-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-flex-direction:column;flex-direction:column;padding:1.5vw 3.2vw 1.1vw;font-family:Nunito,Arial,sans-serif;cursor:none;background:#000}
 .tvsl,.tvsr{position:fixed;top:0;bottom:0;width:3vw}
@@ -328,6 +328,47 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 .drift{position:absolute;left:0;right:0;bottom:0;height:3vw}
 .drift i{position:absolute;border-radius:50%;background:#e9f5ff}
 .tree{position:absolute;bottom:.9vw;width:3.2vw;height:5.6vw}
+/* White-Energy-Edition: weiße Dose, silberne Ränder, Kohlensäure */
+.tvmode.ed-energy body{background:#eef1f4;background-image:-webkit-linear-gradient(left,#d6dce1,#f8f9fa 22%,#ffffff 38%,#eef1f4 64%,#d3d9de);background-image:linear-gradient(90deg,#d6dce1,#f8f9fa 22%,#ffffff 38%,#eef1f4 64%,#d3d9de);color:#111}
+.ed-energy #tvroot{background:transparent;position:relative;z-index:2;padding:2.5vw 3.4vw 2.4vw}
+.ed-energy .tvh h1{color:#0d0f11;font-style:italic;letter-spacing:.2vw}
+.ed-energy #tvsub,.ed-energy .tvclk span,.ed-energy .tvfree small{color:#525b64}
+.ed-energy .tvclk b,.ed-energy .tvfree{color:#0d0f11}
+.ed-energy .tvwx{-webkit-flex:none;flex:none;margin:0 auto;background:#16191d;border-radius:1.2vw;padding:.55vw 1.1vw}
+.ed-energy .wxc.tm{border-left-color:#3a4148}
+.ed-energy .tvroom{background:#fff;box-shadow:0 .4vw 1.4vw rgba(30,40,50,.13)}
+.ed-energy .tvroom.free{background:#effaf3}
+.ed-energy .tvroom.busy{background:#fff0ef}
+.ed-energy .tvroom.stink{background:#fff7dd}
+.ed-energy .tvname{color:#0d0f11}
+.ed-energy .free .tvst{color:#11803e}
+.ed-energy .busy .tvst{color:#cc2a20}
+.ed-energy .stink .tvst{color:#875f00}
+.ed-energy .busy.shower .tvst{color:#09689e}
+.ed-energy .tvsub{color:#2a3036}
+.ed-energy .tvstat{color:#525b64;border-top-color:#e0e4e8}
+.ed-energy .tvlt{background:#16191d;border-color:#2b3035}
+.ed-energy .tvlt i{background:#353b41}
+.ed-energy .tvbox{background:#fff;border-color:#dbe0e5;box-shadow:0 .4vw 1.4vw rgba(30,40,50,.1)}
+.ed-energy .tvfade{background:-webkit-linear-gradient(top,rgba(255,255,255,0),#fff);background:linear-gradient(rgba(255,255,255,0),#fff)}
+.ed-energy .tvbox h2{color:#0d0f11;font-style:italic;letter-spacing:.12vw}
+.ed-energy .tvev{border-top-color:#e5e8ec}
+.ed-energy .tvev b,.ed-energy .tvaw b,.ed-energy .tvfoot b{color:#0d0f11}
+.ed-energy .tvev span,.ed-energy .tvaw span,.ed-energy .tvfoot{color:#525b64}
+.ed-energy .tvev em{color:#875f00}
+.ed-energy .tvev .tl{background:#16191d;color:#fff}
+.ed-energy .tvev .tl.s{background:#d4eeff;color:#06324d}
+.ed-energy .tvev .tl.k{background:#e5e8ec;color:#1d2226}
+#tvenergy{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;z-index:1}
+.rim{position:absolute;left:0;right:0;height:1.4vw;background:#c6cdd3;background-image:-webkit-linear-gradient(top,#a9b1b9,#f5f7f8 35%,#bfc6cd 55%,#eef1f3 75%,#a4acb4);background-image:linear-gradient(#a9b1b9,#f5f7f8 35%,#bfc6cd 55%,#eef1f3 75%,#a4acb4)}
+.rim.t{top:0;border-bottom:.15vw solid #8c959e}
+.rim.b{bottom:0;border-top:.15vw solid #8c959e}
+.fz{position:absolute;bottom:-3vh;border-radius:50%;border:.12vw solid rgba(105,120,135,.5);background:rgba(255,255,255,.6);-webkit-animation:kup 12s linear infinite;animation:kup 12s linear infinite}
+.fz.b{-webkit-animation-name:kup2;animation-name:kup2}
+@-webkit-keyframes kup{0%{-webkit-transform:translate(0,0)}50%{-webkit-transform:translate(1vw,-54vh)}100%{-webkit-transform:translate(0,-108vh)}}
+@keyframes kup{0%{transform:translate(0,0)}50%{transform:translate(1vw,-54vh)}100%{transform:translate(0,-108vh)}}
+@-webkit-keyframes kup2{0%{-webkit-transform:translate(0,0)}50%{-webkit-transform:translate(-1vw,-54vh)}100%{-webkit-transform:translate(0,-108vh)}}
+@keyframes kup2{0%{transform:translate(0,0)}50%{transform:translate(-1vw,-54vh)}100%{transform:translate(0,-108vh)}}
 </style>
 <div id="tvroot" hidden></div>
 <script>
@@ -337,8 +378,8 @@ var KLO_WATER={h:'heiß',l:'lauwarm',k:'eiskalt'};
 var KLO_DEF='klo-ampel-default-rtdb.europe-west1.firebasedatabase.app';
 var KLO_TV=/[?&]tv(=|&|$)/.test(location.search)||location.hash==='#tv';
 var KLO_OK=false;
-var KLO_VERSION='20';
-var KLO_EDITION='winter'; /* Dashboard-Look: 'winter' = Wintertraum, 'tri' = Tri-Poloski (Streifen nur an den Seiten), 'pur' = schlicht schwarz. Am TV auch per Link: ?tv&ed=tri */
+var KLO_VERSION='21';
+var KLO_EDITION='energy'; /* Dashboard-Look: 'energy' = White-Energy, 'winter' = Wintertraum, 'tri' = Tri-Poloski (Streifen nur an den Seiten), 'pur' = schlicht schwarz. Am TV auch per Link: ?tv&ed=winter */
 var KLO_WX_URL='https://api.open-meteo.com/v1/forecast?latitude=50.2342&longitude=5.5041&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FBrussels&timeformat=unixtime&forecast_days=3';
 function KLO_wxCompact(j){
   j=j&&typeof j==='object'?j:{};var hh=j.hourly||{},dd=j.daily||{},cu=j.current||{};
@@ -401,13 +442,18 @@ function KLO_wxIcon(c,d,size){
     var R=KLO_ROOMS,IDS=[],i;for(i=0;i<R.length;i++)IDS.push(R[i][0]);
     var rooms={},visits=[],comments=[],err='',seen={r:'',v:'',c:'',t:null},tv={first:true,open:false,prev:{},player:null,api:0,waiting:null,lastTs:0,muted:false,fbT:0,done:{},qn:0,msg:'',hint:'',hintUntil:0,adv:0,nextCmd:null,fs:null,capT:0,ct:0,dur:0,pst:-1,pstAt:0,lastMsg:0,started:false,startAt:0,reloads:0,reloadCmd:null,statKey:'',wx:{},wxTry:0,cfgQ:'auto',curQ:'auto',mode:'simple',simple:true,loadAt:0,basePos:0,pausedPos:-1,lastProg:0,stalls:0,openAt:0,pq:'',pr:0},tk={newest:null,mode:'wait',pos:0,until:0};
     var root=document.getElementById('tvroot');
-    var ed=KLO_EDITION,me=/[?&]ed=(\w+)/.exec(location.search);if(me)ed=me[1];if(ed!=='tri'&&ed!=='pur')ed='winter';
-    var EDN={winter:'Wintertraum-Edition',tri:'Tri-Poloski-Edition',pur:''}[ed];
+    var ed=KLO_EDITION,me=/[?&]ed=(\w+)/.exec(location.search);if(me)ed=me[1];if(ed!=='tri'&&ed!=='pur'&&ed!=='energy')ed='winter';
+    var EDN={winter:'Wintertraum-Edition',tri:'Tri-Poloski-Edition',energy:'White-Energy-Edition',pur:''}[ed];
     document.documentElement.className+=' tvmode ed-'+ed;
     root.removeAttribute('hidden');
     function deco(id,html){var el=document.createElement('div');el.id=id;el.innerHTML=html;document.body.appendChild(el);return el}
     function rnd(a,b){return a+Math.random()*(b-a)}
     if(ed==='tri'){var S3='<i></i><i></i><i></i>';deco('tvstripes','<div class="tvsl">'+S3+'</div><div class="tvsr">'+S3+'</div>')}
+    if(ed==='energy'){
+      var fz='<div class="rim t"></div><div class="rim b"></div>',q;
+      for(q=0;q<30;q++){var bs=rnd(.35,1.2).toFixed(2),bd=rnd(9,20);fz+='<i class="fz'+(q%2?' b':'')+'" style="left:'+rnd(1,99).toFixed(1)+'vw;width:'+bs+'vw;height:'+bs+'vw;-webkit-animation-duration:'+bd.toFixed(1)+'s;animation-duration:'+bd.toFixed(1)+'s;-webkit-animation-delay:-'+rnd(0,bd).toFixed(1)+'s;animation-delay:-'+rnd(0,bd).toFixed(1)+'s"></i>'}
+      deco('tvenergy',fz);
+    }
     if(ed==='winter'){
       var w='',k2;
       for(k2=0;k2<34;k2++){var sz=rnd(.25,.75).toFixed(2),du=rnd(10,22),fl='left:'+rnd(0,100).toFixed(1)+'vw;width:'+sz+'vw;height:'+sz+'vw;opacity:'+rnd(.45,.95).toFixed(2)+';-webkit-animation-duration:'+du.toFixed(1)+'s;animation-duration:'+du.toFixed(1)+'s;-webkit-animation-delay:-'+rnd(0,du).toFixed(1)+'s;animation-delay:-'+rnd(0,du).toFixed(1)+'s';w+='<i class="flk'+(k2%2?' b':'')+'" style="'+fl+'"></i>'}
