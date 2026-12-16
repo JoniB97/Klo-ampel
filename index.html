@@ -136,6 +136,10 @@ h1{font-size:clamp(38px,10vw,52px);font-weight:700}
 .rv .sc em{font:600 15px Nunito,sans-serif;color:var(--mute)}
 .txt{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .rv .tg{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.rv .ed{min-height:36px;margin-top:8px;font-size:14px}
+.btn.danger{background:var(--red);border-color:var(--red);color:#fff}
+.durf{display:flex;align-items:center;gap:8px;margin:2px 0 0}
+.durf input{width:96px;flex:none;min-height:44px;text-align:center;font-weight:800}
 .cform{display:grid;gap:8px;margin-bottom:8px}
 textarea,input,select{width:100%;font-size:16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:10px 12px}
 select{min-height:44px;width:auto;flex:1}
@@ -333,7 +337,7 @@ var KLO_WATER={h:'heiß',l:'lauwarm',k:'eiskalt'};
 var KLO_DEF='klo-ampel-default-rtdb.europe-west1.firebasedatabase.app';
 var KLO_TV=/[?&]tv(=|&|$)/.test(location.search)||location.hash==='#tv';
 var KLO_OK=false;
-var KLO_VERSION='18';
+var KLO_VERSION='19';
 var KLO_EDITION='winter'; /* Dashboard-Look: 'winter' = Wintertraum, 'tri' = Tri-Poloski (Streifen nur an den Seiten), 'pur' = schlicht schwarz. Am TV auch per Link: ?tv&ed=tri */
 var KLO_WX_URL='https://api.open-meteo.com/v1/forecast?latitude=50.2342&longitude=5.5041&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FBrussels&timeformat=unixtime&forecast_days=3';
 function KLO_wxCompact(j){
@@ -665,10 +669,12 @@ function showNote(k){
   const n=$('#note');n.textContent=t;n.hidden=!t;updNoted();
 }
 
+const mineV=v=>!!(v&&v.id&&me.dev&&v.dev===me.dev);
+const edBtn=v=>mineV(v)?`<button class="btn ghost sm ed" data-a="edit" data-id="${esc(v.id)}">✎ ${!isShower(v)&&!v.rated?'Bewertung nachtragen':'Bearbeiten'}</button>`:'';
 function reviewHTML(v){
   if(isShower(v)){
     const ch=['<span class="chip">🚿 Dusche</span>'];if(WL[v.water])ch.push(`<span class="chip">Wasser ${WL[v.water]}</span>`);
-    return `<article class="rv"><p class="who">${esc(str(v.ava,8))} ${esc(str(v.by,20)||'Anonym')} <span>· ${esc(vroom(v))} · ${ago(T(v.end))} · ${num(v.dur,0,999)|0} min</span></p><div class="tg">${ch.join('')}</div>${v.text?`<p class="txt">${esc(str(v.text,280))}</p>`:''}</article>`;
+    return `<article class="rv"><p class="who">${esc(str(v.ava,8))} ${esc(str(v.by,20)||'Anonym')} <span>· ${esc(vroom(v))} · ${ago(T(v.end))} · ${num(v.dur,0,999)|0} min</span></p><div class="tg">${ch.join('')}</div>${v.text?`<p class="txt">${esc(str(v.text,280))}</p>`:''}${edBtn(v)}</article>`;
   }
   const rated=!!v.rated,rolls=num(v.rolls,0,5)|0,stink=num(v.stink,0,3)|0,sz=sizeOf(v);
   let h=`<article class="rv"><p class="who">${esc(str(v.ava,8))} ${esc(str(v.by,20)||'Anonym')} <span>· ${esc(vroom(v))} · ${ago(T(v.end))} · ${num(v.dur,0,999)|0} min</span></p>`;
@@ -679,19 +685,19 @@ function reviewHTML(v){
   if(chips.length)h+=`<div class="tg">${chips.join('')}</div>`;
   if(rated&&v.text)h+=`<p class="txt">${esc(str(v.text,280))}</p>`;
   if(!rated)h+='<p class="txt mute">Ohne Bewertung abgehauen 🏃</p>';
-  return h+'</article>';
+  return h+edBtn(v)+'</article>';
 }
 function renderPanel(){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===tab)));
   const p=$('#panel');
-  if(tab==='rev')p.innerHTML=`<div class="chips">${['',...IDS].map(id=>`<button data-a="filt" data-v="${id}" aria-pressed="${filt===id}">${id?esc(rname(id)):'Alle'}</button>`).join('')}</div><div id="rlist"></div>`;
+  if(tab==='rev')p.innerHTML=`<div class="chips">${['','me',...IDS].map(id=>`<button data-a="filt" data-v="${id}" aria-pressed="${filt===id}">${id==='me'?'Meine ✎':id?esc(rname(id)):'Alle'}</button>`).join('')}</div><div id="rlist"></div>`;
   else if(tab==='talk')p.innerHTML=`<form id="cf" class="cform"><textarea id="ct" maxlength="280" rows="2" placeholder="Was liegt dir auf dem Herzen? Oder im Magen?" aria-label="Kommentar"></textarea><div class="row"><select id="cr" aria-label="Worum geht's"><option value="">Allgemein</option>${IDS.map(id=>`<option value="${id}">${esc(rname(id))}</option>`).join('')}</select><button class="btn" type="submit">Posten</button></div></form><div id="clist"></div>`;
   else p.innerHTML='<div id="rank" class="rank"></div>';
   refreshPanel();
 }
 function refreshPanel(){
   const r=$('#rlist'),c=$('#clist'),k=$('#rank');
-  if(r){const l=visits.filter(v=>!filt||v.room===filt);r.innerHTML=l.length?l.slice(0,80).map(reviewHTML).join(''):'<p class="empty">Noch keine Berichte. Der erste Thron wartet!</p>'}
+  if(r){const l=visits.filter(v=>!filt||(filt==='me'?mineV(v):v.room===filt));r.innerHTML=l.length?(filt==='me'?'<p class="mute" style="margin:0 0 4px">Deine Einträge – mit ✎ kannst du Bewertung, Dauer und Kommentar ändern oder einen Eintrag löschen.</p>':'')+l.slice(0,80).map(reviewHTML).join(''):`<p class="empty">${filt==='me'?'Du hast noch keine Einträge.':'Noch keine Berichte. Der erste Thron wartet!'}</p>`}
   if(c)c.innerHTML=comments.length?comments.slice(0,100).map(m=>`<article class="rv"><p class="who">${esc(str(m.ava,8))} ${esc(str(m.by,20)||'Anonym')} <span>· ${IDS.includes(m.room)?esc(rname(m.room))+' · ':''}${ago(T(m.ts))}</span></p><p class="txt">${esc(str(m.text,280))}</p></article>`).join(''):'<p class="empty">Noch still hier. Erzähl was!</p>';
   if(k)k.innerHTML=rankHTML();
 }
@@ -717,7 +723,7 @@ function renderAll(){renderRooms();refreshPanel();paintMe()}
 function toast(msg,big){const t=document.createElement('div');t.className='toast'+(big?' big':'');t.textContent=msg;$('#toasts').prepend(t);setTimeout(()=>t.remove(),big?7000:3800)}
 function sheet(h){$('#shb').innerHTML=h;$('#sheet').hidden=false;document.body.classList.add('lock')}
 function hideSheet(){$('#sheet').hidden=true;$('#shb').innerHTML='';document.body.classList.remove('lock')}
-function close(){if(rv){submitRv(false);return}hideSheet();pend=null}
+function close(){if(rv&&!rv.edit){submitRv(false);return}rv=null;hideSheet();pend=null}
 
 
 /* ---------- Speichern ---------- */
@@ -777,23 +783,62 @@ function forceFree(id){
 }
 
 /* ---------- Bewertung ---------- */
+const RVK=()=>`<h4>Groß oder klein?</h4><div class="seg three" id="rvG">${SIZES.map(([v,l])=>`<button data-a="rvG" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</div>
+<h4>Bewertung in Klopapierrollen</h4><div class="scale" id="rvR">${[1,2,3,4,5].map(n=>`<button data-a="rvR" data-v="${n}" aria-label="${n} von 5: ${RATE[n]}">🧻</button>`).join('')}</div><p class="lbl" id="rvRl"></p>
+<h4>Stinkwarnung für die Nächsten</h4><div class="seg" id="rvS">${STINK.map((s,i)=>`<button data-a="rvS" data-v="${i}" aria-pressed="false">${s[1]} ${s[0]}</button>`).join('')}</div><p class="lbl" id="rvSl"></p>`;
+const RVW=()=>`<h4>Wie warm war das Wasser am Ende?</h4><div class="seg four" id="rvW">${WATER.map(([v,l])=>`<button data-a="rvW" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</div><p class="lbl" id="rvWl"></p>`;
+const RVX=(t,ph)=>`<h4>Kommentar</h4><textarea id="rvX" maxlength="280" rows="3" placeholder="${ph}">${esc(t||'')}</textarea>`;
+const durF=(m,lbl)=>`<p class="durf mute">${lbl} <input id="rvD" type="number" inputmode="numeric" min="0" max="999" value="${m}" aria-label="Dauer in Minuten"> min</p>`;
+const dayTime=ms=>{if(!ms)return '';const d=new Date(ms),z=n=>String(n).padStart(2,'0');return `${['So','Mo','Di','Mi','Do','Fr','Sa'][d.getDay()]}, ${d.getDate()}.${d.getMonth()+1}. · ${z(d.getHours())}:${z(d.getMinutes())} Uhr`};
 function openReview(id,start){
   rv={id,start,end:now(),rolls:0,size:'',stink:0};
-  sheet(`<h2>Wie war's in ${esc(rname(id))}?</h2><p class="mute">${Math.max(0,Math.round((rv.end-start)/60000))} min Sitzung</p>
-<h4>Groß oder klein?</h4><div class="seg three" id="rvG">${SIZES.map(([v,l])=>`<button data-a="rvG" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</div>
-<h4>Bewertung in Klopapierrollen</h4><div class="scale" id="rvR">${[1,2,3,4,5].map(n=>`<button data-a="rvR" data-v="${n}" aria-label="${n} von 5: ${RATE[n]}">🧻</button>`).join('')}</div><p class="lbl" id="rvRl"></p>
-<h4>Stinkwarnung für die Nächsten</h4><div class="seg" id="rvS">${STINK.map((s,i)=>`<button data-a="rvS" data-v="${i}" aria-pressed="false">${s[1]} ${s[0]}</button>`).join('')}</div><p class="lbl" id="rvSl"></p>
-<h4>Kommentar</h4><textarea id="rvX" maxlength="280" rows="3" placeholder="Optional – aber die Nachwelt dankt es dir"></textarea>
+  const m=Math.max(0,Math.round((rv.end-start)/60000));
+  sheet(`<h2>Wie war's in ${esc(rname(id))}?</h2>${durF(m,'Sitzung:')}${m>=30?'<p class="mute" style="margin:4px 0 0">Vergessen auszuchecken? Trag einfach die echte Zeit ein.</p>':''}
+${RVK()}${RVX('','Optional – aber die Nachwelt dankt es dir')}
 <div class="row" style="margin-top:14px"><button class="btn" data-a="rvGo">Abschicken</button><button class="btn ghost" data-a="rvSkip">Überspringen</button></div>`);
   paintRv();
 }
 function openShower(id,start){
   rv={id,start,end:now(),kind:'dusche',water:''};
-  sheet(`<h2>Wie war die Dusche?</h2><p class="mute">${Math.max(0,Math.round((rv.end-start)/60000))} min in ${esc(rname(id))}</p>
-<h4>Wie warm war das Wasser am Ende?</h4><div class="seg four" id="rvW">${WATER.map(([v,l])=>`<button data-a="rvW" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</div><p class="lbl" id="rvWl"></p>
-<h4>Kommentar</h4><textarea id="rvX" maxlength="280" rows="3" placeholder="Optional"></textarea>
+  const m=Math.max(0,Math.round((rv.end-start)/60000));
+  sheet(`<h2>Wie war die Dusche?</h2>${durF(m,'Dauer in '+esc(rname(id))+':')}
+${RVW()}${RVX('','Optional')}
 <div class="row" style="margin-top:14px"><button class="btn" data-a="rvGo">Abschicken</button><button class="btn ghost" data-a="rvSkip">Überspringen</button></div>`);
   paintRv();
+}
+function openEdit(vid){
+  const v=visits.find(x=>x.id===vid);
+  if(!v){toast('Eintrag nicht gefunden 🤔');return}
+  if(!mineV(v)){toast('Du kannst nur deine eigenen Einträge bearbeiten');return}
+  const shw=isShower(v);
+  rv={edit:vid,id:v.room,kind:shw?'dusche':'',rolls:num(v.rolls,0,5)|0,size:sizeOf(v),stink:num(v.stink,0,3)|0,water:WL[v.water]?v.water:'',del:false};
+  sheet(`<h2>Eintrag bearbeiten</h2><p class="mute" style="margin:4px 0 0">${esc(vroom(v))} · ${dayTime(T(v.start)||T(v.end))}</p>
+<h4>Dauer</h4>${durF(num(v.dur,0,999)|0,'')}<p class="mute" style="margin:4px 0 0">Vergessen auszuchecken? Hier die echte Zeit eintragen.</p>
+${shw?RVW():RVK()}${RVX(str(v.text,280),'Optional')}
+<div class="row" style="margin-top:14px"><button class="btn" data-a="rvSave">Speichern</button><button class="btn ghost" data-a="rvCancel">Abbrechen</button><span style="flex:1"></span><button class="btn ghost" data-a="rvDel" id="rvDelB">Löschen</button></div>`);
+  paintRv();
+}
+const durIn=()=>{const i=$('#rvD');if(!i||String(i.value).trim()==='')return null;return Math.round(num(i.value,0,999))};
+function saveEdit(){
+  const r=rv;if(!r||!r.edit)return;
+  const v=visits.find(x=>x.id===r.edit),text=(($('#rvX')||{}).value||'').trim().slice(0,280),d=durIn();
+  rv=null;hideSheet();
+  if(!mineV(v)){toast('Eintrag nicht gefunden 🤔');return}
+  const {id:_,...n}=v,st=T(v.start),en=T(v.end);
+  if(d!==null&&d!==(num(v.dur,0,999)|0)){n.dur=d;if(st)n.end=st+d*60000;else if(en)n.start=en-d*60000}
+  n.text=text;
+  if(isShower(v)){n.water=r.water;n.rated=!!(v.rated||r.water||text)}
+  else{Object.assign(n,{rolls:r.rolls,size:r.size,stink:r.stink});n.rated=!!(v.rated||r.rolls||r.size||r.stink||text)}
+  n.edited=now();
+  if(!live){Object.assign(v,n);visits.sort((a,b)=>T(b.end)-T(a.end));renderAll();toast('Eintrag aktualisiert ✎');return}
+  Promise.resolve(F.set(R('visits/'+r.edit),clean(n))).then(()=>toast('Eintrag aktualisiert ✎')).catch(fail);
+}
+function delEdit(){
+  const r=rv;if(!r||!r.edit)return;
+  if(!r.del){r.del=true;const b=$('#rvDelB');if(b){b.textContent='Wirklich löschen?';b.classList.remove('ghost');b.classList.add('danger')}return}
+  rv=null;hideSheet();
+  if(!live){visits=visits.filter(x=>x.id!==r.edit);renderAll();toast('Eintrag gelöscht 🗑️');return}
+  Promise.resolve(F.set(R('visits/'+r.edit),null)).then(()=>toast('Eintrag gelöscht 🗑️')).catch(fail);
 }
 function paintRv(){
   if(!rv)return;
@@ -802,7 +847,7 @@ function paintRv(){
   document.querySelectorAll('#rvG button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v||'')===rv.size)));
   document.querySelectorAll('#rvS button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===rv.stink)));
   $('#rvRl').textContent=RATE[rv.rolls];
-  const m=STINK[rv.stink][2];$('#rvSl').textContent=m?`Ampel geht ${m} min auf Gelb ☣️`:'Ampel bleibt grün';
+  const m=STINK[rv.stink][2];$('#rvSl').textContent=rv.edit?(m?'Zählt nur für die Statistik, die Ampel bleibt, wie sie ist':''):(m?`Ampel geht ${m} min auf Gelb ☣️`:'Ampel bleibt grün');
 }
 function reviewText(v){
   let t=`🚽 ${v.by} hat ${vroom(v)} nach ${v.dur} min verlassen.`;
@@ -815,6 +860,7 @@ function reviewText(v){
 function submitRv(rated){
   const r=rv;if(!r)return;rv=null;
   const v={room:r.id,roomName:rname(r.id),by:me.nick,ava:me.ava||'🦆',dev:me.dev,start:r.start,end:r.end,dur:Math.max(0,Math.round((r.end-r.start)/60000)),rated};
+  const dc=durIn();if(dc!==null&&dc!==v.dur){v.dur=dc;if(r.start)v.end=r.start+dc*60000}
   if(r.kind==='dusche'){
     v.kind='dusche';
     const w=rated&&WL[r.water]?r.water:'';
@@ -826,7 +872,7 @@ function submitRv(rated){
   }
   if(rated)Object.assign(v,{rolls:r.rolls,size:r.size,stink:r.stink,text:(($('#rvX')||{}).value||'').trim().slice(0,280)});
   addDoc('visits',v);
-  if(!rated){hideSheet();toast('Weg ist er/sie 🏃');return}
+  if(!rated){hideSheet();toast('Übersprungen 🏃 – nachtragen kannst du unter Bewertungen → „Meine ✎“');return}
   const patch={},mm=STINK[v.stink][2];
   if(mm){patch.stinkUntil=now()+mm*60000;patch.stinkBy=me.nick}
   if(Object.keys(patch).length)putRoom(r.id,{...obj(rooms[r.id]),...patch});
@@ -889,7 +935,8 @@ const A={
   saveMe:()=>{const n=(($('#nk')||{}).value||'').trim().slice(0,20);if(!n){toast('Ohne Namen kein Thron 😉');return}me.nick=n;me.ava=pick||'🦆';ls.set('klo.me',me);paintMe();hideSheet();toast('Hi '+n+' '+me.ava);if(pend){const f=pend;pend=null;f()}},
   rvR:(id,v)=>{rv.rolls=+v;paintRv()},rvS:(id,v)=>{rv.stink=+v;paintRv()},rvG:(id,v)=>{rv.size=v==='g'||v==='k'?v:'';paintRv()},rvW:(id,v)=>{rv.water=WL[v]?v:'';paintRv()},
   tcQ:(id,v)=>sendChat(v),
-  rvGo:()=>submitRv(true),rvSkip:()=>submitRv(false),close:()=>close(),
+  rvGo:()=>submitRv(true),rvSkip:()=>submitRv(false),
+  edit:id=>openEdit(id),rvSave:()=>saveEdit(),rvCancel:()=>{rv=null;hideSheet()},rvDel:()=>delEdit(),close:()=>close(),
   tab:(id,v)=>{tab=v;renderPanel()},filt:(id,v)=>{filt=v||'';renderPanel()},
   bell:()=>{bell=!bell;ls.set('klo.bell',bell);if(bell){unlockAudio();ding();toast('Ping ist an – ich sag Bescheid 🔔')}paintMe()},
   copy:(id,v)=>{try{navigator.clipboard.writeText(v).then(()=>toast('Kopiert ✓'),()=>toast('Kopieren ging nicht – Text lang drücken'))}catch(e){toast('Kopieren ging nicht – Text lang drücken')}},
