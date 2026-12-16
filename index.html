@@ -337,7 +337,7 @@ var KLO_WATER={h:'heiß',l:'lauwarm',k:'eiskalt'};
 var KLO_DEF='klo-ampel-default-rtdb.europe-west1.firebasedatabase.app';
 var KLO_TV=/[?&]tv(=|&|$)/.test(location.search)||location.hash==='#tv';
 var KLO_OK=false;
-var KLO_VERSION='19';
+var KLO_VERSION='20';
 var KLO_EDITION='winter'; /* Dashboard-Look: 'winter' = Wintertraum, 'tri' = Tri-Poloski (Streifen nur an den Seiten), 'pur' = schlicht schwarz. Am TV auch per Link: ?tv&ed=tri */
 var KLO_WX_URL='https://api.open-meteo.com/v1/forecast?latitude=50.2342&longitude=5.5041&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FBrussels&timeformat=unixtime&forecast_days=3';
 function KLO_wxCompact(j){
@@ -811,13 +811,15 @@ function openEdit(vid){
   if(!v){toast('Eintrag nicht gefunden 🤔');return}
   if(!mineV(v)){toast('Du kannst nur deine eigenen Einträge bearbeiten');return}
   const shw=isShower(v);
-  rv={edit:vid,id:v.room,kind:shw?'dusche':'',rolls:num(v.rolls,0,5)|0,size:sizeOf(v),stink:num(v.stink,0,3)|0,water:WL[v.water]?v.water:'',del:false};
+  rv={edit:vid,id:v.room,kind:shw?'dusche':'',rolls:num(v.rolls,0,5)|0,size:sizeOf(v),stink:num(v.stink,0,3)|0,water:WL[v.water]?v.water:'',del:false,os:ownStink(v)};
   sheet(`<h2>Eintrag bearbeiten</h2><p class="mute" style="margin:4px 0 0">${esc(vroom(v))} · ${dayTime(T(v.start)||T(v.end))}</p>
 <h4>Dauer</h4>${durF(num(v.dur,0,999)|0,'')}<p class="mute" style="margin:4px 0 0">Vergessen auszuchecken? Hier die echte Zeit eintragen.</p>
 ${shw?RVW():RVK()}${RVX(str(v.text,280),'Optional')}
 <div class="row" style="margin-top:14px"><button class="btn" data-a="rvSave">Speichern</button><button class="btn ghost" data-a="rvCancel">Abbrechen</button><span style="flex:1"></span><button class="btn ghost" data-a="rvDel" id="rvDelB">Löschen</button></div>`);
   paintRv();
 }
+const ownStink=v=>{const su=T(v&&v.stinkUntil);return !!su&&su>now()&&T(obj(rooms[v.room]).stinkUntil)===su};
+function dropStink(v){if(ownStink(v))putRoom(v.room,{...obj(rooms[v.room]),stinkUntil:0,stinkBy:''})}
 const durIn=()=>{const i=$('#rvD');if(!i||String(i.value).trim()==='')return null;return Math.round(num(i.value,0,999))};
 function saveEdit(){
   const r=rv;if(!r||!r.edit)return;
@@ -830,15 +832,19 @@ function saveEdit(){
   if(isShower(v)){n.water=r.water;n.rated=!!(v.rated||r.water||text)}
   else{Object.assign(n,{rolls:r.rolls,size:r.size,stink:r.stink});n.rated=!!(v.rated||r.rolls||r.size||r.stink||text)}
   n.edited=now();
-  if(!live){Object.assign(v,n);visits.sort((a,b)=>T(b.end)-T(a.end));renderAll();toast('Eintrag aktualisiert ✎');return}
-  Promise.resolve(F.set(R('visits/'+r.edit),clean(n))).then(()=>toast('Eintrag aktualisiert ✎')).catch(fail);
+  const lift=!isShower(v)&&!STINK[r.stink][2]&&ownStink(v),ok='Eintrag aktualisiert ✎'+(lift?' – Stinkwarnung aufgehoben 🌸':'');
+  if(lift){dropStink(v);n.stinkUntil=0}
+  if(!live){Object.assign(v,n);visits.sort((a,b)=>T(b.end)-T(a.end));renderAll();toast(ok);return}
+  Promise.resolve(F.set(R('visits/'+r.edit),clean(n))).then(()=>toast(ok)).catch(fail);
 }
 function delEdit(){
   const r=rv;if(!r||!r.edit)return;
   if(!r.del){r.del=true;const b=$('#rvDelB');if(b){b.textContent='Wirklich löschen?';b.classList.remove('ghost');b.classList.add('danger')}return}
   rv=null;hideSheet();
-  if(!live){visits=visits.filter(x=>x.id!==r.edit);renderAll();toast('Eintrag gelöscht 🗑️');return}
-  Promise.resolve(F.set(R('visits/'+r.edit),null)).then(()=>toast('Eintrag gelöscht 🗑️')).catch(fail);
+  const v=visits.find(x=>x.id===r.edit),lift=ownStink(v),ok='Eintrag gelöscht 🗑️'+(lift?' – Stinkwarnung aufgehoben 🌸':'');
+  if(lift)dropStink(v);
+  if(!live){visits=visits.filter(x=>x.id!==r.edit);renderAll();toast(ok);return}
+  Promise.resolve(F.set(R('visits/'+r.edit),null)).then(()=>toast(ok)).catch(fail);
 }
 function paintRv(){
   if(!rv)return;
@@ -847,7 +853,7 @@ function paintRv(){
   document.querySelectorAll('#rvG button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v||'')===rv.size)));
   document.querySelectorAll('#rvS button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===rv.stink)));
   $('#rvRl').textContent=RATE[rv.rolls];
-  const m=STINK[rv.stink][2];$('#rvSl').textContent=rv.edit?(m?'Zählt nur für die Statistik, die Ampel bleibt, wie sie ist':''):(m?`Ampel geht ${m} min auf Gelb ☣️`:'Ampel bleibt grün');
+  const m=STINK[rv.stink][2];$('#rvSl').textContent=rv.edit?(m?'Zählt nur für die Statistik, die Ampel bleibt, wie sie ist':(rv.os?'Die laufende Stinkwarnung wird damit aufgehoben 🌸':'')):(m?`Ampel geht ${m} min auf Gelb ☣️`:'Ampel bleibt grün');
 }
 function reviewText(v){
   let t=`🚽 ${v.by} hat ${vroom(v)} nach ${v.dur} min verlassen.`;
@@ -871,11 +877,11 @@ function submitRv(rated){
     return;
   }
   if(rated)Object.assign(v,{rolls:r.rolls,size:r.size,stink:r.stink,text:(($('#rvX')||{}).value||'').trim().slice(0,280)});
+  const mm=rated?STINK[v.stink][2]:0,su=mm?now()+mm*60000:0;
+  if(su)v.stinkUntil=su;
   addDoc('visits',v);
   if(!rated){hideSheet();toast('Übersprungen 🏃 – nachtragen kannst du unter Bewertungen → „Meine ✎“');return}
-  const patch={},mm=STINK[v.stink][2];
-  if(mm){patch.stinkUntil=now()+mm*60000;patch.stinkBy=me.nick}
-  if(Object.keys(patch).length)putRoom(r.id,{...obj(rooms[r.id]),...patch});
+  if(su)putRoom(r.id,{...obj(rooms[r.id]),stinkUntil:su,stinkBy:me.nick});
   hideSheet();toast(mm?'Danke! Stinkwarnung ist an ☣️':'Danke für den Bericht 🧻');
 }
 
