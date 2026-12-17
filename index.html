@@ -224,7 +224,7 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 /* Fernseher-Ansicht: nur alte, überall laufende CSS-Regeln · Drei-Streifen-Look */
 .tvmode body>*{display:none!important}
 .tvmode #tvroot{display:-webkit-flex!important;display:flex!important}
-.tvmode #tvstripes,.tvmode #tvwinter,.tvmode #tvenergy,.tvmode #tvbobby,.tvmode .bm{display:block!important}
+.tvmode #tvstripes,.tvmode #tvwinter,.tvmode #tvenergy,.tvmode #tvbobby,.tvmode #tvrock,.tvmode #tvarcade,.tvmode #tvbier,.tvmode #tvkacki,.tvmode .bm{display:block!important}
 .tvmode .bm.bnews{display:-webkit-flex!important;display:flex!important}
 .tvmode body{background:#000;background-image:none;color:#fff;overflow:hidden}
 #tvroot{height:100vh;-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-flex-direction:column;flex-direction:column;padding:1.5vw 3.2vw 1.1vw;font-family:Nunito,Arial,sans-serif;cursor:none;background:#000}
@@ -416,6 +416,85 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 .bwant img{display:block;width:100%;margin:.5vw 0;border:.15vw solid #3b2410}
 .bwant b{display:block;font-size:1.8vw;letter-spacing:.15vw}
 .bwant p{margin:.3vw 0 0;font-size:.95vw;line-height:1.3}
+/* Rock-Festival-Edition */
+.tvmode.ed-rock body{background:#07050c;background-image:-webkit-linear-gradient(top,#160b24,#07050c 60%);background-image:linear-gradient(#160b24,#07050c 60%)}
+.ed-rock #tvroot{background:transparent;position:relative;z-index:2;padding:1.5vw 5vw 3.6vw}
+.ed-rock .tvh h1{text-shadow:0 0 1vw #ff2bd6,0 0 2.4vw rgba(255,43,214,.5)}
+.ed-rock .tvfree,.ed-rock .tvbox h2{color:#ff6be6}
+.ed-rock .tvroom{background:#120d18}.ed-rock .tvroom.free{background:#08160f}.ed-rock .tvroom.busy{background:#1c0a0d}.ed-rock .tvroom.stink{background:#1c1706}
+.ed-rock .tvbox{background:#110c17;border-color:#2a2036}
+.ed-rock .tvfade{background:-webkit-linear-gradient(top,rgba(17,12,23,0),#110c17);background:linear-gradient(rgba(17,12,23,0),#110c17)}
+.ed-rock .tvev{border-top-color:#2a2036}
+#tvrock,#tvarcade,#tvbier,#tvkacki{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;z-index:1}
+.beam{position:absolute;top:-1vw;width:0;height:0;margin-left:-5vw;border-left:5vw solid transparent;border-right:5vw solid transparent;border-bottom:62vw solid #fff;opacity:.12;-webkit-transform-origin:50% 0;transform-origin:50% 0;-webkit-animation:sway 7s ease-in-out infinite alternate;animation:sway 7s ease-in-out infinite alternate}
+@-webkit-keyframes sway{0%{-webkit-transform:rotate(-20deg)}100%{-webkit-transform:rotate(20deg)}}
+@keyframes sway{0%{transform:rotate(-20deg)}100%{transform:rotate(20deg)}}
+.spot{position:absolute;top:-.6vw;width:1.6vw;height:1.6vw;margin-left:-.8vw;border-radius:50%;background:#fff;box-shadow:0 0 1.4vw #fff}
+.sglow{position:absolute;left:0;right:0;bottom:0;height:7vw;background:-webkit-linear-gradient(bottom,rgba(255,43,214,.42),rgba(255,43,214,0));background:linear-gradient(0deg,rgba(255,43,214,.42),rgba(255,43,214,0))}
+.crowd{position:absolute;left:0;right:0;bottom:0;height:5vw}
+.crowd i{position:absolute;background:#000}
+.crowd .hd{border-radius:50%}
+.crowd .sh{bottom:0;height:1.5vw;border-radius:1.2vw 1.2vw 0 0}
+.crowd .arm{bottom:1.3vw;width:.55vw;border-radius:.3vw;-webkit-transform-origin:50% 100%;transform-origin:50% 100%}
+.amp{position:absolute;bottom:0;width:3.8vw;height:12vw;background:#1a1a1a;border:.2vw solid #333;border-radius:.3vw}
+.amp b{display:block;width:2.6vw;height:2.6vw;margin:.9vw auto 0;border-radius:50%;background:#0b0b0b;box-shadow:inset 0 0 0 .35vw #2c2c2c,inset 0 0 0 .7vw #111}
+/* 8-Bit-Arcade-Edition */
+.tvmode.ed-arcade body{background:#0a0a1f}
+.ed-arcade #tvroot{background:transparent;position:relative;z-index:2;padding:1.5vw 5.6vw 1.1vw}
+.ed-arcade .tvh h1,.ed-arcade .tvbox h2,.ed-arcade .tvclk b,.ed-arcade .tvfree,.ed-arcade .tvname{font-family:'Press Start 2P',monospace;letter-spacing:0}
+.ed-arcade .tvh h1{font-size:2.3vw;line-height:1.25;color:#39ff14;text-shadow:0 0 .8vw rgba(57,255,20,.6)}
+.ed-arcade .tvclk b{font-size:2.9vw;line-height:1.2}
+.ed-arcade .tvfree{font-size:3vw;color:#ffe600}
+.ed-arcade .tvname{font-size:1.45vw;line-height:1.45}
+.ed-arcade .tvbox h2{font-size:1.05vw;line-height:1.7;color:#00e5ff}
+.ed-arcade #tvroot.c2 .tvclk b{font-size:2.6vw}.ed-arcade #tvroot.c2 .tvname{font-size:1.3vw}
+.ed-arcade .tvroom,.ed-arcade .tvbox,.ed-arcade .tvlt,.ed-arcade .tvlt i{border-radius:0}
+.ed-arcade .tvroom{background:#0d0d26}.ed-arcade .tvroom.free{background:#071a12}.ed-arcade .tvroom.busy{background:#1e0a14}.ed-arcade .tvroom.stink{background:#1e1a06}
+.ed-arcade .tvbox{background:#0d0d26;border-color:#2a2a5a}
+.ed-arcade .tvfade{background:-webkit-linear-gradient(top,rgba(13,13,38,0),#0d0d26);background:linear-gradient(rgba(13,13,38,0),#0d0d26)}
+.ed-arcade .tvev{border-top-color:#2a2a5a}
+.scan{position:absolute;top:0;left:0;right:0;bottom:0;background-image:-webkit-repeating-linear-gradient(top,rgba(255,255,255,.045),rgba(255,255,255,.045) 2px,transparent 2px,transparent 5px);background-image:repeating-linear-gradient(rgba(255,255,255,.045),rgba(255,255,255,.045) 2px,transparent 2px,transparent 5px)}
+.px{position:absolute;top:-3vw;width:2.2vw;height:2.2vw;-webkit-animation:pxfall 10s steps(40) infinite;animation:pxfall 10s steps(40) infinite}
+.px svg{display:block;width:100%;height:100%}
+@-webkit-keyframes pxfall{0%{-webkit-transform:translate(0,0)}100%{-webkit-transform:translate(0,110vh)}}
+@keyframes pxfall{0%{transform:translate(0,0)}100%{transform:translate(0,110vh)}}
+/* Bier-Edition */
+.tvmode.ed-bier body{background:#2a1603;background-image:-webkit-linear-gradient(top,#6b3d06,#3a1f03 45%,#1e0f02);background-image:linear-gradient(#6b3d06,#3a1f03 45%,#1e0f02)}
+.ed-bier #tvroot{background:transparent;position:relative;z-index:2;padding:3.2vw 4.8vw 1.1vw}
+.ed-bier .tvfree,.ed-bier .tvbox h2{color:#ffc94a}
+.ed-bier #tvsub,.ed-bier .tvclk span,.ed-bier .tvfree small,.ed-bier .wxc span{color:#f3d9a8}
+.ed-bier .tvroom{background:#241302}.ed-bier .tvroom.free{background:#0d1a08}.ed-bier .tvroom.busy{background:#260b05}.ed-bier .tvroom.stink{background:#261d04}
+.ed-bier .tvlt{background:#160b01;border-color:#3a2306}
+.ed-bier .tvbox{background:#221202;border-color:#4a2c08}
+.ed-bier .tvfade{background:-webkit-linear-gradient(top,rgba(34,18,2,0),#221202);background:linear-gradient(rgba(34,18,2,0),#221202)}
+.ed-bier .tvev{border-top-color:#4a2c08}
+.ed-bier .tvev span,.ed-bier .tvaw span,.ed-bier .tvfoot,.ed-bier .tvstat{color:#e6cd9c}
+.ed-bier .tvstat{border-top-color:#4a2c08}
+.foam{position:absolute;left:0;right:0;top:0;height:1.4vw;background:#fff8e7}
+.foam i{position:absolute;border-radius:50%;background:#fff8e7}
+.bfz{position:absolute;bottom:-3vh;border-radius:50%;background:rgba(255,232,160,.5);-webkit-animation:kup 12s linear infinite;animation:kup 12s linear infinite}
+.bfz.b{-webkit-animation-name:kup2;animation-name:kup2}
+.mug{position:absolute;bottom:.6vw;width:3.6vw;height:4.5vw}
+.mug svg,.poo svg,.fly svg{display:block;width:100%;height:100%}
+/* Kacki-Edition */
+.tvmode.ed-kacki body{background:#1d1005;background-image:-webkit-linear-gradient(top,#2b1809,#150b03);background-image:linear-gradient(#2b1809,#150b03)}
+.ed-kacki #tvroot{background:transparent;position:relative;z-index:2;padding:1.5vw 4.4vw 3.8vw}
+.ed-kacki .tvfree,.ed-kacki .tvbox h2{color:#eaa762}
+.ed-kacki #tvsub,.ed-kacki .tvclk span,.ed-kacki .tvfree small,.ed-kacki .wxc span{color:#ead2b2}
+.ed-kacki .tvroom{background:#21130a}.ed-kacki .tvroom.free{background:#0e1a0a}.ed-kacki .tvroom.busy{background:#260c07}.ed-kacki .tvroom.stink{background:#261e07}
+.ed-kacki .tvlt{background:#140b05;border-color:#3d2614}
+.ed-kacki .tvbox{background:#1f1209;border-color:#3d2614}
+.ed-kacki .tvfade{background:-webkit-linear-gradient(top,rgba(31,18,9,0),#1f1209);background:linear-gradient(rgba(31,18,9,0),#1f1209)}
+.ed-kacki .tvev{border-top-color:#3d2614}
+.ed-kacki .tvev span,.ed-kacki .tvaw span,.ed-kacki .tvfoot,.ed-kacki .tvstat{color:#e0c7a6}
+.ed-kacki .tvstat{border-top-color:#3d2614}
+.poo{position:absolute;bottom:0}
+.fly{position:absolute;width:1.5vw;height:1.1vw;-webkit-animation:fly1 5s linear infinite;animation:fly1 5s linear infinite}
+.fly.b{-webkit-animation-name:fly2;animation-name:fly2}
+@-webkit-keyframes fly1{0%{-webkit-transform:translate(0,0)}25%{-webkit-transform:translate(3vw,-1.4vw)}50%{-webkit-transform:translate(1vw,1.6vw)}75%{-webkit-transform:translate(-2.4vw,.4vw)}100%{-webkit-transform:translate(0,0)}}
+@keyframes fly1{0%{transform:translate(0,0)}25%{transform:translate(3vw,-1.4vw)}50%{transform:translate(1vw,1.6vw)}75%{transform:translate(-2.4vw,.4vw)}100%{transform:translate(0,0)}}
+@-webkit-keyframes fly2{0%{-webkit-transform:translate(0,0)}30%{-webkit-transform:translate(-2.6vw,1.2vw)}60%{-webkit-transform:translate(1.8vw,-1.6vw)}100%{-webkit-transform:translate(0,0)}}
+@keyframes fly2{0%{transform:translate(0,0)}30%{transform:translate(-2.6vw,1.2vw)}60%{transform:translate(1.8vw,-1.6vw)}100%{transform:translate(0,0)}}
 </style>
 <div id="tvroot" hidden></div>
 <script>
@@ -425,8 +504,8 @@ var KLO_WATER={h:'heiß',l:'lauwarm',k:'eiskalt'};
 var KLO_DEF='klo-ampel-default-rtdb.europe-west1.firebasedatabase.app';
 var KLO_TV=/[?&]tv(=|&|$)/.test(location.search)||location.hash==='#tv';
 var KLO_OK=false;
-var KLO_VERSION='23';
-var KLO_EDS=[['bobby','🐱','Bobby-Edition','Bobby-Cam, Sprüche und Bobby-Momente'],['energy','⚡','White-Energy','Weiß-silberner Dosen-Look mit Bläschen'],['winter','❄️','Wintertraum','Nachtblau mit Schneefall und Eiszapfen'],['tri','🎽','Tri-Poloski','Schwarz mit drei Streifen an den Seiten'],['pur','⬛','Schlicht','Schwarz, ohne Deko']]; /* Auswahl in der App: „📺 TV-Look“ */
+var KLO_VERSION='24';
+var KLO_EDS=[['bobby','🐱','Bobby-Edition','Bobby-Cam, Sprüche und Bobby-Momente'],['energy','⚡','White-Energy','Weiß-silberner Dosen-Look mit Bläschen'],['winter','❄️','Wintertraum','Nachtblau mit Schneefall und Eiszapfen'],['tri','🎽','Tri-Poloski','Schwarz mit drei Streifen an den Seiten'],['rock','🤘','Rock-Festival','Bühnenlicht, Boxentürme und Publikum'],['arcade','👾','8-Bit-Arcade','Pixel-Look mit fallenden Pixel-Rollen'],['bier','🍺','Bier-Edition','Bernstein, Schaumkrone und Bläschen'],['kacki','💩','Kacki-Edition','Braun, kleine Häufchen und Fliegen'],['pur','⬛','Schlicht','Schwarz, ohne Deko']]; /* Auswahl in der App: „📺 TV-Look“ */
 function KLO_edOK(e){for(var i=0;i<KLO_EDS.length;i++)if(KLO_EDS[i][0]===e)return true;return false}
 var KLO_BOBBY={min:3,max:7}; /* Bobby-Momente alle 3 bis 7 Minuten (zum Testen: ?tv&bobby) */
 var KLO_EDITION='bobby'; /* Dashboard-Look: 'bobby' = Bobby-Edition (Bilder in bobby.js), 'energy' = White-Energy, 'winter' = Wintertraum, 'tri' = Tri-Poloski (Streifen nur an den Seiten), 'pur' = schlicht schwarz. Am TV auch per Link: ?tv&ed=winter */
@@ -492,8 +571,8 @@ function KLO_wxIcon(c,d,size){
     var R=KLO_ROOMS,IDS=[],i;for(i=0;i<R.length;i++)IDS.push(R[i][0]);
     var rooms={},visits=[],comments=[],err='',seen={r:'',v:'',c:'',t:null},tv={first:true,open:false,prev:{},player:null,api:0,waiting:null,lastTs:0,muted:false,fbT:0,done:{},qn:0,msg:'',hint:'',hintUntil:0,adv:0,nextCmd:null,fs:null,capT:0,ct:0,dur:0,pst:-1,pstAt:0,lastMsg:0,started:false,startAt:0,reloads:0,reloadCmd:null,statKey:'',wx:{},wxTry:0,cfgQ:'auto',curQ:'auto',mode:'simple',simple:true,loadAt:0,basePos:0,pausedPos:-1,lastProg:0,stalls:0,openAt:0,pq:'',pr:0},tk={newest:null,mode:'wait',pos:0,until:0};
     var root=document.getElementById('tvroot');
-    var ed=KLO_EDITION,me=/[?&]ed=(\w+)/.exec(location.search);if(me)ed=me[1];if(ed!=='tri'&&ed!=='pur'&&ed!=='energy'&&ed!=='bobby')ed='winter';
-    var EDN={winter:'Wintertraum-Edition',tri:'Tri-Poloski-Edition',energy:'White-Energy-Edition',bobby:'Bobby-Edition',pur:''}[ed];
+    var ed=KLO_EDITION,me=/[?&]ed=(\w+)/.exec(location.search);if(me)ed=me[1];if(!KLO_edOK(ed))ed='winter';
+    var EDN={winter:'Wintertraum-Edition',tri:'Tri-Poloski-Edition',energy:'White-Energy-Edition',bobby:'Bobby-Edition',rock:'Rock-Festival-Edition',arcade:'8-Bit-Arcade-Edition · Insert Coin',bier:'Bier-Edition · Prost!',kacki:'Kacki-Edition',pur:''}[ed];
     document.documentElement.className+=' tvmode ed-'+ed;
     root.removeAttribute('hidden');
     function deco(id,html){var el=document.createElement('div');el.id=id;el.innerHTML=html;document.body.appendChild(el);return el}
@@ -503,6 +582,41 @@ function KLO_wxIcon(c,d,size){
       var PAW='<svg viewBox="0 0 40 40"><g fill="#ffb3c6"><ellipse cx="20" cy="27" rx="10" ry="8.5"/><ellipse cx="8.5" cy="15" rx="4" ry="5"/><ellipse cx="16.5" cy="8.5" rx="4" ry="5.2"/><ellipse cx="24.5" cy="8.5" rx="4" ry="5.2"/><ellipse cx="32" cy="15" rx="4" ry="5"/></g></svg>',pw='',q2;
       for(q2=0;q2<9;q2++){var py=96-q2*11.5;pw+='<div class="paw" style="left:'+(q2%2?2:.8)+'vw;top:'+py.toFixed(1)+'vh;-webkit-transform:rotate(-8deg);transform:rotate(-8deg)">'+PAW+'</div><div class="paw" style="right:'+(q2%2?.8:2)+'vw;top:'+(py-5).toFixed(1)+'vh;-webkit-transform:rotate(8deg);transform:rotate(8deg)">'+PAW+'</div>'}
       deco('tvbobby',pw);
+    }
+    function pixSvg(rows,pal){var s='<svg viewBox="0 0 '+rows[0].length+' '+rows.length+'" shape-rendering="crispEdges">',y,x,c;for(y=0;y<rows.length;y++)for(x=0;x<rows[y].length;x++){c=pal[rows[y].charAt(x)];if(c)s+='<rect x="'+x+'" y="'+y+'" width="1.04" height="1.04" fill="'+c+'"/>'}return s+'</svg>'}
+    function anim(dur,del){return '-webkit-animation-duration:'+dur.toFixed(1)+'s;animation-duration:'+dur.toFixed(1)+'s;-webkit-animation-delay:-'+del.toFixed(1)+'s;animation-delay:-'+del.toFixed(1)+'s'}
+    if(ed==='rock'){
+      var rk='<div class="sglow"></div>',bx=[12,31,50,69,88],bc=['#ff2bd6','#00e5ff','#ffc400','#ff2bd6','#00e5ff'],q4;
+      for(q4=0;q4<5;q4++)rk+='<div class="beam" style="left:'+bx[q4]+'vw;border-bottom-color:'+bc[q4]+';'+anim(6+q4*1.3,q4*1.7)+'"></div><div class="spot" style="left:'+bx[q4]+'vw"></div>';
+      rk+='<div class="crowd">';
+      for(q4=0;q4<40;q4++){var cx=q4*2.6+rnd(-.6,.6),hs=rnd(1.8,2.4),ar=rnd(-18,18).toFixed(0);rk+='<i class="hd" style="left:'+cx.toFixed(1)+'vw;width:'+hs.toFixed(2)+'vw;height:'+hs.toFixed(2)+'vw;bottom:'+rnd(1.2,1.8).toFixed(2)+'vw"></i><i class="sh" style="left:'+(cx-.8).toFixed(1)+'vw;width:'+(hs+1.6).toFixed(2)+'vw"></i>';
+        if(Math.random()<.35)rk+='<i class="arm" style="left:'+(cx+rnd(-.4,1.6)).toFixed(1)+'vw;height:'+rnd(2.6,3.6).toFixed(2)+'vw;-webkit-transform:rotate('+ar+'deg);transform:rotate('+ar+'deg)"></i>'}
+      rk+='</div><div class="amp" style="left:.5vw"><b></b><b></b><b></b></div><div class="amp" style="right:.5vw"><b></b><b></b><b></b></div>';
+      deco('tvrock',rk);
+    }
+    if(ed==='arcade'){
+      try{var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap';document.getElementsByTagName('head')[0].appendChild(lk)}catch(e){}
+      var SPR=[pixSvg(['.wwwww..','wwwwwww.','wwggwwww','wwggwwww','wwwwwwww','.wwwwwww','......ww','......ww'],{w:'#f4f4f4',g:'#8a8a8a'}),
+               pixSvg(['...b....','..bbb...','..bbbb..','.bwbwbb.','.bbbbbb.','bbbbbbbb','bbbbbbbb','.bbbbbb.'],{b:'#9a6431',w:'#ffffff'}),
+               pixSvg(['.rr..rr.','rrrrrrrr','rrrrrrrr','rrrrrrrr','.rrrrrr.','..rrrr..','...rr...','........'],{r:'#ff3b5c'})],ac='<div class="scan"></div>',q5,du;
+      for(q5=0;q5<16;q5++){du=rnd(8,16);ac+='<div class="px" style="'+(q5%2?'right':'left')+':'+rnd(.6,2.8).toFixed(1)+'vw;'+anim(du,rnd(0,du))+'">'+SPR[q5%3]+'</div>'}
+      deco('tvarcade',ac);
+    }
+    if(ed==='bier'){
+      var br='',q6,fw,fh,du2;
+      for(q6=0;q6<28;q6++){var bs2=rnd(.3,1).toFixed(2);du2=rnd(8,18);br+='<i class="bfz'+(q6%2?' b':'')+'" style="left:'+rnd(1,99).toFixed(1)+'vw;width:'+bs2+'vw;height:'+bs2+'vw;'+anim(du2,rnd(0,du2))+'"></i>'}
+      br+='<div class="foam">';for(q6=0;q6<28;q6++){fw=rnd(3,6);fh=fw*.8;br+='<i style="left:'+(q6*3.8-1.5+rnd(-1,1)).toFixed(1)+'vw;width:'+fw.toFixed(1)+'vw;height:'+fh.toFixed(1)+'vw;top:'+(rnd(1.7,2.7)-fh).toFixed(2)+'vw"></i>'}br+='</div>';
+      var MUG='<svg viewBox="0 0 40 50"><rect x="4" y="12" width="24" height="34" rx="3" fill="#f0a91c" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M28 18h6a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><g fill="#fffaf0"><circle cx="8" cy="11" r="6"/><circle cx="16" cy="8" r="7"/><circle cx="24" cy="11" r="6"/></g><g fill="#ffe08a"><circle cx="11" cy="30" r="1.5"/><circle cx="18" cy="38" r="1.2"/><circle cx="22" cy="24" r="1"/></g></svg>';
+      br+='<div class="mug" style="left:.6vw">'+MUG+'</div><div class="mug" style="right:.6vw">'+MUG+'</div>';
+      deco('tvbier',br);
+    }
+    if(ed==='kacki'){
+      var POO='<svg viewBox="0 0 60 54"><g fill="#7b4a1f"><ellipse cx="30" cy="45" rx="27" ry="9"/><ellipse cx="30" cy="33" rx="20" ry="8"/><ellipse cx="30" cy="22" rx="13" ry="7"/><path d="M23 18 Q29 1 37 8 Q32 11 35 17Z"/></g><g fill="#a0683a" opacity=".55"><ellipse cx="21" cy="42" rx="9" ry="3"/><ellipse cx="24" cy="30" rx="6" ry="2.4"/><ellipse cx="26" cy="20" rx="4" ry="1.8"/></g><circle cx="24" cy="32" r="3.6" fill="#fff"/><circle cx="36" cy="32" r="3.6" fill="#fff"/><circle cx="24.7" cy="32.6" r="1.7" fill="#111"/><circle cx="36.7" cy="32.6" r="1.7" fill="#111"/><path d="M23 41 Q30 47 37 41" stroke="#3a1f0b" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
+          FLY='<svg viewBox="0 0 20 14"><ellipse cx="6" cy="5" rx="5" ry="3.5" fill="#dfe8f0" fill-opacity=".75"/><ellipse cx="14" cy="5" rx="5" ry="3.5" fill="#dfe8f0" fill-opacity=".75"/><ellipse cx="10" cy="9" rx="4" ry="4" fill="#111"/></svg>',kc='',q7,pz;
+      for(q7=0;q7<15;q7++){pz=rnd(2.3,3.3);kc+='<div class="poo" style="left:'+(q7*6.9+rnd(-1,1.4)).toFixed(1)+'vw;width:'+pz.toFixed(2)+'vw;height:'+(pz*.9).toFixed(2)+'vw">'+POO+'</div>'}
+      for(q7=0;q7<7;q7++){kc+='<div class="fly'+(q7%2?' b':'')+'" style="left:'+rnd(3,94).toFixed(1)+'vw;bottom:'+rnd(2.6,4.8).toFixed(1)+'vw;'+anim(rnd(3.5,7),rnd(0,6))+'">'+FLY+'</div>'}
+      kc+='<div class="fly" style="left:1.4vw;top:2vw;'+anim(5.5,1)+'">'+FLY+'</div><div class="fly b" style="right:1.6vw;top:3vw;'+anim(4.6,2)+'">'+FLY+'</div>';
+      deco('tvkacki',kc);
     }
     if(ed==='energy'){
       var fz='<div class="rim t"></div><div class="rim b"></div>',q;
