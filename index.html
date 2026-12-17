@@ -63,6 +63,7 @@ h1{font-size:clamp(38px,10vw,52px);font-weight:700}
     </div>
     <div class="tools">
       <button id="bell" class="pill" data-a="bell" aria-pressed="false">🔔 Ping, wenn was frei wird</button>
+      <button class="pill" data-a="dash">📺 TV-Look</button>
     </div>
   </div>
 </header>
@@ -109,6 +110,12 @@ h1{font-size:clamp(38px,10vw,52px);font-weight:700}
 .tcf{display:flex;gap:8px}
 .tcf input{flex:1}
 .tcf .btn{flex:none}
+.dl{display:grid;gap:8px;margin-top:10px}
+.dlb{display:block;width:100%;text-align:left;border:2px solid var(--line);background:transparent;color:inherit;border-radius:16px;padding:10px 14px;min-height:58px;cursor:pointer;font:inherit}
+.dlb[aria-pressed=true]{border-color:var(--duck);box-shadow:inset 0 0 0 2px var(--duck)}
+.dlb b{display:block;font-size:17px}
+.dlb>span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.dlb .ok{font-size:13px;color:var(--duck);font-weight:800;margin-left:6px}
 </style>
 <main class="wrap">
   <section id="tchat" class="tchat" hidden aria-label="Thron-Chat">
@@ -418,7 +425,9 @@ var KLO_WATER={h:'heiß',l:'lauwarm',k:'eiskalt'};
 var KLO_DEF='klo-ampel-default-rtdb.europe-west1.firebasedatabase.app';
 var KLO_TV=/[?&]tv(=|&|$)/.test(location.search)||location.hash==='#tv';
 var KLO_OK=false;
-var KLO_VERSION='22';
+var KLO_VERSION='23';
+var KLO_EDS=[['bobby','🐱','Bobby-Edition','Bobby-Cam, Sprüche und Bobby-Momente'],['energy','⚡','White-Energy','Weiß-silberner Dosen-Look mit Bläschen'],['winter','❄️','Wintertraum','Nachtblau mit Schneefall und Eiszapfen'],['tri','🎽','Tri-Poloski','Schwarz mit drei Streifen an den Seiten'],['pur','⬛','Schlicht','Schwarz, ohne Deko']]; /* Auswahl in der App: „📺 TV-Look“ */
+function KLO_edOK(e){for(var i=0;i<KLO_EDS.length;i++)if(KLO_EDS[i][0]===e)return true;return false}
 var KLO_BOBBY={min:3,max:7}; /* Bobby-Momente alle 3 bis 7 Minuten (zum Testen: ?tv&bobby) */
 var KLO_EDITION='bobby'; /* Dashboard-Look: 'bobby' = Bobby-Edition (Bilder in bobby.js), 'energy' = White-Energy, 'winter' = Wintertraum, 'tri' = Tri-Poloski (Streifen nur an den Seiten), 'pur' = schlicht schwarz. Am TV auch per Link: ?tv&ed=winter */
 var KLO_WX_URL='https://api.open-meteo.com/v1/forecast?latitude=50.2342&longitude=5.5041&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FBrussels&timeformat=unixtime&forecast_days=3';
@@ -607,6 +616,7 @@ function KLO_wxIcon(c,d,size){
     pollRooms();pollVisits();pollComments();
     setInterval(pollRooms,3000);setInterval(pollVisits,20000);setInterval(pollComments,20000);
     pollWx();setInterval(pollWx,5*60000);setInterval(clock,5000);
+    pollDash();setInterval(pollDash,20000);
     setInterval(function(){
       if(tv.open)return;
       var x=new XMLHttpRequest();x.open('GET',location.pathname+'?check='+now(),true);x.timeout=15000;
@@ -726,6 +736,9 @@ function KLO_wxIcon(c,d,size){
       (document.getElementsByTagName('head')[0]||document.body).appendChild(s);
     }
     if(ed==='bobby')bobStart();
+    /* Look aus der App: klo/dash.ed – der Fernseher lädt sich mit der neuen Edition neu */
+    function withEd(e){var q=location.search.replace(/^\?/,'').split('&'),out=['tv'],k;for(k=0;k<q.length;k++){if(!q[k]||q[k]==='tv'||/^(ed|r|bobby)(=|$)/.test(q[k]))continue;out.push(q[k])}out.push('ed='+e);return location.pathname+'?'+out.join('&')}
+    function pollDash(){if(tv.open)return;get('dash','',function(t){var d=null;try{d=JSON.parse(t)}catch(x){}var e=d&&d.ed;if(e&&e!==ed&&KLO_edOK(e))location.replace(withEd(e))})}
     function rest(path,val,method){try{var x=new XMLHttpRequest();x.open('POST','https://'+host+'/klo/'+path+'.json?x-http-method-override='+method,true);x.send(val===undefined?'':JSON.stringify(val))}catch(e){}}
   }
   if(KLO_TV)start(false);
@@ -770,7 +783,7 @@ let host=cleanHost(new URLSearchParams(location.search).get('db'))||cleanHost(ls
 if(host&&host!==window.KLO_DEF)ls.set('klo.db',host);
 let wx={},F=null,live=false,online=false,everOnline=false,noteKind='',cfg={};
 let rooms={},visits=[],comments=[],tab='rev',filt='',bell=!!ls.get('klo.bell'),actx=null;
-let prev=null,visSeen=null,comSeen=null,rv=null,pick='',pend=null,chat=[],chatSeen=null,chatWas=false;
+let prev=null,visSeen=null,comSeen=null,rv=null,pick='',pend=null,chat=[],chatSeen=null,chatWas=false,dash={};
 const appLink=()=>location.origin+location.pathname+(host===window.KLO_DEF?'':'?db='+host);
 const tvLink=()=>location.host+location.pathname+'?tv'+(host===window.KLO_DEF?'':'&db='+host);
 
@@ -1090,6 +1103,7 @@ function openSettings(){
 <h4>Gruppen-Link</h4><p class="mute">Wer diesen Link öffnet, ist sofort in eurer Klo-Ampel – ohne Konto.</p><p class="code">${esc(appLink())}</p>
 <div class="row"><button class="btn" data-a="copy" data-v="${esc(appLink())}">Link kopieren</button></div>
 <h4>Fernseher-Anzeige</h4><p class="mute">Große Live-Ansicht ohne Knöpfe – einfach im Browser des Fernsehers öffnen:</p><p class="code">${esc(tvLink())}</p>
+<div class="row"><button class="btn ghost" data-a="dash">📺 Look des Dashboards ändern</button></div>
 <h4>Datenbank</h4><p class="code">${esc(host)}</p><button class="btn ghost" data-a="setup" style="width:100%">Andere Datenbank verbinden</button><p class="mute" style="margin-top:14px">Version ${esc(window.KLO_VERSION)}</p>`);
 }
 
@@ -1110,7 +1124,7 @@ const A={
   ava:(id,v)=>{pick=v;document.querySelectorAll('.avas button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))},
   saveMe:()=>{const n=(($('#nk')||{}).value||'').trim().slice(0,20);if(!n){toast('Ohne Namen kein Thron 😉');return}me.nick=n;me.ava=pick||'🦆';ls.set('klo.me',me);paintMe();hideSheet();toast('Hi '+n+' '+me.ava);if(pend){const f=pend;pend=null;f()}},
   rvR:(id,v)=>{rv.rolls=+v;paintRv()},rvS:(id,v)=>{rv.stink=+v;paintRv()},rvG:(id,v)=>{rv.size=v==='g'||v==='k'?v:'';paintRv()},rvW:(id,v)=>{rv.water=WL[v]?v:'';paintRv()},
-  tcQ:(id,v)=>sendChat(v),
+  tcQ:(id,v)=>sendChat(v),dash:()=>openDash(),dashSet:(id,v)=>setDash(v),
   rvGo:()=>submitRv(true),rvSkip:()=>submitRv(false),
   edit:id=>openEdit(id),rvSave:()=>saveEdit(),rvCancel:()=>{rv=null;hideSheet()},rvDel:()=>delEdit(),close:()=>close(),
   tab:(id,v)=>{tab=v;renderPanel()},filt:(id,v)=>{filt=v||'';renderPanel()},
@@ -1164,6 +1178,24 @@ async function wxRefresh(force){
 setInterval(()=>{renderWx();wxRefresh(false)},5*60000);
 
 function updNoted(){document.body.classList.toggle('noted',!$('#note').hidden)}
+
+/* ---------- Look des TV-Dashboards (klo/dash) ---------- */
+const curEd=()=>{const e=str(dash.ed,20);return KLO_edOK(e)?e:window.KLO_EDITION};
+function dashHTML(){
+  const c=curEd();
+  return KLO_EDS.map(([id,ic,nm,ds])=>`<button class="dlb" data-a="dashSet" data-v="${id}" aria-pressed="${id===c}"><b>${ic} ${esc(nm)}${id===c?'<span class="ok">✓ läuft</span>':''}</b><span>${esc(ds)}</span></button>`).join('')
+    +(dash.by?`<p class="mute" style="margin:4px 0 0">Zuletzt umgestellt von ${esc(str(dash.by,20))} · ${ago(T(dash.at))}</p>`:'');
+}
+function openDash(){sheet(`<h2>📺 Look fürs TV-Dashboard</h2><p class="mute" style="margin:4px 0 0">Gilt für alle – der Fernseher wechselt nach ein paar Sekunden von selbst.</p><div id="dashL" class="dl">${dashHTML()}</div>`)}
+function paintDash(){const l=$('#dashL');if(l)l.innerHTML=dashHTML()}
+function setDash(e){
+  if(!KLO_edOK(e))return;
+  if(!live){toast('Dafür braucht es eine Verbindung zur Datenbank');return}
+  if(e===curEd()&&dash.ed){toast('Läuft schon 📺');return}
+  const nm=KLO_EDS.find(x=>x[0]===e)[2];
+  dash={ed:e,by:me.nick||'Jemand',at:now()};paintDash();
+  Promise.resolve(F.set(R('dash'),dash)).then(()=>toast(`📺 Fernseher wechselt zu „${nm}“`)).catch(fail);
+}
 
 /* ---------- Thron-Chat: nur für alle, die gerade gleichzeitig auf einem WC sitzen ---------- */
 const QUICK=['Na, auch hier? 👋','Hast du noch Klopapier? 🧻','Was liest du gerade? 📖','Gleich fertig 🏁','Durchhalten 💪'];
@@ -1256,6 +1288,7 @@ async function connect(){
   d.onValue(d.query(R('visits'),d.orderByChild('end'),d.limitToLast(500)),s=>onVisits(s.val()),dbErr);
   d.onValue(d.query(R('comments'),d.orderByChild('ts'),d.limitToLast(200)),s=>onComments(s.val()),dbErr);
   d.onValue(d.query(R('chat'),d.orderByChild('ts'),d.limitToLast(80)),s=>onChat(s.val()),dbErr);
+  d.onValue(R('dash'),s=>{dash=obj(s.val());paintDash()},dbErr);
   d.onValue(R('weather'),s=>{const v=obj(s.val());if(T(v.at)>T(obj(wx).at)){wx=v;renderWx()}wxRefresh(false)},()=>{wxRefresh(false)});
 }
 
