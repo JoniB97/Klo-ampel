@@ -495,6 +495,80 @@ footer{color:var(--mute);font-size:14px;padding:0 0 calc(40px + env(safe-area-in
 @keyframes fly1{0%{transform:translate(0,0)}25%{transform:translate(3vw,-1.4vw)}50%{transform:translate(1vw,1.6vw)}75%{transform:translate(-2.4vw,.4vw)}100%{transform:translate(0,0)}}
 @-webkit-keyframes fly2{0%{-webkit-transform:translate(0,0)}30%{-webkit-transform:translate(-2.6vw,1.2vw)}60%{-webkit-transform:translate(1.8vw,-1.6vw)}100%{-webkit-transform:translate(0,0)}}
 @keyframes fly2{0%{transform:translate(0,0)}30%{transform:translate(-2.6vw,1.2vw)}60%{transform:translate(1.8vw,-1.6vw)}100%{transform:translate(0,0)}}
+/* Abschlussbericht */
+.tvmode.ed-stats body{background:#0a0f1a;background-image:-webkit-radial-gradient(50% 0%,circle,#1c2744,#0a0f1a 70%);background-image:radial-gradient(circle at 50% 0%,#1c2744,#0a0f1a 70%)}
+.tvmode #tvstats{display:block!important}
+#tvstats{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;z-index:1}
+.cfx{position:absolute;top:-3vw;width:.55vw;height:1vw;border-radius:.1vw;opacity:.8;-webkit-animation:pxfall 10s linear infinite;animation:pxfall 10s linear infinite}
+.ed-stats #tvroot{background:transparent;position:relative;z-index:2;padding:1.4vw 4.6vw 1.1vw}
+.sth{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex:none;flex:none;margin-bottom:.8vw}
+.sth h1{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:2.4vw;line-height:1;margin:0;color:#fff;text-transform:uppercase;letter-spacing:.1vw}
+.sth p{margin:.35vw 0 0;color:#ffcf4a;font-weight:800;font-size:1.05vw;letter-spacing:.25vw;text-transform:uppercase}
+.stdots{-webkit-flex:1 1 0;flex:1 1 0;text-align:center}
+.stdots i{display:inline-block;width:.8vw;height:.8vw;border-radius:50%;background:#2c3650;margin:0 .35vw}
+.stdots i.on{background:#ffcf4a}
+.ed-stats .tvclk b{font-size:3vw}
+.ed-stats .tvfoot{-webkit-flex:none;flex:none;color:#7f8ba3}
+#stbody{position:relative;-webkit-flex:1 1 0;flex:1 1 0;min-height:0;-webkit-transition:opacity .6s;transition:opacity .6s}
+#stbody.out{opacity:0}
+.stt{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:3vw;line-height:1.1;margin:0;color:#fff}
+.sts{margin:.3vw 0 1.2vw;color:#9fb0cc;font-size:1.35vw;font-weight:700}
+.stempty{color:#9fb0cc;font-size:2vw;text-align:center;padding-top:10vw}
+.kpis{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.kpi{width:31.3%;margin:0 2% 1.7vw 0;background:#121a2c;border:1px solid #24304a;border-radius:1vw;padding:1.9vw 1.8vw;-webkit-box-sizing:border-box;box-sizing:border-box}
+.kpi b{display:block;font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:4.9vw;line-height:1.05;color:#ffcf4a}
+.kpi span{display:block;margin-top:.5vw;color:#c9d3e6;font-size:1.5vw;font-weight:700}
+.stfun{color:#ffcf4a;font-size:1.7vw;margin:.4vw 0 0;font-weight:700}
+.stchart{position:absolute;left:0;right:0;top:6.2vw;bottom:0}
+.chart{display:block;width:100%;height:100%}
+.stk{position:absolute;right:0;top:0;text-align:right}
+.stk b{display:block;font-family:Fredoka,Arial,sans-serif;font-size:4vw;line-height:1;color:#2bd66b}
+.stkn{display:inline-block;background:#2bd66b;color:#06210f;font-weight:900;font-size:1vw;padding:.1vw .6vw;border-radius:.3vw;letter-spacing:.15vw}
+.stkup{display:block;color:#2bd66b;font-weight:900;font-size:1.5vw}
+.stkx{display:block;color:#7f8ba3;font-size:.95vw;font-weight:700}
+.dbars{position:absolute;left:0;right:0;top:6.2vw;bottom:0;display:-webkit-flex;display:flex;-webkit-align-items:flex-end;align-items:flex-end}
+.dcol{-webkit-flex:1 1 0;flex:1 1 0;width:0;height:100%;margin:0 .7vw;text-align:center;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:flex-end;justify-content:flex-end}
+.dcol b{font-family:Fredoka,Arial,sans-serif;font-size:2vw;color:#fff}
+.dbar{background:#2bd66b;background-image:-webkit-linear-gradient(top,#5df08f,#1b9e4d);background-image:linear-gradient(#5df08f,#1b9e4d);border-radius:.6vw .6vw 0 0;margin-top:.3vw}
+.dcol span{display:block;margin-top:.5vw;color:#c9d3e6;font-weight:800;font-size:1.15vw}
+.dcol i{display:block;font-style:normal;color:#ffcf4a;font-weight:800;font-size:1.05vw;margin-top:.2vw}
+.tanks{display:-webkit-flex;display:flex;height:27vw}
+.tank{-webkit-flex:1 1 0;flex:1 1 0;width:0;margin-right:2vw;text-align:center}
+.tbox{position:relative;width:11vw;height:17vw;margin:0 auto .8vw;border:.3vw solid #3a4766;border-top:0;border-radius:0 0 1.4vw 1.4vw;overflow:hidden}
+.tfill{position:absolute;left:0;right:0;bottom:0}
+.tfill.tw{background:#3aa0ff}.tfill.tu{background:#f5d33b}.tfill.ts{background:#4fd8e0}
+.tank b{display:block;font-family:Fredoka,Arial,sans-serif;font-size:2.6vw;color:#fff;line-height:1.1}
+.tank span{display:block;color:#ffcf4a;font-weight:800;font-size:1.3vw}
+.tank i{display:block;font-style:normal;color:#9fb0cc;font-size:1.15vw;margin-top:.2vw}
+.stnote{color:#6f7b93;font-size:.95vw;margin:1vw 0 0}
+.prows{-webkit-flex:1 1 0;flex:1 1 0}
+.prow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:1.1vw}
+.pn{width:14vw;-webkit-flex:none;flex:none;font-weight:800;font-size:1.7vw;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar{-webkit-flex:1 1 0;flex:1 1 0;height:2.7vw;background:#121a2c;border-radius:.4vw;overflow:hidden;margin-right:1.2vw}
+.pbar i{display:block;height:100%;background:#ffcf4a;background-image:-webkit-linear-gradient(left,#ffb020,#ffdd6a);background-image:linear-gradient(90deg,#ffb020,#ffdd6a);border-radius:.4vw}
+.pbar.rb i{background:#4fd8e0;background-image:-webkit-linear-gradient(left,#2aa7c9,#7ee8f0);background-image:linear-gradient(90deg,#2aa7c9,#7ee8f0)}
+.pv{width:15vw;-webkit-flex:none;flex:none;color:#c9d3e6;font-size:1.4vw;font-weight:700}
+.pv b{color:#fff;font-size:1.8vw}
+.crown{display:inline-block;width:1.8vw;height:1.2vw;margin-right:.5vw;vertical-align:-.05vw}
+.rcmp{display:-webkit-flex;display:flex}
+.rcmp .prows{margin-right:3vw}
+.dwrap{width:30vw;-webkit-flex:none;flex:none;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.donut{width:13vw;height:13vw;-webkit-flex:none;flex:none;margin-right:1.4vw}
+.dleg h3{margin:0 0 .6vw;font-family:Fredoka,Arial,sans-serif;font-size:1.6vw;color:#fff}
+.dleg p{margin:0 0 .45vw;color:#c9d3e6;font-size:1.2vw;font-weight:700}
+.dleg p i{display:inline-block;width:1vw;height:1vw;border-radius:.2vw;margin-right:.5vw;vertical-align:-.1vw}
+.dleg b{color:#fff}
+.recs{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.rec{width:23.5%;margin:0 2% 1.8vw 0;background:#121a2c;border:1px solid #24304a;border-radius:1vw;padding:1.5vw 1.4vw;-webkit-box-sizing:border-box;box-sizing:border-box;min-height:12.8vw}
+.rec:nth-child(4n){margin-right:0}
+.rec span{display:block;color:#ffcf4a;font-weight:800;font-size:1.15vw;text-transform:uppercase;letter-spacing:.1vw}
+.rec b{display:block;font-family:Fredoka,Arial,sans-serif;font-size:2.6vw;line-height:1.15;color:#fff;margin:.6vw 0 .4vw}
+.rec i{display:block;font-style:normal;color:#9fb0cc;font-size:1.25vw;line-height:1.35}
+.quotes{display:-webkit-flex;display:flex}
+.quote{-webkit-flex:1 1 0;flex:1 1 0;width:0;margin-right:1.6vw;background:#121a2c;border:1px solid #24304a;border-radius:1vw;padding:2.4vw 2.2vw;min-height:20vw}
+.quote:last-child{margin-right:0}
+.quote p{margin:0 0 1.4vw;font-family:Fredoka,Arial,sans-serif;font-size:2.5vw;line-height:1.3;color:#fff}
+.quote span{color:#ffcf4a;font-weight:800;font-size:1.35vw}
 </style>
 <div id="tvroot" hidden></div>
 <script>
@@ -504,9 +578,10 @@ var KLO_WATER={h:'heiß',l:'lauwarm',k:'eiskalt'};
 var KLO_DEF='klo-ampel-default-rtdb.europe-west1.firebasedatabase.app';
 var KLO_TV=/[?&]tv(=|&|$)/.test(location.search)||location.hash==='#tv';
 var KLO_OK=false;
-var KLO_VERSION='24';
+var KLO_VERSION='25';
 var KLO_EDS=[['bobby','🐱','Bobby-Edition','Bobby-Cam, Sprüche und Bobby-Momente'],['energy','⚡','White-Energy','Weiß-silberner Dosen-Look mit Bläschen'],['winter','❄️','Wintertraum','Nachtblau mit Schneefall und Eiszapfen'],['tri','🎽','Tri-Poloski','Schwarz mit drei Streifen an den Seiten'],['rock','🤘','Rock-Festival','Bühnenlicht, Boxentürme und Publikum'],['arcade','👾','8-Bit-Arcade','Pixel-Look mit fallenden Pixel-Rollen'],['bier','🍺','Bier-Edition','Bernstein, Schaumkrone und Bläschen'],['kacki','💩','Kacki-Edition','Braun, kleine Häufchen und Fliegen'],['pur','⬛','Schlicht','Schwarz, ohne Deko']]; /* Auswahl in der App: „📺 TV-Look“ */
 function KLO_edOK(e){for(var i=0;i<KLO_EDS.length;i++)if(KLO_EDS[i][0]===e)return true;return false}
+var KLO_STATS={slide:15,big:6,small:3,unknown:4.5,urine:0.3,shower:10,tub:150}; /* Abschlussbericht: Sekunden pro Folie · Liter pro Spülung (groß/klein/ohne Angabe) · Liter Urin pro Klogang · Liter Duschwasser pro Minute · Liter pro Badewanne */
 var KLO_BOBBY={min:3,max:7}; /* Bobby-Momente alle 3 bis 7 Minuten (zum Testen: ?tv&bobby) */
 var KLO_EDITION='bobby'; /* Dashboard-Look: 'bobby' = Bobby-Edition (Bilder in bobby.js), 'energy' = White-Energy, 'winter' = Wintertraum, 'tri' = Tri-Poloski (Streifen nur an den Seiten), 'pur' = schlicht schwarz. Am TV auch per Link: ?tv&ed=winter */
 var KLO_WX_URL='https://api.open-meteo.com/v1/forecast?latitude=50.2342&longitude=5.5041&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FBrussels&timeformat=unixtime&forecast_days=3';
@@ -573,6 +648,8 @@ function KLO_wxIcon(c,d,size){
     var root=document.getElementById('tvroot');
     var ed=KLO_EDITION,me=/[?&]ed=(\w+)/.exec(location.search);if(me)ed=me[1];if(!KLO_edOK(ed))ed='winter';
     var EDN={winter:'Wintertraum-Edition',tri:'Tri-Poloski-Edition',energy:'White-Energy-Edition',bobby:'Bobby-Edition',rock:'Rock-Festival-Edition',arcade:'8-Bit-Arcade-Edition · Insert Coin',bier:'Bier-Edition · Prost!',kacki:'Kacki-Edition',pur:''}[ed];
+    var mode=/[?&]mode=stats(&|$)/.test(location.search)?'stats':'live',statsMode=mode==='stats';
+    if(statsMode){document.documentElement.className+=' tvmode ed-stats';root.removeAttribute('hidden');startStats();return}
     document.documentElement.className+=' tvmode ed-'+ed;
     root.removeAttribute('hidden');
     function deco(id,html){var el=document.createElement('div');el.id=id;el.innerHTML=html;document.body.appendChild(el);return el}
@@ -719,8 +796,8 @@ function KLO_wxIcon(c,d,size){
       var x=new XMLHttpRequest();
       x.open('GET','https://'+host+'/klo/'+path+'.json'+qs,true);
       x.timeout=10000;
-      x.onload=function(){if(x.status===200){err='';cb(x.responseText)}else{err=(x.status===401||x.status===403)?'Datenbank verweigert den Zugriff – Regeln in Firebase prüfen.':'Datenbank antwortet nicht ('+x.status+').';renderLow()}};
-      x.onerror=x.ontimeout=function(){err='Keine Verbindung – versuche es weiter …';renderLow()};
+      x.onload=function(){if(x.status===200){err='';cb(x.responseText)}else{err=(x.status===401||x.status===403)?'Datenbank verweigert den Zugriff – Regeln in Firebase prüfen.':'Datenbank antwortet nicht ('+x.status+').';if(!statsMode)renderLow()}};
+      x.onerror=x.ontimeout=function(){err='Keine Verbindung – versuche es weiter …';if(!statsMode)renderLow()};
       x.send();
     }
     function pollRooms(){if(tv.open)return;get('rooms','',function(t){if(t!==seen.r){seen.r=t;try{rooms=o(JSON.parse(t))}catch(e){}renderRooms();renderLow()}})}
@@ -731,7 +808,8 @@ function KLO_wxIcon(c,d,size){
     setInterval(pollRooms,3000);setInterval(pollVisits,20000);setInterval(pollComments,20000);
     pollWx();setInterval(pollWx,5*60000);setInterval(clock,5000);
     pollDash();setInterval(pollDash,20000);
-    setInterval(function(){
+    setInterval(verCheck,180000);
+    function verCheck(){
       if(tv.open)return;
       var x=new XMLHttpRequest();x.open('GET',location.pathname+'?check='+now(),true);x.timeout=15000;
       x.onload=function(){
@@ -739,7 +817,7 @@ function KLO_wxIcon(c,d,size){
         if(m&&m[1]!==KLO_VERSION&&!tv.open){var q=location.search.replace(/([?&])r=\d+/,'').replace(/^\?$/,'');location.replace(location.pathname+(q?q+'&':'?')+'r='+now())}
       };
       x.send();
-    },180000);
+    }
     setInterval(function(){renderRooms();renderLow()},15000);
     setInterval(function(){
       if(tv.open)return;
@@ -851,8 +929,158 @@ function KLO_wxIcon(c,d,size){
     }
     if(ed==='bobby')bobStart();
     /* Look aus der App: klo/dash.ed – der Fernseher lädt sich mit der neuen Edition neu */
-    function withEd(e){var q=location.search.replace(/^\?/,'').split('&'),out=['tv'],k;for(k=0;k<q.length;k++){if(!q[k]||q[k]==='tv'||/^(ed|r|bobby)(=|$)/.test(q[k]))continue;out.push(q[k])}out.push('ed='+e);return location.pathname+'?'+out.join('&')}
-    function pollDash(){if(tv.open)return;get('dash','',function(t){var d=null;try{d=JSON.parse(t)}catch(x){}var e=d&&d.ed;if(e&&e!==ed&&KLO_edOK(e))location.replace(withEd(e))})}
+    function withEd(e,md){var q=location.search.replace(/^\?/,'').split('&'),out=['tv'],k;for(k=0;k<q.length;k++){if(!q[k]||q[k]==='tv'||/^(ed|r|bobby|mode|slide)(=|$)/.test(q[k]))continue;out.push(q[k])}out.push('ed='+e);if(md==='stats')out.push('mode=stats');return location.pathname+'?'+out.join('&')}
+    function pollDash(){if(tv.open)return;get('dash','',function(t){var d=null;try{d=JSON.parse(t)}catch(x){}d=d||{};var e=KLO_edOK(d.ed)?d.ed:ed,md=d.mode==='stats'?'stats':'live';if(e!==ed||md!==mode)location.replace(withEd(e,md))})}
+
+    /* ---------- Abschlussbericht: Folien mit Auswertung (App: 📺 TV-Look → Abschlussbericht) ---------- */
+    function startStats(){
+      var S=KLO_STATS,sv=[],sc=[],sd={v:null,c:null},data=null,cur=-1,hold=/[?&]slide=(\d+)/.exec(location.search),WDs=['So','Mo','Di','Mi','Do','Fr','Sa'];
+      function el(id){return document.getElementById(id)}
+      function z2(n){return (n<10?'0':'')+n}
+      function dlab(ms){var d=new Date(ms);return WDs[d.getDay()]+', '+d.getDate()+'.'+(d.getMonth()+1)+'.'}
+      function tlab(ms){var d=new Date(ms);return z2(d.getHours())+':'+z2(d.getMinutes())+' Uhr'}
+      function fint(n){n=Math.round(n);var s=String(Math.abs(n)),r='';while(s.length>3){r='.'+s.slice(-3)+r;s=s.slice(0,-3)}return (n<0?'-':'')+s+r}
+      function f1(n){return (Math.round(n*10)/10).toFixed(1).replace('.',',')}
+      function hm(m){m=Math.round(m);var a=Math.floor(m/60),b=m%60;return a?a+' h '+z2(b)+' min':b+' min'}
+      function who(v){return str(v.by,20)||'Anonym'}
+      function dkey(ms){var d=new Date(ms);return d.getFullYear()+'-'+z2(d.getMonth()+1)+'-'+z2(d.getDate())}
+      function t0(v){var s=num(v.start,0,9e15),e=num(v.end,0,9e15);return s||(e?e-num(v.dur,0,999)*60000:0)}
+      function rnm(id,v){for(var k=0;k<R.length;k++)if(R[k][0]===id)return R[k][1];return str(v&&v.roomName,30)||'?'}
+      function nice(v){if(v<=5)return 5;var p=Math.pow(10,Math.floor(Math.log(v)/Math.LN10)),f=v/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p}
+      function compute(){
+        var wc=[],sh=[],k,v,t,P={},sit=0,g=0,kl=0,un=0,stink=0,rolls=0,rn=0,rooms={},hours=[],dayMap={};
+        for(k=0;k<24;k++)hours.push(0);
+        for(k=0;k<sv.length;k++){v=sv[k];t=t0(v);if(!t)continue;v._t=t;if(v.kind==='dusche')sh.push(v);else wc.push(v)}
+        wc.sort(function(a,b){return a._t-b._t});sh.sort(function(a,b){return a._t-b._t});
+        var r={n:wc.length,nsh:sh.length,days:[],pl:[],rooms:[],cum:[]};
+        if(!wc.length&&!sh.length)return r;
+        var all=wc.concat(sh);r.first=9e15;r.last=0;
+        for(k=0;k<all.length;k++){if(all[k]._t<r.first)r.first=all[k]._t;var e=all[k]._t+num(all[k].dur,0,999)*60000;if(e>r.last)r.last=e}
+        function person(nm){return P[nm]||(P[nm]={nm:nm,n:0,dur:0,stink:0,days:{},ts:[],night:0,sh:0,shm:0})}
+        function day(ms){var dk=dkey(ms);return dayMap[dk]||(dayMap[dk]={n:0,ppl:{}})}
+        for(k=0;k<wc.length;k++){
+          v=wc[k];var nm=who(v),d=num(v.dur,0,999),dk=dkey(v._t),hr=new Date(v._t).getHours(),p=person(nm);
+          p.n++;p.dur+=d;p.ts.push(v._t);p.days[dk]=(p.days[dk]||0)+1;if(hr<5)p.night++;
+          sit+=d;if(v.size==='g')g++;else if(v.size==='k')kl++;else un++;
+          if(v.rated&&num(v.stink,0,3)>=2){stink++;p.stink++}
+          var rm=rooms[v.room]||(rooms[v.room]={n:0,rs:0,rn:0,dur:0,nm:rnm(v.room,v)});rm.n++;rm.dur+=d;
+          if(v.rated&&num(v.rolls,0,5)>0){rm.rs+=num(v.rolls,0,5);rm.rn++;rolls+=num(v.rolls,0,5);rn++}
+          hours[hr]++;var dm=day(v._t);dm.n++;dm.ppl[nm]=1;
+        }
+        var shm=0,hot=0,cold=0,shLong=null,baths={};
+        for(k=0;k<sh.length;k++){v=sh[k];var d2=num(v.dur,0,999),p2=person(who(v));shm+=d2;p2.sh++;p2.shm+=d2;baths[v.room]=(baths[v.room]||0)+1;if(v.water==='h')hot++;if(v.water==='k')cold++;if(!shLong||d2>num(shLong.dur,0,999))shLong=v;day(v._t).ppl[who(v)]=1}
+        var d0=new Date(r.first);d0.setHours(12,0,0,0);var dl=new Date(r.last);dl.setHours(12,0,0,0);
+        for(var dt=d0.getTime();dt<=dl.getTime()+36e5;dt+=864e5){var dd=dayMap[dkey(dt)],np=0;if(dd)for(var q in dd.ppl)if(dd.ppl.hasOwnProperty(q))np++;r.days.push({ms:dt,n:dd?dd.n:0,ppl:np})}
+        for(var nm3 in P)if(P.hasOwnProperty(nm3))r.pl.push(P[nm3]);
+        r.pl.sort(function(a,b){return b.n-a.n||b.dur-a.dur});
+        for(var id in rooms)if(rooms.hasOwnProperty(id))r.rooms.push(rooms[id]);
+        r.rooms.sort(function(a,b){return b.n-a.n});
+        var bl=[];for(var bid in baths)if(baths.hasOwnProperty(bid))bl.push(rnm(bid)+': '+baths[bid]);r.baths=bl.join(' · ');r.sit=sit;r.g=g;r.k=kl;r.un=un;r.stink=stink;r.avgRolls=rn?rolls/rn:0;r.shm=shm;r.hot=hot;r.cold=cold;r.shLong=shLong;r.hours=hours;
+        var lg=null,j;for(k=0;k<wc.length;k++)if(!lg||num(wc[k].dur,0,999)>num(lg.dur,0,999))lg=wc[k];r.longest=lg;
+        var hat=null;for(k=0;k<r.pl.length;k++){var ts=r.pl[k].ts;for(j=0;j+2<ts.length;j++){var sp=ts[j+2]-ts[j];if(sp>=60000&&(!hat||sp<hat.sp))hat={nm:r.pl[k].nm,sp:sp,ms:ts[j]}}}r.hat=hat;
+        var ev=[];for(k=0;k<wc.length;k++){ev.push([wc[k]._t,1]);ev.push([wc[k]._t+Math.max(1,num(wc[k].dur,0,999))*60000,-1])}
+        ev.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});var c=0,mx=0,mxT=0;for(k=0;k<ev.length;k++){c+=ev[k][1];if(c>mx){mx=c;mxT=ev[k][0]}}r.conc=mx;r.concT=mxT;
+        var rh=0;for(k=1;k<24;k++)if(hours[k]>hours[rh])rh=k;r.rush=rh;
+        var owl=null;for(k=0;k<r.pl.length;k++)if(r.pl[k].night&&(!owl||r.pl[k].night>owl.night))owl=r.pl[k];r.owl=owl;
+        var early=null;for(k=0;k<wc.length;k++){var de=new Date(wc[k]._t),mm=de.getHours()*60+de.getMinutes();if(mm>=240&&mm<600&&(!early||mm<early.m))early={m:mm,v:wc[k]}}r.early=early;
+        var gm=null;for(k=0;k<r.pl.length;k++)if(r.pl[k].stink&&(!gm||r.pl[k].stink>gm.stink))gm=r.pl[k];r.gift=gm;
+        var dr=null;for(k=0;k<r.pl.length;k++)for(var dk3 in r.pl[k].days)if(r.pl[k].days.hasOwnProperty(dk3)&&(!dr||r.pl[k].days[dk3]>dr.n))dr={nm:r.pl[k].nm,n:r.pl[k].days[dk3],k:dk3};r.dayRec=dr;
+        var br=null;for(k=0;k<r.rooms.length;k++)if(r.rooms[k].rn>=2&&(!br||r.rooms[k].rs/r.rooms[k].rn>br.rs/br.rn))br=r.rooms[k];r.bestRoom=br;
+        var h0=Math.floor(r.first/36e5)*36e5,h1=Math.ceil(r.last/36e5)*36e5,ix=0,cc=0;
+        for(var hh=h0;hh<=h1;hh+=36e5){while(ix<wc.length&&wc[ix]._t<hh+36e5){cc++;ix++}r.cum.push([hh,cc])}
+        var qs=[];for(k=0;k<sc.length;k++){var tx=str(sc[k].text,160);if(tx.length>=8)qs.push({t:tx,by:who(sc[k]),w:'Klo-Talk'})}
+        for(k=0;k<wc.length;k++){var tx2=str(wc[k].text,160);if(tx2.length>=8)qs.push({t:tx2,by:who(wc[k]),w:rnm(wc[k].room,wc[k])})}
+        r.quotes=qs;r.ncom=sc.length;
+        return r;
+      }
+      function kpi(v,l){return '<div class="kpi"><b>'+v+'</b><span>'+l+'</span></div>'}
+      function card(l,v,d){return '<div class="rec"><span>'+l+'</span><b>'+v+'</b><i>'+d+'</i></div>'}
+      function head(t,s){return '<h2 class="stt">'+t+'</h2><p class="sts">'+s+'</p>'}
+      function sOverview(r){
+        var games=r.sit/90;
+        return head('Der Urlaub in Zahlen',dlab(r.first)+' bis '+dlab(r.last)+' · Rendeux')+'<div class="kpis">'+kpi(fint(r.n),'Klogänge')+kpi(fint(r.nsh),'Duschen')+kpi(hm(r.sit),'auf dem Klo verbracht')+kpi(fint(r.pl.length),'Personen auf dem Thron')+kpi(fint(r.stink),'Stinkwarnungen')+kpi(fint(r.ncom),'Nachrichten im Klo-Talk')+'</div>'
+          +(games>=1?'<p class="stfun">So lange wie '+f1(games)+' Fußballspiele am Stück – ohne Halbzeitpause.</p>':'');
+      }
+      function sStonks(r){
+        var c=r.cum,n=c.length,W=1000,H=430,L=70,Rt=60,T=40,B=46,pw=W-L-Rt,ph=H-T-B,mx=n?c[n-1][1]:0,ym=nice(mx),a=c[0][0],b=c[n-1][0]>a?c[n-1][0]:a+1,k;
+        function X(t){return L+(t-a)/(b-a)*pw}function Y(v){return T+ph-v/ym*ph}
+        var pts=[];for(k=0;k<n;k++)pts.push(X(c[k][0]).toFixed(1)+','+Y(c[k][1]).toFixed(1));
+        var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><defs><linearGradient id="stg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2bd66b" stop-opacity=".55"/><stop offset="1" stop-color="#2bd66b" stop-opacity="0"/></linearGradient></defs>';
+        for(k=0;k<=4;k++){var gy=Y(ym*k/4).toFixed(1);s+='<line x1="'+L+'" x2="'+(W-Rt)+'" y1="'+gy+'" y2="'+gy+'" stroke="#26324a" stroke-width="1.5"/><text x="'+(L-12)+'" y="'+(+gy+7)+'" text-anchor="end" font-size="20" fill="#8b97ad">'+fint(ym*k/4)+'</text>'}
+        for(k=0;k<r.days.length;k++){var dx=X(r.days[k].ms);if(dx>=L-20&&dx<=W-Rt+20)s+='<text x="'+dx.toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle" font-size="20" fill="#8b97ad">'+dlab(r.days[k].ms)+'</text>'}
+        s+='<polygon points="'+L+','+Y(0)+' '+pts.join(' ')+' '+X(c[n-1][0]).toFixed(1)+','+Y(0)+'" fill="url(#stg)"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="#2bd66b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>';
+        var ex=X(c[n-1][0]),ey=Y(mx);s+='<circle cx="'+ex.toFixed(1)+'" cy="'+ey.toFixed(1)+'" r="11" fill="#2bd66b"/><polygon points="'+(ex-26).toFixed(1)+','+(ey-26).toFixed(1)+' '+ex.toFixed(1)+','+(ey-62).toFixed(1)+' '+(ex+26).toFixed(1)+','+(ey-26).toFixed(1)+'" fill="#2bd66b"/></svg>';
+        var fd=r.days.length?r.days[0].n:0,ld=r.days.length?r.days[r.days.length-1].n:0,best=0;for(k=0;k<r.days.length;k++)if(r.days[k].n>best)best=r.days[k].n;
+        var gr=fd>0?Math.round((best-fd)/fd*100):0;
+        return '<div class="stk"><span class="stkn">KLO</span><b>'+fint(mx)+'</b><span class="stkup">▲ +'+fint(gr)+' %</span><span class="stkx">bester Tag vs. Tag 1</span></div>'+head('STONKS','Klogänge gesamt über die Zeit – je mehr Leute kamen, desto steiler ging’s nach oben')+'<div class="stchart">'+s+'</div>';
+      }
+      function sDays(r){
+        var mx=1,k,h2='';for(k=0;k<r.days.length;k++)if(r.days[k].n>mx)mx=r.days[k].n;
+        for(k=0;k<r.days.length;k++){var d=r.days[k];h2+='<div class="dcol"><b>'+d.n+'</b><div class="dbar" style="height:'+Math.max(2,d.n/mx*100).toFixed(1)+'%"></div><span>'+dlab(d.ms)+'</span><i>'+d.ppl+' '+(d.ppl===1?'Person':'Leute')+'</i></div>'}
+        return head('Klogänge pro Tag','Und es wurden jeden Tag mehr …')+'<div class="dbars">'+h2+'</div>';
+      }
+      function sWater(r){
+        var fl=r.g*S.big+r.k*S.small+r.un*S.unknown,ur=r.n*S.urine,sw=r.shm*S.shower,mx=Math.max(fl,ur,sw,1);
+        function tank(cls,l,val,eq){return '<div class="tank"><div class="tbox"><div class="tfill '+cls+'" style="height:'+Math.max(3,val/mx*100).toFixed(1)+'%"></div></div><b>'+fint(val)+' Liter</b><span>'+l+'</span><i>'+eq+'</i></div>'}
+        return head('Wasser marsch','Hochgerechnet aus allen Klogängen und Duschen')+'<div class="tanks">'+tank('tw','Spülwasser',fl,'≈ '+f1(fl/S.tub)+' Badewannen')+tank('tu','Urin',ur,'≈ '+f1(ur/10)+' Bierkästen (20 × 0,5 L)')+tank('ts','Duschwasser',sw,'≈ '+f1(sw/S.tub)+' Badewannen')+'</div>'
+          +'<p class="stnote">Geschätzt: Spülung '+f1(S.big)+' L groß, '+f1(S.small)+' L klein, '+f1(S.unknown)+' L ohne Angabe · '+f1(S.urine)+' L Urin pro Klogang · Dusche '+f1(S.shower)+' L pro Minute</p>';
+      }
+      function sPeople(r){
+        var top=r.pl.slice(0,8),mx=top.length?top[0].n:1,k,b='';
+        for(k=0;k<top.length;k++){var p=top[k];b+='<div class="prow"><span class="pn">'+(k===0?'<svg class="crown" viewBox="0 0 24 16"><path d="M2 15 L3.5 4 L8.5 9 L12 1.5 L15.5 9 L20.5 4 L22 15 Z" fill="#ffcf4a"/></svg>':'')+esc(p.nm)+'</span><div class="pbar"><i style="width:'+Math.max(2,p.n/mx*100).toFixed(1)+'%"></i></div><span class="pv"><b>'+p.n+'</b> · Ø '+(p.n?Math.round(p.dur/p.n):0)+' min</span></div>'}
+        return head('Wer war am häufigsten?',top.length?'Thron-König:in des Urlaubs: '+esc(top[0].nm):'')+'<div class="prows">'+b+'</div>';
+      }
+      function sRooms(r){
+        var wcs=[],k,mx=1,b='';for(k=0;k<r.rooms.length;k++)wcs.push(r.rooms[k]);for(k=0;k<wcs.length;k++)if(wcs[k].n>mx)mx=wcs[k].n;
+        for(k=0;k<wcs.length;k++){var w=wcs[k];b+='<div class="prow"><span class="pn">'+esc(w.nm)+'</span><div class="pbar rb"><i style="width:'+Math.max(2,w.n/mx*100).toFixed(1)+'%"></i></div><span class="pv"><b>'+w.n+'</b>'+(w.rn?' · Ø '+f1(w.rs/w.rn)+' Rollen':'')+'</span></div>'}
+        var tot=r.g+r.k+r.un||1,C=2*Math.PI*40,seg=[[r.g,'#c98a4b','groß'],[r.k,'#f5d33b','klein'],[r.un,'#5c6a85','ohne Angabe']],off=0,dn='<svg viewBox="0 0 120 120" class="donut"><g transform="rotate(-90 60 60)">',lg='';
+        for(k=0;k<seg.length;k++){var len=seg[k][0]/tot*C;if(len>0)dn+='<circle cx="60" cy="60" r="40" fill="none" stroke="'+seg[k][1]+'" stroke-width="22" stroke-dasharray="'+len.toFixed(2)+' '+(C-len).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'"/>';off+=len;lg+='<p><i style="background:'+seg[k][1]+'"></i>'+seg[k][2]+' <b>'+seg[k][0]+'</b> ('+Math.round(seg[k][0]/tot*100)+' %)</p>'}
+        dn+='</g></svg>';
+        return head('Die Klos im Vergleich',r.bestRoom?'Bestes Klo nach Klopapierrollen: '+esc(r.bestRoom.nm)+' mit Ø '+f1(r.bestRoom.rs/r.bestRoom.rn):'Klogänge pro WC')+'<div class="rcmp"><div class="prows">'+b+(r.baths?'<p class="stfun" style="font-size:1.4vw;margin-top:1.2vw">Duschen – '+esc(r.baths)+'</p>':'')+'</div><div class="dwrap">'+dn+'<div class="dleg"><h3>Groß oder klein?</h3>'+lg+'</div></div></div>';
+      }
+      function sRecords(r){
+        var c=[];
+        if(r.longest)c.push(card('Längste Sitzung',num(r.longest.dur,0,999)+' min',esc(who(r.longest))+' · '+esc(rnm(r.longest.room,r.longest))+' · '+dlab(r.longest._t)));
+        if(r.hat)c.push(card('Schnellster Hattrick','3 Klogänge in '+hm(r.hat.sp/60000),esc(r.hat.nm)+' · '+dlab(r.hat.ms)));
+        if(r.conc>1)c.push(card('Gleichzeitig-Rekord',r.conc+' WCs besetzt',dlab(r.concT)+' · '+tlab(r.concT)));
+        if(r.n)c.push(card('Rushhour',r.rush+'–'+(r.rush+1)+' Uhr',r.hours[r.rush]+' Klogänge in dieser Stunde'));
+        if(r.dayRec)c.push(card('Tagesrekord',r.dayRec.n+' Klogänge',esc(r.dayRec.nm)+' · an einem Tag'));
+        if(r.owl)c.push(card('Nachteule',esc(r.owl.nm),r.owl.night+'× zwischen 0 und 5 Uhr'));
+        else if(r.early)c.push(card('Frühaufsteher:in',esc(who(r.early.v)),'schon um '+tlab(r.early.v._t)));
+        if(r.gift)c.push(card('Giftmischer:in',esc(r.gift.nm),r.gift.stink+'× Stinkwarnung ausgelöst'));
+        if(r.shLong)c.push(card('Längste Dusche',num(r.shLong.dur,0,999)+' min',esc(who(r.shLong))+(r.cold?' · '+r.cold+'× kalt erwischt':'')));
+        return head('Rekorde des Urlaubs','Für die Ewigkeit festgehalten')+'<div class="recs">'+c.slice(0,8).join('')+'</div>';
+      }
+      function sQuotes(r){
+        var q=r.quotes.slice(),out=[],k;for(k=q.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=q[k];q[k]=q[j];q[j]=t}
+        for(k=0;k<q.length&&k<3;k++)out.push('<div class="quote"><p>„'+esc(q[k].t)+'“</p><span>'+esc(q[k].by)+' · '+esc(q[k].w)+'</span></div>');
+        return head('Zitate vom Thron','Best of Klo-Talk und Bewertungen')+'<div class="quotes">'+out.join('')+'</div>';
+      }
+      function slides(r){var s=[sOverview,sStonks,sDays,sWater,sPeople,sRooms,sRecords];if(r.quotes&&r.quotes.length)s.push(sQuotes);return s}
+      function show(i){
+        if(!data)data=compute();
+        var b=el('stbody'),list=data.n||data.nsh?slides(data):null;
+        if(!list){b.innerHTML='<div class="stempty">Noch keine Klogänge – der Abschlussbericht wartet auf Daten.</div>';el('stdots').innerHTML='';return}
+        cur=(i+list.length)%list.length;
+        var dots='';for(var k=0;k<list.length;k++)dots+='<i'+(k===cur?' class="on"':'')+'></i>';
+        b.className='out';var dd=data,ci=cur;
+        setTimeout(function(){try{b.innerHTML=list[ci](dd)}catch(e){b.innerHTML='<div class="stempty">Folie konnte nicht berechnet werden ('+esc(String(e&&e.message||e))+').</div>'}el('stdots').innerHTML=dots;b.className=''},cur===i&&cur===0&&!b.innerHTML?0:600);
+      }
+      function load(){
+        get('visits','',function(t){if(t!==sd.v){sd.v=t;try{sv=toList(JSON.parse(t),'end')}catch(e){}data=null;if(cur<0)show(hold?+hold[1]:0)}});
+        get('comments','',function(t){if(t!==sd.c){var first=sd.c===null;sd.c=t;try{sc=toList(JSON.parse(t),'ts')}catch(e){}data=null;if(first&&cur>=0)show(cur)}});
+      }
+      function clk(){var d=new Date(),t=el('tvtime');if(t){t.innerHTML=z2(d.getHours())+':'+z2(d.getMinutes());el('tvdate').innerHTML=dlab(d.getTime())}}
+      var cf='',k,cols=['#ffcf4a','#ff6fa8','#4fd8e0','#7cf07c','#ffffff'];
+      for(k=0;k<22;k++){var du=rnd(8,16);cf+='<i class="cfx" style="'+(k%2?'right':'left')+':'+rnd(.6,3.4).toFixed(1)+'vw;background:'+cols[k%5]+';-webkit-animation-duration:'+du.toFixed(1)+'s;animation-duration:'+du.toFixed(1)+'s;-webkit-animation-delay:-'+rnd(0,du).toFixed(1)+'s;animation-delay:-'+rnd(0,du).toFixed(1)+'s"></i>'}
+      deco('tvstats',cf);
+      root.innerHTML='<div class="sth"><div><h1>Klo-Ampel</h1><p>Abschlussbericht · Rendeux</p></div><div class="stdots" id="stdots"></div><div class="tvclk"><b id="tvtime">–</b><span id="tvdate"></span></div></div><div id="stbody"></div><div class="tvfoot">Zurück zur Live-Ampel: App → 📺 TV-Look · Version '+esc(KLO_VERSION)+'</div>';
+      clk();setInterval(clk,5000);
+      load();setInterval(load,5*60000);
+      if(!hold)setInterval(function(){show(cur+1)},Math.max(5,S.slide)*1000);
+      pollDash();setInterval(pollDash,20000);
+      setInterval(verCheck,180000);
+    }
     function rest(path,val,method){try{var x=new XMLHttpRequest();x.open('POST','https://'+host+'/klo/'+path+'.json?x-http-method-override='+method,true);x.send(val===undefined?'':JSON.stringify(val))}catch(e){}}
   }
   if(KLO_TV)start(false);
@@ -1238,7 +1466,7 @@ const A={
   ava:(id,v)=>{pick=v;document.querySelectorAll('.avas button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))},
   saveMe:()=>{const n=(($('#nk')||{}).value||'').trim().slice(0,20);if(!n){toast('Ohne Namen kein Thron 😉');return}me.nick=n;me.ava=pick||'🦆';ls.set('klo.me',me);paintMe();hideSheet();toast('Hi '+n+' '+me.ava);if(pend){const f=pend;pend=null;f()}},
   rvR:(id,v)=>{rv.rolls=+v;paintRv()},rvS:(id,v)=>{rv.stink=+v;paintRv()},rvG:(id,v)=>{rv.size=v==='g'||v==='k'?v:'';paintRv()},rvW:(id,v)=>{rv.water=WL[v]?v:'';paintRv()},
-  tcQ:(id,v)=>sendChat(v),dash:()=>openDash(),dashSet:(id,v)=>setDash(v),
+  tcQ:(id,v)=>sendChat(v),dash:()=>openDash(),dashSet:(id,v)=>setDash(v),dashMode:(id,v)=>setMode(v),
   rvGo:()=>submitRv(true),rvSkip:()=>submitRv(false),
   edit:id=>openEdit(id),rvSave:()=>saveEdit(),rvCancel:()=>{rv=null;hideSheet()},rvDel:()=>delEdit(),close:()=>close(),
   tab:(id,v)=>{tab=v;renderPanel()},filt:(id,v)=>{filt=v||'';renderPanel()},
@@ -1295,19 +1523,30 @@ function updNoted(){document.body.classList.toggle('noted',!$('#note').hidden)}
 
 /* ---------- Look des TV-Dashboards (klo/dash) ---------- */
 const curEd=()=>{const e=str(dash.ed,20);return KLO_edOK(e)?e:window.KLO_EDITION};
+const curMode=()=>dash.mode==='stats'?'stats':'live';
+const modeHTML=()=>[['live','🚦 Live-Ampel'],['stats','🏆 Abschlussbericht']].map(([m,l])=>`<button data-a="dashMode" data-v="${m}" aria-pressed="${curMode()===m}">${l}</button>`).join('');
 function dashHTML(){
   const c=curEd();
   return KLO_EDS.map(([id,ic,nm,ds])=>`<button class="dlb" data-a="dashSet" data-v="${id}" aria-pressed="${id===c}"><b>${ic} ${esc(nm)}${id===c?'<span class="ok">✓ läuft</span>':''}</b><span>${esc(ds)}</span></button>`).join('')
     +(dash.by?`<p class="mute" style="margin:4px 0 0">Zuletzt umgestellt von ${esc(str(dash.by,20))} · ${ago(T(dash.at))}</p>`:'');
 }
-function openDash(){sheet(`<h2>📺 Look fürs TV-Dashboard</h2><p class="mute" style="margin:4px 0 0">Gilt für alle – der Fernseher wechselt nach ein paar Sekunden von selbst.</p><div id="dashL" class="dl">${dashHTML()}</div>`)}
-function paintDash(){const l=$('#dashL');if(l)l.innerHTML=dashHTML()}
+function openDash(){sheet(`<h2>📺 TV-Dashboard</h2><p class="mute" style="margin:4px 0 0">Gilt für alle – der Fernseher wechselt nach ein paar Sekunden von selbst.</p>
+<h4>Was zeigt der Fernseher?</h4><div class="seg" id="dashM">${modeHTML()}</div><p class="mute" style="margin:6px 0 0">Der Abschlussbericht zeigt Diagramme, Rekorde und Zitate als Folien – statt der Ampeln.</p>
+<h4>Look der Live-Ampel</h4><div id="dashL" class="dl">${dashHTML()}</div>`)}
+function paintDash(){const l=$('#dashL');if(l)l.innerHTML=dashHTML();const m=$('#dashM');if(m)m.innerHTML=modeHTML()}
+function setMode(m){
+  if(m!=='stats'&&m!=='live')return;
+  if(!live){toast('Dafür braucht es eine Verbindung zur Datenbank');return}
+  if(m===curMode()){toast('Läuft schon 📺');return}
+  dash={ed:curEd(),mode:m,by:me.nick||'Jemand',at:now()};paintDash();
+  Promise.resolve(F.set(R('dash'),dash)).then(()=>toast(m==='stats'?'🏆 Fernseher zeigt jetzt den Abschlussbericht':'🚦 Fernseher zeigt wieder die Live-Ampel')).catch(fail);
+}
 function setDash(e){
   if(!KLO_edOK(e))return;
   if(!live){toast('Dafür braucht es eine Verbindung zur Datenbank');return}
   if(e===curEd()&&dash.ed){toast('Läuft schon 📺');return}
   const nm=KLO_EDS.find(x=>x[0]===e)[2];
-  dash={ed:e,by:me.nick||'Jemand',at:now()};paintDash();
+  dash={ed:e,mode:curMode(),by:me.nick||'Jemand',at:now()};paintDash();
   Promise.resolve(F.set(R('dash'),dash)).then(()=>toast(`📺 Fernseher wechselt zu „${nm}“`)).catch(fail);
 }
 
