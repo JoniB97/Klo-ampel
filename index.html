@@ -64,6 +64,7 @@ h1{font-size:clamp(38px,10vw,52px);font-weight:700}
     <div class="tools">
       <button id="bell" class="pill" data-a="bell" aria-pressed="false">🔔 Ping, wenn was frei wird</button>
       <button class="pill" data-a="dash">📺 TV-Look</button>
+      <button class="pill" data-a="wrapped">🎁 Wrapped</button>
     </div>
   </div>
 </header>
@@ -116,6 +117,55 @@ h1{font-size:clamp(38px,10vw,52px);font-weight:700}
 .dlb b{display:block;font-size:17px}
 .dlb>span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .dlb .ok{font-size:13px;color:var(--duck);font-weight:800;margin-left:6px}
+/* Klo-Ampel Wrapped */
+.wr{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;color:#fff;overflow:hidden;transition:background .6s}
+.wr .bars{display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 12px 0;position:relative;z-index:3}
+.wr .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.wr .bars i b{display:block;height:100%;width:0;background:#fff}
+.wr .bars i.done b{width:100%}
+.wr .bars i.on b{animation:wrbar var(--d,7s) linear forwards}
+.wr.pause .bars i.on b{animation-play-state:paused}
+@keyframes wrbar{to{width:100%}}
+.wr .top{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 0 16px;position:relative;z-index:3;font-weight:800;font-size:14px}
+.wr .top span{opacity:.9}
+.wr .x{background:none;border:0;color:#fff;font-size:28px;min-width:48px;min-height:48px;cursor:pointer}
+.wr .tapL,.wr .tapR{position:absolute;top:70px;bottom:0;z-index:1}
+.wr .tapL{left:0;width:30%}.wr .tapR{right:0;width:70%}
+.wr .sl{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 26px calc(40px + env(safe-area-inset-bottom));max-width:560px;width:100%;margin:0 auto;box-sizing:border-box;animation:wrin .55s ease both;position:relative}
+@keyframes wrin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.wr .k{font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0}
+.wr .big{font:700 clamp(64px,24vw,124px)/1 Fredoka,system-ui,sans-serif;margin:10px 0 4px;letter-spacing:-.02em}
+.wr .big.s{font-size:clamp(46px,15vw,84px)}
+.wr .hh{font:700 clamp(28px,8.5vw,42px)/1.12 Fredoka,system-ui,sans-serif;margin:8px 0 10px}
+.wr p{font-size:18px;line-height:1.45;margin:8px 0;opacity:.95}
+.wr .chips{margin-top:10px}
+.wr .chip{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:6px 12px;font-weight:800;font-size:15px;margin:6px 6px 0 0}
+.wr .hrs{display:flex;align-items:flex-end;gap:2px;height:120px;margin:16px 0 4px}
+.wr .hrs i{flex:1;background:rgba(255,255,255,.35);border-radius:3px 3px 0 0;min-height:3px}
+.wr .hrs i.pk{background:#fff}
+.wr .hrl{display:flex;justify-content:space-between;font-size:12px;font-weight:800;opacity:.8}
+.wr .rl{list-style:none;padding:0;margin:14px 0 0}
+.wr .rl li{background:rgba(0,0,0,.18);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.wr .rl b{display:block;font:700 24px/1.15 Fredoka,system-ui,sans-serif}
+.wr .rl span{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.wr .rl em{display:block;font-style:normal;font-size:15px;opacity:.9}
+.wr .dn{display:flex;align-items:center;gap:18px;margin:14px 0}
+.wr .dn svg{width:130px;height:130px;flex:none}
+.wr .dn p{margin:3px 0;font-size:16px;font-weight:700}
+.wr .dn i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.wr .emo{font-size:76px;line-height:1;margin:6px 0}
+.wr .sum{background:rgba(0,0,0,.25);border-radius:24px;padding:18px 18px 16px}
+.wr .sum .g{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:12px}
+.wr .sum .g b{display:block;font:700 26px/1.1 Fredoka,system-ui,sans-serif}
+.wr .sum .g span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.wr .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:4}
+.wr .acts button{min-height:48px;border-radius:999px;border:0;padding:0 18px;font-weight:800;font-size:16px;background:#fff;color:#111;cursor:pointer}
+.wr .acts button.gh{background:rgba(255,255,255,.2);color:#fff}
+.wrp{display:grid;gap:8px;margin-top:10px}
+.wrp button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--line);background:transparent;color:inherit;border-radius:16px;padding:10px 14px;min-height:56px;font:inherit;cursor:pointer}
+.wrp button b{flex:1;font-size:17px}
+.wrp button span{color:var(--mute);font-size:14px;font-weight:700}
+.wrp button.me{border-color:var(--duck);box-shadow:inset 0 0 0 2px var(--duck)}
 </style>
 <main class="wrap">
   <section id="tchat" class="tchat" hidden aria-label="Thron-Chat">
@@ -578,7 +628,7 @@ var KLO_WATER={h:'heiß',l:'lauwarm',k:'eiskalt'};
 var KLO_DEF='klo-ampel-default-rtdb.europe-west1.firebasedatabase.app';
 var KLO_TV=/[?&]tv(=|&|$)/.test(location.search)||location.hash==='#tv';
 var KLO_OK=false;
-var KLO_VERSION='25';
+var KLO_VERSION='26';
 var KLO_EDS=[['bobby','🐱','Bobby-Edition','Bobby-Cam, Sprüche und Bobby-Momente'],['energy','⚡','White-Energy','Weiß-silberner Dosen-Look mit Bläschen'],['winter','❄️','Wintertraum','Nachtblau mit Schneefall und Eiszapfen'],['tri','🎽','Tri-Poloski','Schwarz mit drei Streifen an den Seiten'],['rock','🤘','Rock-Festival','Bühnenlicht, Boxentürme und Publikum'],['arcade','👾','8-Bit-Arcade','Pixel-Look mit fallenden Pixel-Rollen'],['bier','🍺','Bier-Edition','Bernstein, Schaumkrone und Bläschen'],['kacki','💩','Kacki-Edition','Braun, kleine Häufchen und Fliegen'],['pur','⬛','Schlicht','Schwarz, ohne Deko']]; /* Auswahl in der App: „📺 TV-Look“ */
 function KLO_edOK(e){for(var i=0;i<KLO_EDS.length;i++)if(KLO_EDS[i][0]===e)return true;return false}
 var KLO_STATS={slide:15,big:6,small:3,unknown:4.5,urine:0.3,shower:10,tub:150}; /* Abschlussbericht: Sekunden pro Folie · Liter pro Spülung (groß/klein/ohne Angabe) · Liter Urin pro Klogang · Liter Duschwasser pro Minute · Liter pro Badewanne */
@@ -1466,7 +1516,7 @@ const A={
   ava:(id,v)=>{pick=v;document.querySelectorAll('.avas button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))},
   saveMe:()=>{const n=(($('#nk')||{}).value||'').trim().slice(0,20);if(!n){toast('Ohne Namen kein Thron 😉');return}me.nick=n;me.ava=pick||'🦆';ls.set('klo.me',me);paintMe();hideSheet();toast('Hi '+n+' '+me.ava);if(pend){const f=pend;pend=null;f()}},
   rvR:(id,v)=>{rv.rolls=+v;paintRv()},rvS:(id,v)=>{rv.stink=+v;paintRv()},rvG:(id,v)=>{rv.size=v==='g'||v==='k'?v:'';paintRv()},rvW:(id,v)=>{rv.water=WL[v]?v:'';paintRv()},
-  tcQ:(id,v)=>sendChat(v),dash:()=>openDash(),dashSet:(id,v)=>setDash(v),dashMode:(id,v)=>setMode(v),
+  tcQ:(id,v)=>sendChat(v),dash:()=>openDash(),wrapped:()=>openWrapPick(),wrOpen:(id,v)=>wrOpen(v),wrNext:()=>wr&&wrGo(wr.i+1),wrPrev:()=>wr&&wrGo(wr.i-1),wrClose:()=>wrClose(),wrShare:()=>wrShare(),wrAgain:()=>wr&&wrGo(0),wrPick:()=>{wrClose();openWrapPick()},dashSet:(id,v)=>setDash(v),dashMode:(id,v)=>setMode(v),
   rvGo:()=>submitRv(true),rvSkip:()=>submitRv(false),
   edit:id=>openEdit(id),rvSave:()=>saveEdit(),rvCancel:()=>{rv=null;hideSheet()},rvDel:()=>delEdit(),close:()=>close(),
   tab:(id,v)=>{tab=v;renderPanel()},filt:(id,v)=>{filt=v||'';renderPanel()},
@@ -1520,6 +1570,136 @@ async function wxRefresh(force){
 setInterval(()=>{renderWx();wxRefresh(false)},5*60000);
 
 function updNoted(){document.body.classList.toggle('noted',!$('#note').hidden)}
+
+
+/* ---------- Klo-Ampel Wrapped: persönlicher Rückblick als Story ---------- */
+let wr=null;
+const WRBG=['#ff416c,#7b2ff7','#0f2027,#2c5364','#11998e,#0b5e47','#4776e6,#3b1f8f','#b92b27,#1565c0','#7f00ff,#c4008f','#cb356b,#8f2a22','#0b486b,#d4541a','#232526,#4b4e52','#1d976c,#0f4f39','#8e2de2,#3a0ca3','#141e30,#2c4a73'];
+const wrName=v=>str(v.by,20)||'Anonym';
+const wrT=v=>T(v.start)||(T(v.end)?T(v.end)-num(v.dur,0,999)*6e4:0);
+const wrHM=m=>{m=Math.round(m);const a=Math.floor(m/60),b=m%60;return a?`${a} h ${String(b).padStart(2,'0')} min`:`${b} min`};
+const wrF1=n=>(Math.round(n*10)/10).toFixed(1).replace('.',',');
+const wrRoom=v=>IDS.includes(v.room)?rname(v.room):(str(v.roomName,30)||'?');
+async function wrLoad(){
+  let vs=visits.slice(),cs=comments.slice();
+  if(live&&F&&F.get){
+    try{const s=await F.get(R('visits'));vs=list(s.val(),'end')}catch(e){}
+    try{const s=await F.get(R('comments'));cs=list(s.val(),'ts')}catch(e){}
+  }
+  return {vs,cs};
+}
+function wrPeople(vs){
+  const c={};vs.forEach(v=>{if(!wrT(v))return;const n=wrName(v);c[n]=c[n]||{n:0,sh:0,ava:''};if(v.kind==='dusche')c[n].sh++;else c[n].n++;if(v.ava)c[n].ava=str(v.ava,8)});
+  return Object.entries(c).sort((a,b)=>b[1].n-a[1].n||b[1].sh-a[1].sh);
+}
+async function openWrapPick(){
+  sheet('<h2>🎁 Klo-Ampel Wrapped</h2><p class="mute">Lade die Daten …</p>');
+  const {vs}=await wrLoad(),pp=wrPeople(vs),mine=me.nick&&pp.find(x=>x[0]===me.nick);
+  if(!pp.length){sheet('<h2>🎁 Klo-Ampel Wrapped</h2><p class="empty">Noch keine Klogänge – erst mal aufs Klo!</p>');return}
+  const btn=([n,x])=>`<button data-a="wrOpen" data-v="${esc(n)}" class="${n===me.nick?'me':''}"><b>${esc(x.ava||'🚽')} ${esc(n)}</b><span>${x.n} Klogänge</span></button>`;
+  sheet(`<h2>🎁 Klo-Ampel Wrapped</h2><p class="mute" style="margin:4px 0 0">Dein Urlaub auf dem Thron als Story – zum Durchtippen. Für die große Enthüllung einfach alle nacheinander öffnen.</p>
+${mine?`<h4>Dein Wrapped</h4><div class="wrp">${btn(mine)}</div>`:''}<h4>${mine?'Alle anderen':'Wessen Wrapped?'}</h4><div class="wrp">${pp.filter(x=>x[0]!==me.nick).map(btn).join('')}</div>`);
+}
+function wrCalc(vs,cs,nm){
+  const S=window.KLO_STATS||{big:6,small:3,unknown:4.5,urine:.3,shower:10,tub:150};
+  const wc=vs.filter(v=>v.kind!=='dusche'&&wrT(v)),sh=vs.filter(v=>v.kind==='dusche'&&wrT(v));
+  const my=wc.filter(v=>wrName(v)===nm).sort((a,b)=>wrT(a)-wrT(b)),mySh=sh.filter(v=>wrName(v)===nm);
+  const per={};wc.forEach(v=>{const n=wrName(v),p=per[n]=per[n]||{n:0,dur:0,stink:0,rs:0,rn:0};p.n++;p.dur+=num(v.dur,0,999);if(v.rated&&num(v.stink,0,3)>=2)p.stink++;if(v.rated&&num(v.rolls,0,5)>0){p.rs+=num(v.rolls,0,5);p.rn++}});
+  const rk=Object.entries(per).sort((a,b)=>b[1].n-a[1].n||b[1].dur-a[1].dur),rank=rk.findIndex(x=>x[0]===nm)+1;
+  const n=my.length,dur=my.reduce((a,v)=>a+num(v.dur,0,999),0),avg=n?dur/n:0;
+  const gAvg=wc.length?wc.reduce((a,v)=>a+num(v.dur,0,999),0)/wc.length:0;
+  const rooms={};my.forEach(v=>{const r=wrRoom(v);rooms[r]=(rooms[r]||0)+1});const rl=Object.entries(rooms).sort((a,b)=>b[1]-a[1]);
+  const hours=Array(24).fill(0);my.forEach(v=>hours[new Date(wrT(v)).getHours()]++);const peak=hours.indexOf(Math.max(...hours));
+  const g=my.filter(v=>v.size==='g').length,k=my.filter(v=>v.size==='k').length,u=n-g-k;
+  const stink=per[nm]?per[nm].stink:0,stinkTop=stink>0&&Object.values(per).every(p=>p.stink<=stink);
+  const myRolls=per[nm]&&per[nm].rn?per[nm].rs/per[nm].rn:null,critics=Object.entries(per).filter(([,p])=>p.rn>=3).map(([x,p])=>[x,p.rs/p.rn]).sort((a,b)=>a[1]-b[1]);
+  const longest=my.reduce((a,v)=>!a||num(v.dur,0,999)>num(a.dur,0,999)?v:a,null);
+  const days={};my.forEach(v=>{const d=new Date(wrT(v));d.setHours(12,0,0,0);days[d.getTime()]=(days[d.getTime()]||0)+1});const bestDay=Object.entries(days).sort((a,b)=>b[1]-a[1])[0];
+  let hat=null;for(let i=0;i+2<my.length;i++){const sp=wrT(my[i+2])-wrT(my[i]);if(sp>=6e4&&(!hat||sp<hat.sp))hat={sp,ms:wrT(my[i])}}
+  const night=my.filter(v=>new Date(wrT(v)).getHours()<5).length,early=my.filter(v=>{const h=new Date(wrT(v)).getHours();return h>=4&&h<7}).length;
+  const shm=mySh.reduce((a,v)=>a+num(v.dur,0,999),0),cold=mySh.filter(v=>v.water==='k').length,hot=mySh.filter(v=>v.water==='h').length;
+  const allWC=new Set(wc.map(wrRoom)).size,usedAll=allWC>1&&Object.keys(rooms).length>=allWC;
+  const flush=g*S.big+k*S.small+u*S.unknown,urine=n*S.urine;
+  const msgs=cs.filter(c=>wrName(c)===nm).length,texts=my.filter(v=>str(v.text,200).length>0).length;
+  const year=n?new Date(wrT(my[0])).getFullYear():new Date().getFullYear();
+  const per2=[['👑','Thron-Stammgast','Niemand war öfter da. Der Thron kennt deinen Namen.',rank===1&&n>=3?100:0],
+    ['☣️','Giftmischer:in','Wo du warst, ging die Ampel auf Gelb. Respekt – und Fenster auf.',stinkTop&&stink>=2?85:0],
+    ['🐢','Thron-Marathon','Du nimmst dir Zeit. Viel Zeit. Der Akku war vermutlich schneller leer als du fertig.',avg>=gAvg*1.35&&avg>=7?80:0],
+    ['⚡','Speedrun-Profi','Rein, raus, fertig. Andere brauchen länger zum Händewaschen.',n>=3&&avg<=gAvg*.65?75:0],
+    ['🦉','Nachteule','Wenn alle schlafen, sitzt du auf dem Thron.',night>=2?70:0],
+    ['🌅','Frühaufsteher:in','Der erste Klogang des Tages gehört dir.',early>=2?65:0],
+    ['🚿','Duschwunder','Fast mehr Zeit unter der Dusche als auf dem Klo.',mySh.length>=2&&shm>=dur*.8?60:0],
+    ['💩','Groß-Meister:in','Wenn du gehst, dann richtig. Die Spülung kennt dich.',n>=4&&g/n>=.4?58:0],
+    ['❤️','Treue Seele','Ein Klo, eine Liebe: '+(rl[0]?rl[0][0]:'')+'. Andere WCs? Kennst du nur vom Hörensagen.',n>=4&&rl[0]&&rl[0][1]/n>=.5?55:0],
+    ['💧','Klein-Spezialist:in','Kurz rein, kurz raus – meistens nur das Kleine.',n>=4&&k/n>=.7?52:0],
+    ['🧭','Klo-Tourist:in','Alle WCs getestet, keins bevorzugt.',usedAll&&rl[0]&&rl[0][1]/n<=.45?45:0],
+    ['🧻','Solide Sitzleistung','Unauffällig, zuverlässig, immer pünktlich. Der Thron mag dich.',10]].sort((a,b)=>b[3]-a[3])[0];
+  return {nm,n,rank,people:rk.length,total:wc.length,dur,avg,gAvg,rl,hours,peak,g,k,u,stink,stinkTop,myRolls,critics,longest,bestDay,hat,night,early,sh:mySh.length,shm,cold,hot,flush,urine,msgs,texts,year,persona:per2,S,first:my[0]||null,ava:(my[0]&&str(my[0].ava,8))||(mySh[0]&&str(mySh[0].ava,8))||'🚽'};
+}
+function wrSlides(s){
+  const out=[],add=(html,keep)=>out.push({html,keep});
+  add(`<p class="k">Klo-Ampel Wrapped ${s.year}</p><div class="emo">${esc(s.ava)}</div><h2 class="hh">${esc(s.nm)}</h2><p>Dein Urlaub in Rendeux – gesehen vom Thron aus. Bereit?</p><p style="font-size:14px;opacity:.75;margin-top:24px">Tippen zum Weiterblättern · links tippen für zurück</p>`);
+  if(!s.n){add(`<p class="k">Hm …</p><h2 class="hh">Noch keine Klogänge</h2><p>Laut Klo-Ampel warst du nie da. Respekt – oder einfach nie eingecheckt? 🤔</p>`);return out}
+  add(`<p class="k">Du warst</p><div class="big" data-n="${s.n}">${s.n}</div><h2 class="hh">× auf dem Thron</h2><p>Platz ${s.rank} von ${s.people} im Haus. ${Math.round(s.n/s.total*100)} % aller Klogänge gehen auf dein Konto.</p>${s.rank===1?'<p>👑 Niemand war öfter da.</p>':''}`);
+  const diff=s.avg-s.gAvg;
+  add(`<p class="k">Gesamt-Sitzzeit</p><div class="big s">${wrHM(s.dur)}</div><p>Im Schnitt ${Math.round(s.avg)} min pro Sitzung – ${Math.abs(diff)<1?'genau Haus-Durchschnitt':Math.round(Math.abs(diff))+' min '+(diff>0?'länger':'kürzer')+' als der Haus-Durchschnitt'}.</p>${s.dur>=45?`<p>Das reicht für ${wrF1(s.dur/45)} Serienfolgen. Ohne Werbung.</p>`:''}`);
+  const fav=s.rl[0];
+  add(`<p class="k">Dein Lieblingsklo</p><h2 class="hh" style="font-size:clamp(44px,14vw,72px)">${esc(fav[0])}</h2><p>${fav[1]} von ${s.n} Klogängen – ${Math.round(fav[1]/s.n*100)} %. ${fav[1]/s.n>=.6?'Treue Seele.':'Aber du kommst rum.'}</p><div class="chips">${s.rl.map(([r,c])=>`<span class="chip">${esc(r)} · ${c}×</span>`).join('')}</div>`);
+  const mx=Math.max(...s.hours,1),pk=s.peak,tod=pk<5?'Nachts, wenn alle schlafen':pk<10?'Morgens – der Tag beginnt auf dem Thron':pk<14?'Mittags – pünktlich wie ein Uhrwerk':pk<18?'Nachmittags – das Kaffee-Fenster':'Abends – nach dem Essen';
+  add(`<p class="k">Deine Klo-Zeit</p><h2 class="hh">${pk}–${pk+1} Uhr</h2><p>${tod}.</p><div class="hrs">${s.hours.map((c,i)=>`<i class="${i===pk?'pk':''}" style="height:${Math.max(3,c/mx*100)}%"></i>`).join('')}</div><div class="hrl"><span>0 Uhr</span><span>6</span><span>12</span><span>18</span><span>24</span></div>`);
+  const tot=s.n||1,C=2*Math.PI*40;let off=0;const seg=[[s.g,'#ffcf4a','groß'],[s.k,'#ffffff','klein'],[s.u,'rgba(255,255,255,.35)','ohne Angabe']];
+  const dn=seg.map(([c,col])=>{const l=c/tot*C,o=`<circle cx="60" cy="60" r="40" fill="none" stroke="${col}" stroke-width="22" stroke-dasharray="${l.toFixed(2)} ${(C-l).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`;off+=l;return c?o:''}).join('');
+  add(`<p class="k">Groß oder klein?</p><div class="dn"><svg viewBox="0 0 120 120"><g transform="rotate(-90 60 60)">${dn}</g></svg><div>${seg.map(([c,col,l])=>`<p><i style="background:${col}"></i>${l}: ${c}</p>`).join('')}</div></div><p>${s.stink?`☣️ ${s.stink}× Stinkwarnung ausgelöst${s.stinkTop?' – Platz 1 der Giftmischer:innen!':'.'}`:'🌸 Keine einzige Stinkwarnung. Vorbildlich.'}</p>`);
+  const rec=[];
+  if(s.longest)rec.push(['Längste Sitzung',`${num(s.longest.dur,0,999)} min`,`${wrRoom(s.longest)} · ${dayTime(wrT(s.longest))}`]);
+  if(s.bestDay)rec.push(['Dein bester Tag',`${s.bestDay[1]} Klogänge`,dayTime(+s.bestDay[0]).split(' · ')[0]]);
+  if(s.hat)rec.push(['Schnellster Hattrick',`3 Klogänge in ${wrHM(s.hat.sp/6e4)}`,dayTime(s.hat.ms).split(' · ')[0]]);
+  if(s.first)rec.push(['Dein erster Klogang',dayTime(wrT(s.first)).split(' · ')[1]||'',`${wrRoom(s.first)} · ${dayTime(wrT(s.first)).split(' · ')[0]}`]);
+  add(`<p class="k">Deine Rekorde</p><ul class="rl">${rec.map(([a,b,c])=>`<li><span>${a}</span><b>${esc(b)}</b><em>${esc(c)}</em></li>`).join('')}</ul>`);
+  if(s.myRolls!==null){
+    const ci=s.critics.findIndex(x=>x[0]===s.nm),role=s.critics.length>=3&&ci===0?'Du bist die strengste Jury im Haus. 🧐':s.critics.length>=3&&ci===s.critics.length-1?'Du bist die großzügigste Jury im Haus. 🥰':'Ehrliche Kritik, faire Noten.';
+    add(`<p class="k">Als Klo-Kritiker:in</p><div class="big s">Ø ${wrF1(s.myRolls)}</div><h2 class="hh">Klopapierrollen</h2><p>${role}</p>${s.texts||s.msgs?`<p>${s.texts?`${s.texts} Kommentar${s.texts>1?'e':''} zu Klogängen`:''}${s.texts&&s.msgs?' · ':''}${s.msgs?`${s.msgs} Nachricht${s.msgs>1?'en':''} im Klo-Talk`:''}</p>`:''}`);
+  }
+  if(s.sh)add(`<p class="k">Unter der Dusche</p><div class="big" data-n="${s.sh}">${s.sh}</div><h2 class="hh">× geduscht</h2><p>${wrHM(s.shm)} unter Wasser – das sind rund ${Math.round(s.shm*s.S.shower)} Liter.</p>${s.cold?`<p>🥶 ${s.cold}× kalt erwischt.</p>`:''}${s.hot?`<p>🔥 ${s.hot}× schön heiß.</p>`:''}`);
+  add(`<p class="k">Deine Wasserbilanz</p><ul class="rl"><li><span>Spülwasser</span><b>${Math.round(s.flush)} Liter</b><em>≈ ${wrF1(s.flush/s.S.tub)} Badewannen</em></li><li><span>Urin</span><b>${wrF1(s.urine)} Liter</b><em>≈ ${wrF1(s.urine)} Maßkrüge</em></li></ul><p style="font-size:13px;opacity:.75">Geschätzt: ${wrF1(s.S.big)} L groß, ${wrF1(s.S.small)} L klein, ${wrF1(s.S.urine)} L Urin pro Klogang</p>`);
+  add(`<p class="k">Deine Klo-Persönlichkeit</p><div class="emo">${s.persona[0]}</div><h2 class="hh">${s.persona[1]}</h2><p>${s.persona[2]}</p>`);
+  add(`<div class="sum"><p class="k">Klo-Ampel Wrapped ${s.year}</p><h2 class="hh" style="margin-bottom:0">${esc(s.ava)} ${esc(s.nm)}</h2><p style="margin:2px 0 0;font-weight:800">${s.persona[0]} ${s.persona[1]}</p>
+<div class="g"><div><span>Klogänge</span><b>${s.n}</b></div><div><span>Platz</span><b>${s.rank} / ${s.people}</b></div><div><span>Sitzzeit</span><b>${wrHM(s.dur)}</b></div><div><span>Lieblingsklo</span><b>${esc(fav[0])}</b></div><div><span>Klo-Zeit</span><b>${pk}–${pk+1} Uhr</b></div><div><span>Stinkwarnungen</span><b>${s.stink}</b></div></div></div>
+<div class="acts"><button data-a="wrShare">Teilen</button><button class="gh" data-a="wrAgain">Nochmal</button><button class="gh" data-a="wrPick">Andere ansehen</button></div>`,true);
+  return out;
+}
+async function wrOpen(nm){
+  hideSheet();
+  const {vs,cs}=await wrLoad(),s=wrCalc(vs,cs,nm),sl=wrSlides(s);
+  wrClose();
+  const el=document.createElement('div');el.className='wr';el.setAttribute('role','dialog');el.setAttribute('aria-label','Klo-Ampel Wrapped von '+nm);
+  el.innerHTML=`<div class="bars">${sl.map(()=>'<i><b></b></i>').join('')}</div><div class="top"><span>🎁 Klo-Ampel Wrapped · ${esc(nm)}</span><button class="x" data-a="wrClose" aria-label="Schließen">✕</button></div><div class="tapL" data-a="wrPrev"></div><div class="tapR" data-a="wrNext"></div><div class="sl" id="wrS"></div>`;
+  document.body.appendChild(el);document.body.style.overflow='hidden';
+  wr={el,s,sl,i:-1,t:null};wrGo(0);
+}
+function wrGo(i){
+  if(!wr)return;
+  if(i<0)i=0;if(i>=wr.sl.length){wrClose();return}
+  wr.i=i;clearTimeout(wr.t);
+  const sl=wr.sl[i],bg=WRBG[i%WRBG.length].split(',');
+  wr.el.style.background=`linear-gradient(160deg,${bg[0]},${bg[1]})`;
+  [...wr.el.querySelectorAll('.bars i')].forEach((b,k)=>{b.className=k<i?'done':'';b.style.removeProperty('--d')});
+  const cur=wr.el.querySelectorAll('.bars i')[i];
+  const box=wr.el.querySelector('#wrS');box.innerHTML=sl.html;box.style.animation='none';void box.offsetWidth;box.style.animation='';
+  box.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/900);e.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1&&wr)requestAnimationFrame(step)};requestAnimationFrame(step)});
+  if(sl.keep){cur.className='done';return}
+  void cur.offsetWidth;cur.style.setProperty('--d','7s');cur.className='on';
+  wr.t=setTimeout(()=>wrGo(wr.i+1),7000);
+}
+function wrClose(){if(!wr)return;clearTimeout(wr.t);wr.el.remove();wr=null;document.body.style.overflow=''}
+async function wrShare(){
+  if(!wr)return;const s=wr.s,fav=s.rl[0]?s.rl[0][0]:'–';
+  const text=`🚽 Mein Klo-Ampel Wrapped ${s.year}\n${s.n} Klogänge · Platz ${s.rank} von ${s.people}\n${wrHM(s.dur)} auf dem Thron\nLieblingsklo: ${fav}\nKlo-Persönlichkeit: ${s.persona[0]} ${s.persona[1]}`;
+  try{if(navigator.share){await navigator.share({title:'Mein Klo-Ampel Wrapped',text});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text);toast('In die Zwischenablage kopiert 📋')}catch(e){toast('Mach einfach einen Screenshot 📸')}
+}
+document.addEventListener('keydown',e=>{if(!wr)return;if(e.key==='Escape')wrClose();else if(e.key==='ArrowRight')wrGo(wr.i+1);else if(e.key==='ArrowLeft')wrGo(wr.i-1)});
+document.addEventListener('visibilitychange',()=>{if(!wr)return;if(document.hidden){clearTimeout(wr.t);wr.el.classList.add('pause')}else{wr.el.classList.remove('pause');wrGo(wr.i)}});
 
 /* ---------- Look des TV-Dashboards (klo/dash) ---------- */
 const curEd=()=>{const e=str(dash.ed,20);return KLO_edOK(e)?e:window.KLO_EDITION};
