@@ -55,9 +55,11 @@ h1{font-size:clamp(38px,10vw,52px);font-weight:700}
     </div>
     <div class="hrow">
       <div>
+        <div class="bav2" id="bav2" aria-hidden="true"><i></i><i></i><b></b></div>
         <h1>Klo-Ampel</h1>
         <p class="sub" id="hsub">3 WCs · 2 Bäder zum Duschen · live für alle im Haus</p>
         <p class="sub wxl" id="wxl"></p>
+        <p class="sub bcap" id="bcap" aria-live="polite"></p>
       </div>
       <div class="count"><span id="cnt">–</span><small>frei</small></div>
     </div>
@@ -65,6 +67,8 @@ h1{font-size:clamp(38px,10vw,52px);font-weight:700}
       <button id="bell" class="pill" data-a="bell" aria-pressed="false">🔔 Ping, wenn was frei wird</button>
       <button class="pill" data-a="dash">📺 TV-Look</button>
       <button class="pill" data-a="wrapped">🎁 Wrapped</button>
+      <button class="pill" data-a="report">🏆 Abschlussbericht</button>
+      <button id="bobP" class="pill" data-a="bobby" aria-pressed="false">🐱 Bobby</button>
     </div>
   </div>
 </header>
@@ -161,6 +165,92 @@ h1{font-size:clamp(38px,10vw,52px);font-weight:700}
 .wr .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:4}
 .wr .acts button{min-height:48px;border-radius:999px;border:0;padding:0 18px;font-weight:800;font-size:16px;background:#fff;color:#111;cursor:pointer}
 .wr .acts button.gh{background:rgba(255,255,255,.2);color:#fff}
+.wr.rp{background:radial-gradient(circle at 50% -10%,#26355f,#0a0f1a 65%)}
+.wr.rp .sl{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:6px;padding-bottom:12px;animation:none}
+.wr.rp .sl>.in{margin:auto 0;width:100%}
+.wr.rp .k{color:#ffcf4a;opacity:1}
+.wr .rsub{color:#b8c4dc;font-size:16px;margin:0 0 14px;font-weight:700}
+.wr .gold{color:#ffcf4a;font-weight:800}
+.wr .kg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wr .kg>div,.wr .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:14px}
+.wr .kg b{display:block;font:700 34px/1.05 Fredoka,system-ui,sans-serif;color:#ffcf4a}
+.wr .kg b.sm{font-size:26px}
+.wr .kg span{display:block;margin-top:5px;font-size:14px;font-weight:700;color:#c9d3e6}
+.wr .ch{display:block;width:100%;height:auto;margin:4px 0 8px}
+.wr .tick{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 4px}
+.wr .tick .tg{background:#2bd66b;color:#06210f;font-weight:900;font-size:13px;padding:2px 8px;border-radius:6px;letter-spacing:.1em}
+.wr .tick b{font:700 44px/1 Fredoka,system-ui,sans-serif;color:#2bd66b}
+.wr .tick em{font-style:normal;color:#2bd66b;font-weight:900;font-size:20px}
+.wr .hb{display:grid;grid-template-columns:minmax(84px,30%) 1fr auto;align-items:center;gap:10px;margin:0 0 9px}
+.wr .hb span{font-size:15px;font-weight:800;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
+.wr .hb span small{display:block;color:#ffcf4a;font-size:12px;font-weight:800}
+.wr .hb i{display:block;height:18px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden}
+.wr .hb i b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#1b9e4d,#5df08f);animation:rpgrow .9s ease both}
+.wr .hb.gd i b{background:linear-gradient(90deg,#ffb020,#ffdd6a)}
+.wr .hb.cy i b{background:linear-gradient(90deg,#2aa7c9,#7ee8f0)}
+.wr .hb em{font-style:normal;font-weight:800;font-size:15px;text-align:right;white-space:nowrap}
+.wr .hb em small{display:block;color:#b8c4dc;font-size:12px}
+@keyframes rpgrow{from{width:0}}
+.wr .wcard{margin-bottom:10px}
+.wr .wcard b{display:block;font:700 30px/1.1 Fredoka,system-ui,sans-serif}
+.wr .wcard span{color:#ffcf4a;font-weight:800;font-size:14px}
+.wr .wcard em{display:block;font-style:normal;color:#b8c4dc;font-size:14px;margin-top:2px}
+.wr .wcard i{display:block;height:12px;border-radius:6px;background:rgba(255,255,255,.08);margin:10px 0 2px;overflow:hidden}
+.wr .wcard i b{height:100%;border-radius:6px;animation:rpgrow 1s ease both}
+.wr .rc2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wr .rc2 .card span{display:block;color:#ffcf4a;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.wr .rc2 .card b{display:block;font:700 21px/1.15 Fredoka,system-ui,sans-serif;margin:6px 0 4px;overflow-wrap:anywhere}
+.wr .rc2 .card em{display:block;font-style:normal;font-size:13px;color:#b8c4dc;line-height:1.3}
+.wr .qt{margin-bottom:10px}
+.wr .qt p{font:600 21px/1.35 Fredoka,system-ui,sans-serif;margin:0 0 8px;opacity:1}
+.wr .qt span{color:#ffcf4a;font-weight:800;font-size:14px}
+.wr .rpnav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 16px calc(12px + env(safe-area-inset-bottom));position:relative;z-index:3}
+.wr .rpnav button{min-width:56px;min-height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;font-weight:800;cursor:pointer}
+.wr .rpnav button:disabled{opacity:.3}
+.wr .rpnav span{font-weight:800;opacity:.85;font-size:14px;text-align:center}
+@keyframes rpR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes rpL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+/* Bobby-Edition in der App */
+header{position:relative}
+.hrow>div:first-child{flex:1 1 auto;min-width:0}
+.bav2{display:none;float:left;position:relative;width:60px;height:60px;margin:2px 14px 6px 0;border-radius:50%;background:#222;box-shadow:0 0 0 3px #ffb3c6,0 0 14px rgba(255,179,198,.55)}
+.bobby .bav2{display:block}
+.bav2 i{position:absolute;inset:0;border-radius:50%;background-repeat:no-repeat;opacity:0;transition:opacity 1.2s}
+.bav2 i.on{opacity:1}
+.bav2 b{position:absolute;right:-1px;top:-1px;width:13px;height:13px;border-radius:50%;background:#ff3b30;border:2px solid var(--pet)}
+.bcap{display:none;color:#ffd1dc!important;font-weight:700;clear:both}
+.bobby .bcap{display:block}
+.bobby header{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 40 40'%3E%3Cg fill='%23ffb3c6' fill-opacity='.09' transform='rotate(-14 20 20)'%3E%3Cellipse cx='20' cy='27' rx='7' ry='6'/%3E%3Cellipse cx='11.5' cy='18' rx='2.8' ry='3.5'/%3E%3Cellipse cx='17' cy='13.5' rx='2.8' ry='3.6'/%3E%3Cellipse cx='23' cy='13.5' rx='2.8' ry='3.6'/%3E%3Cellipse cx='28.5' cy='18' rx='2.8' ry='3.5'/%3E%3C/g%3E%3C/svg%3E")}
+@media(min-width:700px){.bav2{width:86px;height:86px;margin-right:18px}}
+.bpo{position:fixed;z-index:60;transition:transform .7s cubic-bezier(.2,.9,.3,1.2),opacity .5s;cursor:pointer}
+.bpx{position:absolute;top:-16px;right:-14px;width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:#111;color:#fff;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:2}
+.bpo .bub{display:inline-block;background:#fff;color:#111;font:700 16px/1.2 Fredoka,system-ui,sans-serif;border-radius:16px;padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,.3);margin-bottom:6px;white-space:nowrap}
+.bpo-pol{left:50%;bottom:calc(16px + env(safe-area-inset-bottom));width:min(62vw,250px);margin-left:calc(min(62vw,250px)/-2);background:#fff;padding:10px 10px 0;border-radius:4px;box-shadow:0 14px 34px rgba(0,0,0,.45);transform:translateY(130%) rotate(var(--r,0deg));opacity:0}
+.bpo-pol img{display:block;width:100%;border-radius:2px}
+.bpo-pol p{margin:0;padding:8px 2px 12px;color:#222;font:600 15px/1.3 Fredoka,system-ui,sans-serif;text-align:center}
+.bpo-peek{bottom:0;width:140px;text-align:center;transform:translateY(105%)}
+.bpo-peek .ph{width:140px;height:92px;border:4px solid #fff;border-bottom:0;border-radius:70px 70px 0 0;background-size:cover;background-repeat:no-repeat}
+.bpo-lang{right:12px;bottom:0;width:84px;text-align:center;transform:translateY(105%)}
+.bpo-lang img{display:block;width:100%;border-radius:12px 12px 0 0}
+.bpo-lang .bub{position:absolute;bottom:100%;right:0}
+.bpo-news{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:540px;margin:0 auto;display:flex;background:#fff;color:#111;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.45);transform:translateY(140%)}
+.bpo-news .ph{width:96px;flex:none;background-size:cover;background-repeat:no-repeat;border-radius:14px 0 0 14px}
+.bpo-news .tx{padding:12px 14px}
+.bpo-news .tg{display:inline-block;background:#d0021b;color:#fff;font-weight:800;font-size:11px;letter-spacing:.12em;padding:2px 8px}
+.bpo-news h3{margin:6px 0 2px;font:700 17px/1.2 Fredoka,system-ui,sans-serif}
+.bpo-news small{color:#666;font-size:12px}
+.bpo-pop{left:50%;bottom:calc(12px + env(safe-area-inset-bottom));width:min(92vw,520px);margin-left:calc(min(92vw,520px)/-2);background:#fff;padding:8px 8px 0;box-shadow:0 14px 34px rgba(0,0,0,.45);transform:scale(.6);opacity:0}
+.bpo-pop img{display:block;width:100%}
+.bpo-pop p{margin:0;padding:6px 0 9px;color:#222;font:600 14px Fredoka,system-ui,sans-serif;text-align:center}
+.bpo-want{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:min(48vw,210px);background:#ead9b5;color:#3b2410;padding:12px;text-align:center;font-family:Georgia,serif;box-shadow:0 14px 34px rgba(0,0,0,.45);transform:translateY(-120vh) rotate(var(--r,0deg))}
+.bpo-want h3{margin:0;font-size:26px;letter-spacing:.2em;font-weight:900}
+.bpo-want img{display:block;width:100%;margin:6px 0;border:2px solid #3b2410}
+.bpo-want b{display:block;font-size:18px;letter-spacing:.12em}
+.bpo-want p{margin:4px 0 0;font-size:12px;line-height:1.3}
+.bpo.in{transform:none;opacity:1}
+.bpo-pol.in,.bpo-want.in{transform:rotate(var(--r,0deg))}
+@media(min-width:700px){.bpo-pol{width:280px;margin-left:-140px;left:auto;right:28px}.bpo-peek{width:180px}.bpo-peek .ph{width:180px;height:118px;border-radius:90px 90px 0 0}.bpo-lang{width:110px;right:28px}.bpo-want{width:230px;right:28px}.bpo-news .ph{width:130px}.bpo-news h3{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.bpo{transition:opacity .3s}}
 .wrp{display:grid;gap:8px;margin-top:10px}
 .wrp button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--line);background:transparent;color:inherit;border-radius:16px;padding:10px 14px;min-height:56px;font:inherit;cursor:pointer}
 .wrp button b{flex:1;font-size:17px}
@@ -636,7 +726,7 @@ var KLO_WATER={h:'heiß',l:'lauwarm',k:'eiskalt'};
 var KLO_DEF='klo-ampel-default-rtdb.europe-west1.firebasedatabase.app';
 var KLO_TV=/[?&]tv(=|&|$)/.test(location.search)||location.hash==='#tv';
 var KLO_OK=false;
-var KLO_VERSION='27';
+var KLO_VERSION='29';
 var KLO_EDS=[['bobby','🐱','Bobby-Edition','Bobby-Cam, Sprüche und Bobby-Momente'],['energy','⚡','White-Energy','Weiß-silberner Dosen-Look mit Bläschen'],['winter','❄️','Wintertraum','Nachtblau mit Schneefall und Eiszapfen'],['tri','🎽','Tri-Poloski','Schwarz mit drei Streifen an den Seiten'],['rock','🤘','Rock-Festival','Bühnenlicht, Boxentürme und Publikum'],['arcade','👾','8-Bit-Arcade','Pixel-Look mit fallenden Pixel-Rollen'],['bier','🍺','Bier-Edition','Bernstein, Schaumkrone und Bläschen'],['kacki','💩','Kacki-Edition','Braun, kleine Häufchen und Fliegen'],['pur','⬛','Schlicht','Schwarz, ohne Deko']]; /* Auswahl in der App: „📺 TV-Look“ */
 function KLO_edOK(e){for(var i=0;i<KLO_EDS.length;i++)if(KLO_EDS[i][0]===e)return true;return false}
 var KLO_STATS={slide:15,big:6,small:3,unknown:4.5,urine:0.3,shower:10,tub:150}; /* Abschlussbericht: Sekunden pro Folie · Liter pro Spülung (groß/klein/ohne Angabe) · Liter Urin pro Klogang · Liter Duschwasser pro Minute · Liter pro Badewanne */
@@ -1524,7 +1614,7 @@ function ding(){
 function unlockAudio(){try{if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(C)actx=new C()}actx&&actx.resume&&actx.resume()}catch(e){}}
 
 /* ---------- Archiv: Export und Nur-lesen-Modus (klo-archiv.json im Repo) ---------- */
-const ARCH_OK=new Set(['tab','filt','info','settings','wrapped','wrOpen','wrNext','wrPrev','wrClose','wrShare','wrAgain','wrPick','copy','me','ava','saveMe','close','exportArch','install']);
+const ARCH_OK=new Set(['bobby','bobX','report','rpNext','rpPrev','rpClose','rpAgain','rpQuotes','tab','filt','info','settings','wrapped','wrOpen','wrNext','wrPrev','wrClose','wrShare','wrAgain','wrPick','copy','me','ava','saveMe','close','exportArch','install']);
 const statsLink=()=>location.origin+location.pathname+'?tv&mode=stats';
 async function exportArch(){
   toast('📦 Sammle alle Daten …');
@@ -1548,7 +1638,7 @@ function startArchive(a){
   const wc=visits.filter(v=>v.kind!=='dusche'),ppl=new Set(visits.map(v=>str(v.by,20)||'Anonym')).size,ts=visits.map(v=>T(v.start)||T(v.end)).filter(Boolean),d0=ts.length?Math.min(...ts):0,d1=ts.length?Math.max(...ts):0;
   const el=$('#arch');el.hidden=false;
   el.innerHTML=`<h2>🏁 Danke fürs Mitmachen!</h2><p>${d0?`Rendeux, ${dayTime(d0).split(' · ')[0]} bis ${dayTime(d1).split(' · ')[0]}`:'Rendeux'} · <b>${wc.length}</b> Klogänge · <b>${ppl}</b> Leute auf dem Thron</p>
-<div class="row"><button class="btn" data-a="wrapped">🎁 Wrapped ansehen</button><a class="btn ghost" href="${esc(statsLink())}">🏆 Abschlussbericht</a></div><p class="mute" style="margin-top:10px">Bewertungen, Klo-Talk und Rangliste findest du unten.</p>`;
+<div class="row"><button class="btn" data-a="wrapped">🎁 Wrapped ansehen</button><button class="btn ghost" data-a="report">🏆 Abschlussbericht</button></div><p class="mute" style="margin-top:10px">Bewertungen, Klo-Talk und Rangliste findest du unten.</p>`;
   showNote('archiv');renderAll();renderPanel();
 }
 const A={
@@ -1561,7 +1651,7 @@ const A={
   ava:(id,v)=>{pick=v;document.querySelectorAll('.avas button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))},
   saveMe:()=>{const n=(($('#nk')||{}).value||'').trim().slice(0,20);if(!n){toast('Ohne Namen kein Thron 😉');return}me.nick=n;me.ava=pick||'🦆';ls.set('klo.me',me);paintMe();hideSheet();toast('Hi '+n+' '+me.ava);if(pend){const f=pend;pend=null;f()}},
   rvR:(id,v)=>{rv.rolls=+v;paintRv()},rvS:(id,v)=>{rv.stink=+v;paintRv()},rvG:(id,v)=>{rv.size=v==='g'||v==='k'?v:'';paintRv()},rvW:(id,v)=>{rv.water=WL[v]?v:'';paintRv()},
-  tcQ:(id,v)=>sendChat(v),exportArch:()=>exportArch(),dash:()=>openDash(),wrapped:()=>openWrapPick(),wrOpen:(id,v)=>wrOpen(v),wrNext:()=>wr&&wrGo(wr.i+1),wrPrev:()=>wr&&wrGo(wr.i-1),wrClose:()=>wrClose(),wrShare:()=>wrShare(),wrAgain:()=>wr&&wrGo(0),wrPick:()=>{wrClose();openWrapPick()},dashSet:(id,v)=>setDash(v),dashMode:(id,v)=>setMode(v),
+  tcQ:(id,v)=>sendChat(v),exportArch:()=>exportArch(),dash:()=>openDash(),wrapped:()=>{rpClose();openWrapPick()},wrOpen:(id,v)=>wrOpen(v),wrNext:()=>wr&&!swiped(wr.el)&&wrGo(wr.i+1),wrPrev:()=>wr&&!swiped(wr.el)&&wrGo(wr.i-1),report:()=>{bobKill();openReport()},bobby:()=>bobToggle(),bobX:()=>bobKill(),rpNext:()=>rp&&rpGo(rp.i+1,1),rpPrev:()=>rp&&rpGo(rp.i-1,-1),rpClose:()=>rpClose(),rpAgain:()=>rp&&rpGo(0,-1),rpQuotes:()=>rp&&rpGo(rp.i,1,true),wrClose:()=>wrClose(),wrShare:()=>wrShare(),wrAgain:()=>wr&&wrGo(0),wrPick:()=>{wrClose();openWrapPick()},dashSet:(id,v)=>setDash(v),dashMode:(id,v)=>setMode(v),
   rvGo:()=>submitRv(true),rvSkip:()=>submitRv(false),
   edit:id=>openEdit(id),rvSave:()=>saveEdit(),rvCancel:()=>{rv=null;hideSheet()},rvDel:()=>delEdit(),close:()=>close(),
   tab:(id,v)=>{tab=v;renderPanel()},filt:(id,v)=>{filt=v||'';renderPanel()},
@@ -1721,7 +1811,7 @@ async function wrOpen(nm){
   const el=document.createElement('div');el.className='wr';el.setAttribute('role','dialog');el.setAttribute('aria-label','Klo-Ampel Wrapped von '+nm);
   el.innerHTML=`<div class="bars">${sl.map(()=>'<i><b></b></i>').join('')}</div><div class="top"><span>🎁 Klo-Ampel Wrapped · ${esc(nm)}</span><button class="x" data-a="wrClose" aria-label="Schließen">✕</button></div><div class="tapL" data-a="wrPrev"></div><div class="tapR" data-a="wrNext"></div><div class="sl" id="wrS"></div>`;
   document.body.appendChild(el);document.body.style.overflow='hidden';
-  wr={el,s,sl,i:-1,t:null};wrGo(0);
+  wr={el,s,sl,i:-1,t:null};swipe(el,()=>wr&&wrGo(wr.i+1),()=>wr&&wrGo(wr.i-1));wrGo(0);
 }
 function wrGo(i){
   if(!wr)return;
@@ -1746,6 +1836,176 @@ async function wrShare(){
 }
 document.addEventListener('keydown',e=>{if(!wr)return;if(e.key==='Escape')wrClose();else if(e.key==='ArrowRight')wrGo(wr.i+1);else if(e.key==='ArrowLeft')wrGo(wr.i-1)});
 document.addEventListener('visibilitychange',()=>{if(!wr)return;if(document.hidden){clearTimeout(wr.t);wr.el.classList.add('pause')}else{wr.el.classList.remove('pause');wrGo(wr.i)}});
+
+/* ---------- Bobby-Edition in der App (Bilder aus bobby.js) ---------- */
+let BOB=null,bobOn=ls.get('klo.bobby')!==false,bobT=null,bobIv=null,bobCur=null,bobHide=null,bobQ=[],bobL=0,bobLast='';
+const bobTest=/[?&]bobby(=|&|$)/.test(location.search),bobForce=(/[?&]bobby=(\w+)/.exec(location.search)||[])[1];
+const BOBG=['Bobby ist lang.','The Bob sagt: Deckel zu!','Händewaschen nicht vergessen – Bobby schaut zu.','Bobby, the Bob, ist im Dienst.','Bobby zählt heimlich mit.','Lang. Sehr lang.'];
+const bpk=a=>a[Math.floor(Math.random()*a.length)];
+function bobLoad(){
+  if(BOB||!bobOn)return Promise.resolve(BOB);
+  return new Promise(res=>{const s=document.createElement('script');s.src='bobby.js?v='+window.KLO_VERSION;s.onload=()=>{const B=window.KLO_BOB;BOB=B&&B.p&&B.p.length?B:null;res(BOB)};s.onerror=()=>res(null);document.head.appendChild(s)});
+}
+function bobSay(){
+  const out=[];
+  if(ARCH){const n=visits.filter(v=>v.kind!=='dusche').length;out.push(`Bobby hat ${n} Klogänge mitgezählt.`,'Der Urlaub ist vorbei – Bobby hält die Stellung.','Bobby vermisst den Thron in Rendeux.')}
+  else IDS.forEach(id=>{const d=obj(rooms[id]),s=state(id);if(s==='stink')out.push(`Bobby rümpft die Nase: Stinkwarnung in ${rname(id)}.`);if(s==='busy'&&d.act!=='dusche'&&mins(T(d.since))>=25)out.push(`Bobby fragt sich, was ${str(d.by,20)||'jemand'} so lange in ${rname(id)} macht.`);if(d.paper===false)out.push(`Kein Klopapier in ${rname(id)}. Bobby war’s nicht. Ehrlich.`)});
+  return out;
+}
+function bobNext(){
+  if(!BOB)return;
+  if(!bobQ.length){bobQ=BOB.p.map((_,i)=>i).sort(()=>Math.random()-.5)}
+  const ph=BOB.p[bobQ.shift()],is=$('#bav2').querySelectorAll('i'),nx=is[bobL],cu=is[1-bobL];bobL=1-bobL;
+  nx.style.backgroundImage=`url(${ph.i})`;nx.style.backgroundPosition=ph.f;nx.style.backgroundSize=ph.z;nx.className='on';cu.className='';
+  const d=bobSay();$('#bcap').textContent='🐱 '+(d.length&&Math.random()<.5?bpk(d):(Math.random()<.75?ph.c:bpk(BOBG)));
+}
+function bobKill(){if(!bobCur)return;const el=bobCur;bobCur=null;clearTimeout(bobHide);el.classList.remove('in');setTimeout(()=>el.remove(),700)}
+function bobSchedule(first){clearTimeout(bobT);if(!bobOn||!BOB)return;const s=bobTest?(first?3:8+Math.random()*6):(first?20+Math.random()*25:120+Math.random()*180);bobT=setTimeout(bobMoment,s*1000)}
+function bobMoment(){
+  if(!bobOn||!BOB)return;
+  const busy=document.hidden||wr||rp||!$('#sheet').hidden||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
+  if(busy||bobCur){bobSchedule();return}
+  const B=BOB,ok=['pol','peek','lang','news','pop','want'].filter(m=>m!==bobLast&&(m!=='lang'||B.lang)&&(m!=='pop'||B.pop)&&(m!=='want'||B.wanted)&&(m!=='news'||(B.news||[]).length)&&(m!=='peek'||(B.peek||[]).length));
+  const m=bobForce&&['pol','peek','lang','news','pop','want'].includes(bobForce)?bobForce:bpk(ok);bobLast=m;
+  const ph=bpk(B.p),el=document.createElement('div'),x='<button class="bpx" data-a="bobX" aria-label="Bobby wegklicken">✕</button>';
+  el.className='bpo bpo-'+m;el.setAttribute('role','dialog');el.setAttribute('aria-label','Bobby-Moment – antippen zum Schließen');
+  if(m==='pol'){el.style.setProperty('--r',(Math.random()*8-4).toFixed(1)+'deg');el.innerHTML=`${x}<img src="${ph.i}" alt="Bobby"><p>${esc(ph.c)}</p>`}
+  else if(m==='peek'){const pp=B.p[bpk(B.peek)]||ph;el.style.left=`calc(${(6+Math.random()*44).toFixed(0)}% - 20px)`;el.innerHTML=`${x}<span class="bub">${bpk(['Kuckuck!','Ist was frei?','Ich seh dich.','Bobby war hier.','Psst.'])}</span><div class="ph" style="background-image:url(${pp.i});background-position:${pp.f}"></div>`}
+  else if(m==='lang'){el.innerHTML=`${x}<span class="bub">${bpk(['Bobby ist lang.','Lang.','Sehr lang.','Wie lang ist Bobby? Ja.'])}</span><img src="${B.lang}" alt="Langer Bobby">`}
+  else if(m==='news'){const n=bpk(B.news),np=B.p[n[0]]||ph,d=new Date();el.innerHTML=`${x}<div class="ph" style="background-image:url(${np.i});background-position:${np.f}"></div><div class="tx"><span class="tg">+++ EILMELDUNG +++</span><h3>${esc(n[1])}</h3><small>Bobby-News · ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} Uhr</small></div>`}
+  else if(m==='pop'){el.innerHTML=`${x}<img src="${B.pop}" alt="Bobby als Pop-Art"><p>Bobby, the Bob · Pop-Art, 2026 · Öl auf Klopapier</p>`}
+  else{el.style.setProperty('--r',(Math.random()*8-4).toFixed(1)+'deg');el.innerHTML=`${x}<h3>GESUCHT</h3><img src="${B.wanted}" alt="Steckbrief Bobby"><b>THE BOB</b><p>${bpk(['wegen Diebstahls von 3 Klopapierrollen','wegen Belagerung des Badezimmers','wegen Sitzblockade im Waschbecken','wegen auffälliger Länge'])}<br>Belohnung: 1 Leckerli</p>`}
+  el.addEventListener('click',e=>{if(!e.target.closest('.bpx'))bobKill()});
+  document.body.appendChild(el);void el.offsetWidth;el.classList.add('in');
+  bobCur=el;bobHide=setTimeout(bobKill,12000);bobSchedule();
+}
+function bobApply(){
+  const on=bobOn&&!!BOB;document.body.classList.toggle('bobby',on);
+  const b=$('#bobP');if(b){b.setAttribute('aria-pressed',String(bobOn));b.textContent=bobOn?'🐱 Bobby an':'🐱 Bobby aus'}
+  clearInterval(bobIv);clearTimeout(bobT);
+  if(on){bobNext();bobIv=setInterval(bobNext,20000);bobSchedule(true)}else bobKill();
+}
+async function bobToggle(){bobOn=!bobOn;ls.set('klo.bobby',bobOn);if(bobOn){await bobLoad();if(!BOB){toast('Bobby-Bilder (bobby.js) nicht gefunden 😿');return}}bobApply();toast(bobOn?'🐱 Bobby ist wieder da':'Bobby macht Pause 😴')}
+
+/* ---------- Abschlussbericht fürs Handy: zum Durchwischen ---------- */
+let rp=null;
+function swipe(el,next,prev){
+  let x0=0,y0=0,t0=0;
+  el.addEventListener('touchstart',e=>{const t=e.changedTouches[0];x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
+  el.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-t0<900){el._sw=Date.now();dx<0?next():prev()}},{passive:true});
+}
+const swiped=el=>el&&el._sw&&Date.now()-el._sw<450;
+const rpInt=n=>Math.round(n).toLocaleString('de-DE');
+const rpDay=ms=>dayTime(ms).split(' · ')[0];
+const rpTime=ms=>dayTime(ms).split(' · ')[1]||'';
+function rpCalc(vs,cs){
+  const S=window.KLO_STATS||{big:6,small:3,unknown:4.5,urine:.3,shower:10,tub:150};
+  const wc=vs.filter(v=>v.kind!=='dusche'&&wrT(v)).sort((a,b)=>wrT(a)-wrT(b)),sh=vs.filter(v=>v.kind==='dusche'&&wrT(v));
+  const r={n:wc.length,nsh:sh.length,ncom:cs.length,S};
+  if(!wc.length&&!sh.length)return r;
+  const all=[...wc,...sh];r.first=Math.min(...all.map(wrT));r.last=Math.max(...all.map(v=>wrT(v)+num(v.dur,0,999)*6e4));
+  const P={},rooms={},hours=Array(24).fill(0),days={},baths={};let sit=0,g=0,k=0,un=0,stink=0,shm=0,cold=0,hot=0,shLong=null;
+  const person=n=>P[n]||(P[n]={nm:n,n:0,dur:0,stink:0,days:{},ts:[],night:0});
+  const dk=ms=>{const d=new Date(ms);d.setHours(12,0,0,0);return d.getTime()};
+  const day=t=>days[dk(t)]||(days[dk(t)]={n:0,ppl:new Set()});
+  wc.forEach(v=>{const nm=wrName(v),d=num(v.dur,0,999),t=wrT(v),p=person(nm),hr=new Date(t).getHours();
+    p.n++;p.dur+=d;p.ts.push(t);p.days[dk(t)]=(p.days[dk(t)]||0)+1;if(hr<5)p.night++;sit+=d;
+    if(v.size==='g')g++;else if(v.size==='k')k++;else un++;
+    if(v.rated&&num(v.stink,0,3)>=2){stink++;p.stink++}
+    const rn=wrRoom(v),rm=rooms[rn]||(rooms[rn]={nm:rn,n:0,rs:0,rc:0});rm.n++;if(v.rated&&num(v.rolls,0,5)>0){rm.rs+=num(v.rolls,0,5);rm.rc++}
+    hours[hr]++;const dm=day(t);dm.n++;dm.ppl.add(nm)});
+  sh.forEach(v=>{const d=num(v.dur,0,999);shm+=d;if(v.water==='k')cold++;if(v.water==='h')hot++;if(!shLong||d>num(shLong.dur,0,999))shLong=v;const b=wrRoom(v);baths[b]=(baths[b]||0)+1;day(wrT(v)).ppl.add(wrName(v))});
+  r.days=[];for(let t=dk(r.first);t<=dk(r.last);t+=864e5){const dm=days[t];r.days.push({ms:t,n:dm?dm.n:0,ppl:dm?dm.ppl.size:0})}
+  r.pl=Object.values(P).sort((a,b)=>b.n-a.n||b.dur-a.dur);r.rooms=Object.values(rooms).sort((a,b)=>b.n-a.n);r.baths=Object.entries(baths);
+  Object.assign(r,{sit,g,k,un,stink,shm,cold,hot,shLong,hours});
+  r.longest=wc.reduce((a,v)=>!a||num(v.dur,0,999)>num(a.dur,0,999)?v:a,null);
+  r.hat=null;r.pl.forEach(p=>{for(let i=0;i+2<p.ts.length;i++){const sp=p.ts[i+2]-p.ts[i];if(sp>=6e4&&(!r.hat||sp<r.hat.sp))r.hat={nm:p.nm,sp,ms:p.ts[i]}}});
+  const ev=[];wc.forEach(v=>{ev.push([wrT(v),1]);ev.push([wrT(v)+Math.max(1,num(v.dur,0,999))*6e4,-1])});ev.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  let c=0;r.conc=0;ev.forEach(([t,d])=>{c+=d;if(c>r.conc){r.conc=c;r.concT=t}});
+  r.rush=hours.indexOf(Math.max(...hours));
+  r.owl=r.pl.filter(p=>p.night).sort((a,b)=>b.night-a.night)[0]||null;
+  r.gift=r.pl.filter(p=>p.stink).sort((a,b)=>b.stink-a.stink)[0]||null;
+  r.dayRec=null;r.pl.forEach(p=>Object.entries(p.days).forEach(([d,n])=>{if(!r.dayRec||n>r.dayRec.n)r.dayRec={nm:p.nm,n,ms:+d}}));
+  r.bestRoom=r.rooms.filter(x=>x.rc>=2).sort((a,b)=>b.rs/b.rc-a.rs/a.rc)[0]||null;
+  r.cum=[];let ix=0,cc=0;for(let t=Math.floor(r.first/36e5)*36e5;t<=Math.ceil(r.last/36e5)*36e5;t+=36e5){while(ix<wc.length&&wrT(wc[ix])<t+36e5){cc++;ix++}r.cum.push([t,cc])}
+  r.quotes=[...cs.filter(x=>str(x.text,200).length>=8).map(x=>({t:str(x.text,160),by:wrName(x),w:'Klo-Talk'})),...wc.filter(v=>str(v.text,200).length>=8).map(v=>({t:str(v.text,160),by:wrName(v),w:wrRoom(v)}))];
+  return r;
+}
+function rpSlides(r){
+  if(!r.n&&!r.nsh)return [()=>`<p class="k">Abschlussbericht</p><h2 class="hh">Noch keine Daten</h2><p>Hier gibt es noch nichts auszuwerten.</p>`];
+  const kpi=(v,l,num_)=>`<div><b${num_!==undefined?` data-n="${num_}"`:' class="sm"'}>${v}</b><span>${l}</span></div>`;
+  const hb=(cls,label,sub,pct,val,vsub)=>`<div class="hb ${cls}"><span>${label}${sub?`<small>${sub}</small>`:''}</span><i><b style="width:${Math.max(2,pct).toFixed(1)}%"></b></i><em>${val}${vsub?`<small>${vsub}</small>`:''}</em></div>`;
+  const S=r.S,fd=r.days[0]?r.days[0].n:0,best=Math.max(...r.days.map(d=>d.n)),gr=fd?Math.round((best-fd)/fd*100):0;
+  const s=[];
+  s.push(()=>`<p class="k">Abschlussbericht · Rendeux</p><h2 class="hh">Der Urlaub in Zahlen</h2><p class="rsub">${rpDay(r.first)} bis ${rpDay(r.last)}</p>
+<div class="kg">${kpi(rpInt(r.n),'Klogänge',r.n)}${kpi(rpInt(r.nsh),'Duschen',r.nsh)}${kpi(wrHM(r.sit),'auf dem Klo verbracht')}${kpi(r.pl.length,'Leute auf dem Thron',r.pl.length)}${kpi(r.stink,'Stinkwarnungen',r.stink)}${kpi(r.ncom,'Klo-Talk-Nachrichten',r.ncom)}</div>
+${r.sit>=90?`<p class="gold" style="margin-top:14px">So lange wie ${wrF1(r.sit/90)} Fußballspiele am Stück – ohne Halbzeitpause.</p>`:''}`);
+  s.push(()=>{
+    const c=r.cum,n=c.length,W=340,H=230,L=34,R=12,T=16,B=24,pw=W-L-R,ph=H-T-B,mx=n?c[n-1][1]:0,ym=Math.max(5,Math.ceil(mx/4/5)*5*4),a=c[0][0],b=c[n-1][0]>a?c[n-1][0]:a+1;
+    const X=t=>L+(t-a)/(b-a)*pw,Y=v=>T+ph-v/ym*ph,pts=c.map(([t,v])=>`${X(t).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+    let g='';for(let i=0;i<=4;i++){const y=Y(ym*i/4).toFixed(1);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.12)"/><text x="${L-6}" y="${(+y+4)}" text-anchor="end" font-size="10" fill="#93a0ba">${Math.round(ym*i/4)}</text>`}
+    r.days.forEach(d=>{const x=X(d.ms);if(x>=L-4&&x<=W-R+4)g+=`<text x="${x.toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="10" fill="#93a0ba">${['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(d.ms).getDay()]}</text>`});
+    const ex=X(c[n-1][0]),ey=Y(mx);
+    return `<p class="k">Klogänge über die Zeit</p><div class="tick"><span class="tg">KLO</span><b data-n="${mx}">${mx}</b><em>▲ +${rpInt(gr)} %</em></div><h2 class="hh" style="margin-top:2px">STONKS 📈</h2>
+<svg class="ch" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="rpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2bd66b" stop-opacity=".55"/><stop offset="1" stop-color="#2bd66b" stop-opacity="0"/></linearGradient></defs>${g}
+<polygon points="${L},${Y(0)} ${pts} ${ex.toFixed(1)},${Y(0)}" fill="url(#rpg)"/><polyline points="${pts}" fill="none" stroke="#2bd66b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="5.5" fill="#2bd66b"/><polygon points="${(ex-11).toFixed(1)},${(ey-12).toFixed(1)} ${ex.toFixed(1)},${(ey-28).toFixed(1)} ${(ex+11).toFixed(1)},${(ey-12).toFixed(1)}" fill="#2bd66b"/></svg>
+<p class="rsub">Je mehr Leute kamen, desto steiler ging’s nach oben. Bester Tag gegenüber Tag 1: +${rpInt(gr)} %.</p>`});
+  s.push(()=>{const mx=Math.max(1,...r.days.map(d=>d.n));return `<p class="k">Tag für Tag</p><h2 class="hh">Klogänge pro Tag</h2><p class="rsub">Und es wurden jeden Tag mehr …</p>${r.days.map(d=>hb('',rpDay(d.ms),`${d.ppl} ${d.ppl===1?'Person':'Leute'}`,d.n/mx*100,d.n)).join('')}`});
+  s.push(()=>{
+    const fl=r.g*S.big+r.k*S.small+r.un*S.unknown,ur=r.n*S.urine,sw=r.shm*S.shower,mx=Math.max(fl,ur,sw,1);
+    const wcrd=(l,v,eq,col)=>`<div class="card wcard"><span>${l}</span><b>${rpInt(v)} Liter</b><em>${eq}</em><i><b style="width:${Math.max(2,v/mx*100).toFixed(1)}%;background:${col}"></b></i></div>`;
+    return `<p class="k">Wasser marsch</p><h2 class="hh">Die Wasserbilanz</h2>${wcrd('Spülwasser',fl,`≈ ${wrF1(fl/S.tub)} Badewannen`,'#3aa0ff')}${wcrd('Urin',ur,`≈ ${wrF1(ur/10)} Bierkästen (20 × 0,5 L)`,'#f5d33b')}${wcrd('Duschwasser',sw,`≈ ${wrF1(sw/S.tub)} Badewannen`,'#4fd8e0')}
+<p style="font-size:13px;color:#93a0ba">Geschätzt: Spülung ${wrF1(S.big)} L groß, ${wrF1(S.small)} L klein, ${wrF1(S.unknown)} L ohne Angabe · ${wrF1(S.urine)} L Urin pro Klogang · Dusche ${wrF1(S.shower)} L pro Minute</p>`});
+  s.push(()=>{const mx=r.pl[0]?r.pl[0].n:1;return `<p class="k">Ranking</p><h2 class="hh">Wer war am häufigsten?</h2><p class="rsub">👑 Thron-König:in: ${esc(r.pl[0]?r.pl[0].nm:'–')}</p>${r.pl.map((p,i)=>hb('gd',`${i===0?'👑 ':`${i+1}. `}${esc(p.nm)}`,'',p.n/mx*100,p.n,`Ø ${p.n?Math.round(p.dur/p.n):0} min`)).join('')}`});
+  s.push(()=>{
+    const mx=Math.max(1,...r.rooms.map(x=>x.n)),tot=r.g+r.k+r.un||1,C=2*Math.PI*40;let off=0;
+    const seg=[[r.g,'#c98a4b','groß'],[r.k,'#f5d33b','klein'],[r.un,'#5c6a85','ohne Angabe']];
+    const dn=seg.map(([c,col])=>{const l=c/tot*C,o=c?`<circle cx="60" cy="60" r="40" fill="none" stroke="${col}" stroke-width="22" stroke-dasharray="${l.toFixed(2)} ${(C-l).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`:'';off+=l;return o}).join('');
+    return `<p class="k">Die Klos im Vergleich</p><h2 class="hh">Welches WC gewinnt?</h2>${r.bestRoom?`<p class="rsub">Bestes Klo nach Klopapierrollen: ${esc(r.bestRoom.nm)} mit Ø ${wrF1(r.bestRoom.rs/r.bestRoom.rc)}</p>`:''}
+${r.rooms.map(x=>hb('cy',esc(x.nm),'',x.n/mx*100,x.n,x.rc?`Ø ${wrF1(x.rs/x.rc)} Rollen`:'')).join('')}
+<div class="dn"><svg viewBox="0 0 120 120"><g transform="rotate(-90 60 60)">${dn}</g></svg><div><p style="font:700 18px Fredoka,system-ui,sans-serif;margin:0 0 6px">Groß oder klein?</p>${seg.map(([c,col,l])=>`<p><i style="background:${col}"></i>${l}: ${c} (${Math.round(c/tot*100)} %)</p>`).join('')}</div></div>
+${r.baths.length?`<p class="rsub">🚿 Duschen – ${r.baths.map(([b,n])=>`${esc(b)}: ${n}`).join(' · ')}</p>`:''}`});
+  s.push(()=>{
+    const cs=[];const card=(l,v,d)=>cs.push(`<div class="card"><span>${l}</span><b>${v}</b><em>${d}</em></div>`);
+    if(r.longest)card('Längste Sitzung',`${num(r.longest.dur,0,999)} min`,`${esc(wrName(r.longest))} · ${esc(wrRoom(r.longest))} · ${rpDay(wrT(r.longest))}`);
+    if(r.hat)card('Schnellster Hattrick',`3 Klogänge in ${wrHM(r.hat.sp/6e4)}`,`${esc(r.hat.nm)} · ${rpDay(r.hat.ms)}`);
+    if(r.conc>1)card('Gleichzeitig-Rekord',`${r.conc} WCs besetzt`,`${rpDay(r.concT)} · ${rpTime(r.concT)}`);
+    card('Rushhour',`${r.rush}–${r.rush+1} Uhr`,`${r.hours[r.rush]} Klogänge in dieser Stunde`);
+    if(r.dayRec)card('Tagesrekord',`${r.dayRec.n} Klogänge`,`${esc(r.dayRec.nm)} · ${rpDay(r.dayRec.ms)}`);
+    if(r.owl)card('Nachteule',esc(r.owl.nm),`${r.owl.night}× zwischen 0 und 5 Uhr`);
+    if(r.gift)card('Giftmischer:in',esc(r.gift.nm),`${r.gift.stink}× Stinkwarnung ausgelöst`);
+    if(r.shLong)card('Längste Dusche',`${num(r.shLong.dur,0,999)} min`,`${esc(wrName(r.shLong))}${r.cold?` · ${r.cold}× kalt erwischt`:''}`);
+    return `<p class="k">Für die Ewigkeit</p><h2 class="hh">Rekorde des Urlaubs</h2><div class="rc2">${cs.join('')}</div>`});
+  if(r.quotes.length)s.push(()=>{const q=r.quotes.slice().sort(()=>Math.random()-.5).slice(0,3);return `<p class="k">Best of Klo-Talk</p><h2 class="hh">Zitate vom Thron</h2>${q.map(x=>`<div class="card qt"><p>„${esc(x.t)}“</p><span>${esc(x.by)} · ${esc(x.w)}</span></div>`).join('')}${r.quotes.length>3?'<div class="acts"><button class="gh" data-a="rpQuotes">🔀 Andere Zitate</button></div>':''}`});
+  s.push(()=>`<p class="k">Das war's</p><div class="emo">🏁</div><h2 class="hh">Danke fürs Mitmachen!</h2><p>${rpInt(r.n)} Klogänge, ${wrHM(r.sit)} auf dem Thron und kein einziger Unfall. Zumindest keiner, der eingetragen wurde.</p>
+<div class="acts"><button data-a="wrapped">🎁 Mein Wrapped</button><button class="gh" data-a="rpAgain">Nochmal von vorn</button><button class="gh" data-a="rpClose">Schließen</button></div>`);
+  return s;
+}
+async function openReport(){
+  hideSheet();
+  const {vs,cs}=await wrLoad(),r=rpCalc(vs,cs),sl=rpSlides(r);
+  wrClose();rpClose();
+  const el=document.createElement('div');el.className='wr rp';el.setAttribute('role','dialog');el.setAttribute('aria-label','Abschlussbericht');
+  el.innerHTML=`<div class="bars">${sl.map(()=>'<i><b></b></i>').join('')}</div><div class="top"><span>🏆 Abschlussbericht · Rendeux</span><button class="x" data-a="rpClose" aria-label="Schließen">✕</button></div><div class="sl" id="rpS"></div><div class="rpnav"><button data-a="rpPrev" aria-label="Zurück">‹</button><span id="rpC"></span><button data-a="rpNext" aria-label="Weiter">›</button></div>`;
+  document.body.appendChild(el);document.body.style.overflow='hidden';
+  rp={el,r,sl,i:0};swipe(el,()=>rp&&rpGo(rp.i+1,1),()=>rp&&rpGo(rp.i-1,-1));rpGo(0,1);
+}
+function rpGo(i,dir,force){
+  if(!rp)return;
+  i=Math.max(0,Math.min(rp.sl.length-1,i));
+  if(i===rp.i&&!force&&rp.el.querySelector('#rpS').innerHTML)return;
+  rp.i=i;
+  rp.el.querySelectorAll('.bars i').forEach((b,k)=>{b.className=k<=i?'done':''});
+  const box=rp.el.querySelector('#rpS');
+  box.innerHTML=`<div class="in">${rp.sl[i](rp.r)}</div>`;box.scrollTop=0;
+  box.style.animation='none';void box.offsetWidth;box.style.animation=`${dir<0?'rpL':'rpR'} .4s ease both`;
+  rp.el.querySelector('#rpC').textContent=`${i+1} / ${rp.sl.length}`;
+  rp.el.querySelector('[data-a=rpPrev]').disabled=i===0;rp.el.querySelector('[data-a=rpNext]').disabled=i===rp.sl.length-1;
+  box.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now(),step=t=>{const p=Math.min(1,(t-t0)/900);e.textContent=rpInt(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+}
+function rpClose(){if(!rp)return;rp.el.remove();rp=null;document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(!rp)return;if(e.key==='Escape')rpClose();else if(e.key==='ArrowRight')rpGo(rp.i+1,1);else if(e.key==='ArrowLeft')rpGo(rp.i-1,-1)});
 
 /* ---------- Look des TV-Dashboards (klo/dash) ---------- */
 const curEd=()=>{const e=str(dash.ed,20);return KLO_edOK(e)?e:window.KLO_EDITION};
@@ -1872,6 +2132,7 @@ async function connect(){
 }
 
 renderPanel();renderAll();
+bobLoad().then(bobApply);
 setTimeout(()=>{if(!live)wxRefresh(true)},8000);
 (async()=>{
   let ar=null;
