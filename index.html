@@ -56,7 +56,7 @@ h1{font-size:clamp(38px,10vw,52px);font-weight:700}
     <div class="hrow">
       <div>
         <h1>Klo-Ampel</h1>
-        <p class="sub">3 WCs · 2 Bäder zum Duschen · live für alle im Haus</p>
+        <p class="sub" id="hsub">3 WCs · 2 Bäder zum Duschen · live für alle im Haus</p>
         <p class="sub wxl" id="wxl"></p>
       </div>
       <div class="count"><span id="cnt">–</span><small>frei</small></div>
@@ -167,7 +167,15 @@ h1{font-size:clamp(38px,10vw,52px);font-weight:700}
 .wrp button span{color:var(--mute);font-size:14px;font-weight:700}
 .wrp button.me{border-color:var(--duck);box-shadow:inset 0 0 0 2px var(--duck)}
 </style>
+<style>
+.arch{background:var(--card);border:3px solid var(--duck);border-radius:20px;padding:16px;margin-top:12px}
+.arch h2{margin:0;font:600 24px/1.2 Fredoka,system-ui,sans-serif}
+.arch p{margin:6px 0 0}
+.arch .row{margin-top:12px}
+.archiv .count,.archiv #rooms,.archiv #tchat,.archiv #wxl,.archiv [data-a=bell],.archiv [data-a=dash],.archiv #cf,.archiv .rv .ed,.archiv [data-a=filt][data-v=me]{display:none!important}
+</style>
 <main class="wrap">
+  <section id="arch" class="arch" hidden aria-label="Archiv"></section>
   <section id="tchat" class="tchat" hidden aria-label="Thron-Chat">
     <div class="tch"><b>💬 Thron-Chat</b><span id="tcWho"></span></div>
     <div id="tcL" class="tcl" aria-live="polite"></div>
@@ -628,7 +636,7 @@ var KLO_WATER={h:'heiß',l:'lauwarm',k:'eiskalt'};
 var KLO_DEF='klo-ampel-default-rtdb.europe-west1.firebasedatabase.app';
 var KLO_TV=/[?&]tv(=|&|$)/.test(location.search)||location.hash==='#tv';
 var KLO_OK=false;
-var KLO_VERSION='26';
+var KLO_VERSION='27';
 var KLO_EDS=[['bobby','🐱','Bobby-Edition','Bobby-Cam, Sprüche und Bobby-Momente'],['energy','⚡','White-Energy','Weiß-silberner Dosen-Look mit Bläschen'],['winter','❄️','Wintertraum','Nachtblau mit Schneefall und Eiszapfen'],['tri','🎽','Tri-Poloski','Schwarz mit drei Streifen an den Seiten'],['rock','🤘','Rock-Festival','Bühnenlicht, Boxentürme und Publikum'],['arcade','👾','8-Bit-Arcade','Pixel-Look mit fallenden Pixel-Rollen'],['bier','🍺','Bier-Edition','Bernstein, Schaumkrone und Bläschen'],['kacki','💩','Kacki-Edition','Braun, kleine Häufchen und Fliegen'],['pur','⬛','Schlicht','Schwarz, ohne Deko']]; /* Auswahl in der App: „📺 TV-Look“ */
 function KLO_edOK(e){for(var i=0;i<KLO_EDS.length;i++)if(KLO_EDS[i][0]===e)return true;return false}
 var KLO_STATS={slide:15,big:6,small:3,unknown:4.5,urine:0.3,shower:10,tub:150}; /* Abschlussbericht: Sekunden pro Folie · Liter pro Spülung (groß/klein/ohne Angabe) · Liter Urin pro Klogang · Liter Duschwasser pro Minute · Liter pro Badewanne */
@@ -858,6 +866,7 @@ function KLO_wxIcon(c,d,size){
     setInterval(pollRooms,3000);setInterval(pollVisits,20000);setInterval(pollComments,20000);
     pollWx();setInterval(pollWx,5*60000);setInterval(clock,5000);
     pollDash();setInterval(pollDash,20000);
+    (function(){var x=new XMLHttpRequest();x.open('GET','klo-archiv.json?v='+now(),true);x.timeout=15000;x.onload=function(){if(x.status!==200)return;var A3=null;try{A3=JSON.parse(x.responseText)}catch(e){}if(A3&&A3.visits)location.replace(withEd(ed,'stats'))};x.send()})();
     setInterval(verCheck,180000);
     function verCheck(){
       if(tv.open)return;
@@ -1124,11 +1133,15 @@ function KLO_wxIcon(c,d,size){
       var cf='',k,cols=['#ffcf4a','#ff6fa8','#4fd8e0','#7cf07c','#ffffff'];
       for(k=0;k<22;k++){var du=rnd(8,16);cf+='<i class="cfx" style="'+(k%2?'right':'left')+':'+rnd(.6,3.4).toFixed(1)+'vw;background:'+cols[k%5]+';-webkit-animation-duration:'+du.toFixed(1)+'s;animation-duration:'+du.toFixed(1)+'s;-webkit-animation-delay:-'+rnd(0,du).toFixed(1)+'s;animation-delay:-'+rnd(0,du).toFixed(1)+'s"></i>'}
       deco('tvstats',cf);
-      root.innerHTML='<div class="sth"><div><h1>Klo-Ampel</h1><p>Abschlussbericht · Rendeux</p></div><div class="stdots" id="stdots"></div><div class="tvclk"><b id="tvtime">–</b><span id="tvdate"></span></div></div><div id="stbody"></div><div class="tvfoot">Zurück zur Live-Ampel: App → 📺 TV-Look · Version '+esc(KLO_VERSION)+'</div>';
+      root.innerHTML='<div class="sth"><div><h1>Klo-Ampel</h1><p id="stsub">Abschlussbericht · Rendeux</p></div><div class="stdots" id="stdots"></div><div class="tvclk"><b id="tvtime">–</b><span id="tvdate"></span></div></div><div id="stbody"></div><div class="tvfoot" id="stfoot">Zurück zur Live-Ampel: App → 📺 TV-Look · Version '+esc(KLO_VERSION)+'</div>';
       clk();setInterval(clk,5000);
-      load();setInterval(load,5*60000);
+      function goLive(){load();setInterval(load,5*60000);pollDash();setInterval(pollDash,20000)}
+      var ax=new XMLHttpRequest();ax.open('GET','klo-archiv.json?v='+now(),true);ax.timeout=15000;
+      ax.onload=function(){var A2=null;if(ax.status===200){try{A2=JSON.parse(ax.responseText)}catch(e){}}
+        if(A2&&A2.visits){sv=toList(A2.visits,'end');sc=toList(A2.comments||{},'ts');data=null;el('stsub').innerHTML='Archiv · Rendeux';el('stfoot').innerHTML='Urlaub vorbei – danke fürs Mitmachen! · Version '+esc(KLO_VERSION);show(hold?+hold[1]:0)}
+        else goLive()};
+      ax.onerror=ax.ontimeout=goLive;ax.send();
       if(!hold)setInterval(function(){show(cur+1)},Math.max(5,S.slide)*1000);
-      pollDash();setInterval(pollDash,20000);
       setInterval(verCheck,180000);
     }
     function rest(path,val,method){try{var x=new XMLHttpRequest();x.open('POST','https://'+host+'/klo/'+path+'.json?x-http-method-override='+method,true);x.send(val===undefined?'':JSON.stringify(val))}catch(e){}}
@@ -1174,7 +1187,7 @@ if(!me.dev){me.dev=Math.random().toString(36).slice(2,10)+now().toString(36);ls.
 let host=cleanHost(new URLSearchParams(location.search).get('db'))||cleanHost(ls.get('klo.db'))||window.KLO_DEF;
 if(host&&host!==window.KLO_DEF)ls.set('klo.db',host);
 let wx={},F=null,live=false,online=false,everOnline=false,noteKind='',cfg={};
-let rooms={},visits=[],comments=[],tab='rev',filt='',bell=!!ls.get('klo.bell'),actx=null;
+let rooms={},visits=[],comments=[],tab='rev',filt='',bell=!!ls.get('klo.bell'),actx=null,ARCH=null;
 let prev=null,visSeen=null,comSeen=null,rv=null,pick='',pend=null,chat=[],chatSeen=null,chatWas=false,dash={};
 const appLink=()=>location.origin+location.pathname+(host===window.KLO_DEF?'':'?db='+host);
 const tvLink=()=>location.host+location.pathname+'?tv'+(host===window.KLO_DEF?'':'&db='+host);
@@ -1233,6 +1246,7 @@ function paintMe(){$('#meBtn').textContent=me.nick?`${me.ava||'🦆'} ${me.nick}
 function showNote(k){
   if(k!==undefined)noteKind=k;
   const m={
+    archiv:'🏁 Der Urlaub ist vorbei – die Klo-Ampel ist jetzt ein Archiv. Alles nur noch zum Anschauen.',
     local:'Testmodus: Änderungen siehst nur du. Zum Live-Schalten unter „Teilen“ eure Datenbank verbinden.',
     loading:'Verbinde mit eurer Klo-Datenbank …',
     nofb:'Die Datenbank-Bibliothek ließ sich nicht laden. Internet da? Seite neu laden.',
@@ -1490,12 +1504,15 @@ function openSetup(){
 <h4>Noch keine Datenbank?</h4><ol><li>console.firebase.google.com öffnen, Projekt anlegen (Analytics kannst du ausschalten).</li><li>Links „Realtime Database“ → „Datenbank erstellen“ → Standort Belgien → „Im Testmodus starten“.</li><li>Die Adresse oben über den Daten kopieren und hier einfügen.</li></ol>`);
 }
 function openSettings(){
+  if(ARCH){sheet(`<h2>Teilen</h2><h4>Link zum Archiv</h4><p class="code">${esc(appLink())}</p><div class="row"><button class="btn" data-a="copy" data-v="${esc(appLink())}">Link kopieren</button></div>
+<h4>Abschlussbericht im Querformat</h4><p class="code">${esc(statsLink())}</p><h4>Archiv-Datei</h4><p class="mute">klo-archiv.json · exportiert ${esc(dayTime(T(Date.parse(ARCH.exportiert))))}</p><div class="row"><button class="btn ghost" data-a="exportArch">📦 Nochmal herunterladen</button></div><p class="mute" style="margin-top:14px">Version ${esc(window.KLO_VERSION)}</p>`);return}
   if(!host){openSetup();return}
   sheet(`<h2>Teilen</h2>
 <h4>Gruppen-Link</h4><p class="mute">Wer diesen Link öffnet, ist sofort in eurer Klo-Ampel – ohne Konto.</p><p class="code">${esc(appLink())}</p>
 <div class="row"><button class="btn" data-a="copy" data-v="${esc(appLink())}">Link kopieren</button></div>
 <h4>Fernseher-Anzeige</h4><p class="mute">Große Live-Ansicht ohne Knöpfe – einfach im Browser des Fernsehers öffnen:</p><p class="code">${esc(tvLink())}</p>
 <div class="row"><button class="btn ghost" data-a="dash">📺 Look des Dashboards ändern</button></div>
+<h4>Urlaub vorbei?</h4><p class="mute">Lädt alle Einträge und Kommentare bereinigt als <b>klo-archiv.json</b> herunter – ohne Thron-Chat und ohne Geräte-IDs. Liegt die Datei im GitHub-Repo neben der index.html, wird die Seite für alle automatisch zum Archiv (nur lesen).</p><div class="row"><button class="btn ghost" data-a="exportArch">📦 Archiv exportieren</button></div>
 <h4>Datenbank</h4><p class="code">${esc(host)}</p><button class="btn ghost" data-a="setup" style="width:100%">Andere Datenbank verbinden</button><p class="mute" style="margin-top:14px">Version ${esc(window.KLO_VERSION)}</p>`);
 }
 
@@ -1506,6 +1523,34 @@ function ding(){
 }
 function unlockAudio(){try{if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(C)actx=new C()}actx&&actx.resume&&actx.resume()}catch(e){}}
 
+/* ---------- Archiv: Export und Nur-lesen-Modus (klo-archiv.json im Repo) ---------- */
+const ARCH_OK=new Set(['tab','filt','info','settings','wrapped','wrOpen','wrNext','wrPrev','wrClose','wrShare','wrAgain','wrPick','copy','me','ava','saveMe','close','exportArch','install']);
+const statsLink=()=>location.origin+location.pathname+'?tv&mode=stats';
+async function exportArch(){
+  toast('📦 Sammle alle Daten …');
+  let vs=visits,cs=comments;
+  if(live&&F&&F.get){try{vs=list((await F.get(R('visits'))).val(),'end')}catch(e){}try{cs=list((await F.get(R('comments'))).val(),'ts')}catch(e){}}
+  const pick=(o,ks)=>{const r={};ks.forEach(k=>{if(o[k]!==undefined&&o[k]!==null&&o[k]!=='')r[k]=o[k]});return r};
+  const V={},C={},RM={};
+  vs.forEach((v,i)=>{V[v.id||('v'+i)]=pick(v,['room','roomName','by','ava','start','end','dur','rated','rolls','size','stink','text','kind','water','edited'])});
+  cs.forEach((c,i)=>{C[c.id||('c'+i)]=pick(c,['by','ava','text','ts'])});
+  IDS.forEach(id=>{RM[id]={name:rname(id)}});
+  const out={app:'Klo-Ampel',ort:'Rendeux',exportiert:new Date().toISOString(),version:window.KLO_VERSION,hinweis:'Bereinigter Export: ohne Thron-Chat, ohne Geräte-IDs.',rooms:RM,visits:V,comments:C};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));a.download='klo-archiv.json';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);
+  toast(`📦 klo-archiv.json gespeichert – ${Object.keys(V).length} Einträge, ${Object.keys(C).length} Kommentare`,true);
+}
+function startArchive(a){
+  ARCH=a;live=false;
+  rooms={};Object.entries(obj(a.rooms)).forEach(([id,r])=>{rooms[id]={name:str(obj(r).name,30)}});
+  visits=list(a.visits,'end');comments=list(a.comments,'ts');
+  document.body.classList.add('archiv');$('#hsub').textContent='Archiv · Ferienhaus Rendeux';
+  const wc=visits.filter(v=>v.kind!=='dusche'),ppl=new Set(visits.map(v=>str(v.by,20)||'Anonym')).size,ts=visits.map(v=>T(v.start)||T(v.end)).filter(Boolean),d0=ts.length?Math.min(...ts):0,d1=ts.length?Math.max(...ts):0;
+  const el=$('#arch');el.hidden=false;
+  el.innerHTML=`<h2>🏁 Danke fürs Mitmachen!</h2><p>${d0?`Rendeux, ${dayTime(d0).split(' · ')[0]} bis ${dayTime(d1).split(' · ')[0]}`:'Rendeux'} · <b>${wc.length}</b> Klogänge · <b>${ppl}</b> Leute auf dem Thron</p>
+<div class="row"><button class="btn" data-a="wrapped">🎁 Wrapped ansehen</button><a class="btn ghost" href="${esc(statsLink())}">🏆 Abschlussbericht</a></div><p class="mute" style="margin-top:10px">Bewertungen, Klo-Talk und Rangliste findest du unten.</p>`;
+  showNote('archiv');renderAll();renderPanel();
+}
 const A={
   claim:id=>claim(id,'klo'),shower:id=>claim(id,'dusche'),done:id=>release(id,true),undo:id=>release(id,false),free:id=>forceFree(id),
   clear:id=>{hideSheet();patchRoom(id,{stinkUntil:0,stinkBy:''},'Wieder fresh 🌸')},
@@ -1516,7 +1561,7 @@ const A={
   ava:(id,v)=>{pick=v;document.querySelectorAll('.avas button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))},
   saveMe:()=>{const n=(($('#nk')||{}).value||'').trim().slice(0,20);if(!n){toast('Ohne Namen kein Thron 😉');return}me.nick=n;me.ava=pick||'🦆';ls.set('klo.me',me);paintMe();hideSheet();toast('Hi '+n+' '+me.ava);if(pend){const f=pend;pend=null;f()}},
   rvR:(id,v)=>{rv.rolls=+v;paintRv()},rvS:(id,v)=>{rv.stink=+v;paintRv()},rvG:(id,v)=>{rv.size=v==='g'||v==='k'?v:'';paintRv()},rvW:(id,v)=>{rv.water=WL[v]?v:'';paintRv()},
-  tcQ:(id,v)=>sendChat(v),dash:()=>openDash(),wrapped:()=>openWrapPick(),wrOpen:(id,v)=>wrOpen(v),wrNext:()=>wr&&wrGo(wr.i+1),wrPrev:()=>wr&&wrGo(wr.i-1),wrClose:()=>wrClose(),wrShare:()=>wrShare(),wrAgain:()=>wr&&wrGo(0),wrPick:()=>{wrClose();openWrapPick()},dashSet:(id,v)=>setDash(v),dashMode:(id,v)=>setMode(v),
+  tcQ:(id,v)=>sendChat(v),exportArch:()=>exportArch(),dash:()=>openDash(),wrapped:()=>openWrapPick(),wrOpen:(id,v)=>wrOpen(v),wrNext:()=>wr&&wrGo(wr.i+1),wrPrev:()=>wr&&wrGo(wr.i-1),wrClose:()=>wrClose(),wrShare:()=>wrShare(),wrAgain:()=>wr&&wrGo(0),wrPick:()=>{wrClose();openWrapPick()},dashSet:(id,v)=>setDash(v),dashMode:(id,v)=>setMode(v),
   rvGo:()=>submitRv(true),rvSkip:()=>submitRv(false),
   edit:id=>openEdit(id),rvSave:()=>saveEdit(),rvCancel:()=>{rv=null;hideSheet()},rvDel:()=>delEdit(),close:()=>close(),
   tab:(id,v)=>{tab=v;renderPanel()},filt:(id,v)=>{filt=v||'';renderPanel()},
@@ -1534,6 +1579,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='sheet'){close();return}
   const b=e.target.closest('[data-a]');if(!b)return;
   const f=A[b.dataset.a];if(!f)return;
+  if(ARCH&&!ARCH_OK.has(b.dataset.a)){e.preventDefault();toast('🏁 Archiv – hier ändert sich nichts mehr');return}
   e.preventDefault();if(bell)unlockAudio();
   if(b.dataset.a.startsWith('rv')&&!rv)return;
   f(b.dataset.id,b.dataset.v,b);
@@ -1827,8 +1873,13 @@ async function connect(){
 
 renderPanel();renderAll();
 setTimeout(()=>{if(!live)wxRefresh(true)},8000);
-if(host){connect();if(location.hash==='#teilen'){history.replaceState(null,'',location.pathname+location.search);setTimeout(openSettings,300)}}
-else setTimeout(openSetup,200);
+(async()=>{
+  let ar=null;
+  try{const r=await fetch('klo-archiv.json?v='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.visits)ar=j}}catch(e){}
+  if(ar){startArchive(ar);return}
+  if(host){connect();if(location.hash==='#teilen'){history.replaceState(null,'',location.pathname+location.search);setTimeout(openSettings,300)}}
+  else setTimeout(openSetup,200);
+})();
 }
 </script>
 </body>
